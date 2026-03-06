@@ -701,4 +701,4 @@ add-zsh-hook chpwd __zsh_auto_venv
 __zsh_auto_venv
 
 # opencode
-export PATH=/home/user/.opencode/bin:$PATH
+[[ -d "$HOME/.opencode/bin" ]] && path=("$HOME/.opencode/bin" $path)
