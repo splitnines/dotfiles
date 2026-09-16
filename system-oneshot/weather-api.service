@@ -1,0 +1,10 @@
+# /etc/systemd/system/weather-api.service
+
+[Unit]
+Description=Fetch weather API data
+
+[Service]
+Type=oneshot
+User=user
+Group=user
+ExecStart=/home/user/.local/bin/weather-collector
