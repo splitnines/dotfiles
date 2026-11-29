@@ -272,7 +272,7 @@ set_prompt() {
             if [[ $OS_ICON == '@' ]]; then
                 git_segment+=" ${dirty_color} !! "
             else
-                git_segment+=" ${dirty_color}${OS_ICON} "
+                git_segment+=" ${dirty_color}${OS_ICON}"
             fi
         fi
         git_segment+='%f'

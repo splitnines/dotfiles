@@ -251,7 +251,7 @@ __set_prompt() {
             if [[ "$prompt_symbol" == "@" ]]; then
                 git_segment+=" ${dirty_color} !! "
             else
-                git_segment+=" ${dirty_color}$prompt_symbol "
+                git_segment+=" ${dirty_color}$prompt_symbol"
             fi
         fi
         git_segment+="\[\033[0m\]"
