@@ -1,7 +1,7 @@
 /*
  * One Dark theme for Thunderbird
  *
- * Background:       #1c1c1c
+ * Background:       #000000
  * Dark background:  #21252b
  * Selection:        #3e4451
  * Foreground:       #abb2bf
@@ -20,9 +20,9 @@
   /* Thunderbird/Firefox theme variables */
   --lwt-accent-color: #21252b !important;
   --lwt-text-color: #abb2bf !important;
-  --lwt-selected-tab-background-color: #1c1c1c !important;
+  --lwt-selected-tab-background-color: #000000 !important;
 
-  --toolbar-bgcolor: #1c1c1c !important;
+  --toolbar-bgcolor: #000000 !important;
   --toolbar-color: #abb2bf !important;
   --toolbar-field-background-color: #21252b !important;
   --toolbar-field-color: #abb2bf !important;
@@ -31,17 +31,17 @@
   --toolbar-field-focus-color: #ffffff !important;
   --toolbar-field-focus-border-color: #61afef !important;
 
-  --sidebar-background-color: #1c1c1c !important;
+  --sidebar-background-color: #000000 !important;
   --sidebar-text-color: #abb2bf !important;
   --sidebar-border-color: #3e4451 !important;
 
-  --tree-view-bg: #1c1c1c !important;
+  --tree-view-bg: #000000 !important;
   --tree-view-color: #abb2bf !important;
   --tree-view-header-bg: #21252b !important;
   --tree-view-header-color: #abb2bf !important;
   --tree-view-header-border-color: #3e4451 !important;
 
-  --in-content-page-background: #1c1c1c !important;
+  --in-content-page-background: #000000 !important;
   --in-content-page-color: #abb2bf !important;
   --in-content-box-background: #21252b !important;
   --in-content-box-border-color: #3e4451 !important;
@@ -62,7 +62,7 @@
 #tabs-toolbar,
 #mail-toolbox,
 #status-bar {
-  background-color: #1c1c1c !important;
+  background-color: #000000 !important;
   color: #abb2bf !important;
 }
 
@@ -74,7 +74,7 @@ tab,
 
 tab[selected="true"],
 .tabmail-tab[selected="true"] {
-  background-color: #1c1c1c !important;
+  background-color: #000000 !important;
   color: #ffffff !important;
 }
 
@@ -89,7 +89,7 @@ tab[selected="true"],
 #threadPaneBox,
 #threadTree,
 #folderTree {
-  background-color: #1c1c1c !important;
+  background-color: #000000 !important;
   color: #abb2bf !important;
 }
 
@@ -97,7 +97,7 @@ tab[selected="true"],
 .message-header-container,
 #messageHeader,
 #messageHeaderView {
-  background-color: #1c1c1c !important;
+  background-color: #000000 !important;
   color: #abb2bf !important;
   border-color: #3e4451 !important;
 }
@@ -122,11 +122,11 @@ textbox {
 /* Menus and popups */
 menupopup,
 panel {
-  --panel-background: #1c1c1c !important;
+  --panel-background: #000000 !important;
   --panel-color: #abb2bf !important;
   --panel-border-color: #3e4451 !important;
 
-  background-color: #1c1c1c !important;
+  background-color: #000000 !important;
   color: #abb2bf !important;
 }
 
@@ -178,11 +178,6 @@ a:hover,
 }
 
 /* Unread messages */
-/* .unread, */
-/* [data-properties~="unread"] { */
-/*   color: #ffffff !important; */
-/*   font-weight: bold !important; */
-/* } */
 #threadTree tr.unread,
 #threadTree tr[data-properties~="unread"] {
   color: #61afef !important;
@@ -214,7 +209,7 @@ splitter,
 @-moz-document url-prefix("about:message"),
                url-prefix("chrome://messenger/content/") {
   body {
-    background-color: #1c1c1c !important;
+    background-color: #000000 !important;
     color: #abb2bf !important;
   }
 
@@ -236,20 +231,20 @@ splitter,
 
 /* Alternating colors in the message index */
 #threadTree tr .card-container {
-  background-color: #1c1c1c !important;
+  background-color: #000000 !important;
 }
 
 #threadTree tr:nth-child(even) .card-container {
-  background-color: #2c313a !important;
+  background-color: #0f0f0f !important;
 }
 
 /* Table/list view used by some Thunderbird versions */
 #threadTree tr {
-  background-color: #1c1c1c !important;
+  background-color: #000000 !important;
 }
 
 #threadTree tr:nth-child(even) {
-  background-color: #1a1a1a !important;
+  background-color: #0f0f0f !important;
 }
 
 /* Hovered message */
@@ -281,7 +276,7 @@ splitter,
 /* Selected messages in card view */
 #threadTree tr[aria-selected="true"] .card-container,
 #threadTree tr.selected .card-container {
-  background-color: #1c1c1c !important;
+  background-color: #000000 !important;
   color: #abb2bf !important;
   outline: none !important;
   box-shadow: none !important;
