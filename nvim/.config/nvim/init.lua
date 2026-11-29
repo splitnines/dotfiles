@@ -33,6 +33,8 @@ vim.opt.softtabstop = 4
 vim.opt.autoread = true
 vim.opt.clipboard = "unnamedplus"
 
+vim.diagnostic.config({ underline = false })
+
 local bash_path = vim.fn.exepath("bash")
 if bash_path ~= "" then
     vim.opt.shell = bash_path
