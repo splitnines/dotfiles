@@ -71,7 +71,6 @@
       "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
       "tootip": false
     },
-    "tray": { "spacing": 6 }
   },
   {
     "name": "main-secondary",
