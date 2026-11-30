@@ -18,7 +18,7 @@
    cd ~/.dotfiles/sddm
    sudo install -Dm644 arch-ascii-wallpaper.png /usr/local/share/backgrounds/arch-ascii-wallpaper.png
    sudo install -d /usr/share/sddm/themes/onedarkdeep
-   sudo install -m644 onedarkdeep/{Main.qml,metadata.desktop,theme.conf} /usr/share/sddm/themes/onedarkdeep/
+   sudo install -m644 onedarkdeep/{Main.qml,SessionComboBox.qml,metadata.desktop,theme.conf} /usr/share/sddm/themes/onedarkdeep/
    sudo install -Dm644 sddm.conf /etc/sddm.conf.d/onedarkdeep.conf
    ```
 

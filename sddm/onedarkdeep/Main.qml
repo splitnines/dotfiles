@@ -23,12 +23,12 @@ Rectangle {
     }
 
     // The Aerial-style controls live in the corners, off the logo.
-    SDDM.ComboBox {
+    SessionComboBox {
         id: session
         x: 22; y: 16
         width: 146; height: 24
         model: sessionModel; index: sessionModel.lastIndex
-        color: "transparent"; arrowColor: "transparent"; menuColor: "#f0081016"
+        color: "transparent"; menuColor: "#f0081016"
         textColor: root.ink; borderColor: "transparent"
         focusColor: root.accent; hoverColor: "#16435b"
         font.family: "JetBrains Mono"; font.pixelSize: 12
@@ -101,6 +101,7 @@ Rectangle {
                 width: parent.width - 82; height: parent.height
                 text: userModel.lastUser
                 color: root.inputColor; textColor: root.ink
+                radius: 3
                 borderColor: "transparent"; focusColor: root.accent
                 font.pixelSize: 13
                 KeyNavigation.tab: password
@@ -120,6 +121,7 @@ Rectangle {
                 id: password
                 width: parent.width - 82 - 30; height: parent.height
                 color: root.inputColor; textColor: root.ink
+                radius: 3
                 borderColor: "transparent"; focusColor: root.accent
                 font.pixelSize: 13
                 KeyNavigation.tab: loginButton
@@ -130,6 +132,7 @@ Rectangle {
                 id: loginButton
                 width: 30; height: parent.height
                 color: loginMouse.containsMouse ? root.accent : "#303a44"
+                radius: 3
                 Text {
                     anchors.centerIn: parent
                     text: "›"
