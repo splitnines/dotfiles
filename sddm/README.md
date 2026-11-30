@@ -1,17 +1,47 @@
-# OneDarkDeep SDDM theme
+# Install the custom SDDM theme (Arch Linux)
 
-Arch ASCII wallpaper and a compact, Aerial-inspired login form. The keyboard-layout selector is intentionally hidden; the session selector remains available. Requires SDDM, its Qt/QML components, and the JetBrains Mono font.
+1. Clone the dotfiles repo if you have not already:
 
-These files live in a Stow repository, but SDDM needs system-wide paths. Install them explicitly rather than stowing into your home directory:
+   ```sh
+   git clone https://github.com/splitnines/dotfiles.git ~/.dotfiles
+   ```
 
-```sh
-cd ~/.dotfiles/sddm
-sudo install -Dm644 arch-ascii-wallpaper.png /usr/local/share/backgrounds/arch-ascii-wallpaper.png
-sudo install -d /usr/share/sddm/themes/onedarkdeep
-sudo install -m644 onedarkdeep/{Main.qml,metadata.desktop,theme.conf} /usr/share/sddm/themes/onedarkdeep/
-sudo install -Dm644 sddm.conf /etc/sddm.conf.d/onedarkdeep.conf
-```
+2. Install SDDM and the theme font:
 
-The config selects the theme; it does not enable SDDM as the display manager. The login screen will use the installed files the next time SDDM starts. **Do not launch `sddm-greeter --test-mode` from your active graphical session**; it may grab the display or input.
+   ```sh
+   sudo pacman -S --needed sddm ttf-jetbrains-mono
+   ```
 
-To revert to SDDM's previous theme selection, remove `/etc/sddm.conf.d/onedarkdeep.conf` (and restore any earlier theme configuration if you had one). The theme files and wallpaper can remain installed harmlessly.
+3. Install the wallpaper, theme, and SDDM config from the repo:
+
+   ```sh
+   cd ~/.dotfiles/sddm
+   sudo install -Dm644 arch-ascii-wallpaper.png /usr/local/share/backgrounds/arch-ascii-wallpaper.png
+   sudo install -d /usr/share/sddm/themes/onedarkdeep
+   sudo install -m644 onedarkdeep/{Main.qml,metadata.desktop,theme.conf} /usr/share/sddm/themes/onedarkdeep/
+   sudo install -Dm644 sddm.conf /etc/sddm.conf.d/onedarkdeep.conf
+   ```
+
+4. Enable SDDM as the display manager, then reboot:
+
+   ```sh
+   sudo systemctl enable --force sddm.service
+   sudo reboot
+   ```
+
+5. **After successfully logging in through SDDM**, remove LightDM and its greeters (omit package names that are not installed):
+
+   ```sh
+   sudo pacman -Rns lightdm lightdm-slick-greeter lightdm-gtk-greeter lightdm-gtk-greeter-settings
+   ```
+
+6. Remove any leftover LightDM config, state, and cache:
+
+   ```sh
+   sudo rm -rf -- /etc/lightdm /var/lib/lightdm /var/cache/lightdm
+   rm -rf -- ~/.cache/slick-greeter
+   ```
+
+The old `/usr/local/share/backgrounds/arch-login.png` can also be removed if nothing else uses it. **Keep** `arch-ascii-wallpaper.png`; SDDM uses that file.
+
+Do not launch `sddm-greeter --test-mode` from an active graphical session; it can grab the display/input.

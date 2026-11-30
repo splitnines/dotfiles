@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Toggle Wayland screen + default microphone recording (Alt+Shift+F5).
+# Leave the original ffrecord script unchanged for i3/X11.
+set -u
+
+pid_file="${XDG_RUNTIME_DIR:-/tmp}/ffrecord.pid" # Also used by the Waybar status module.
+log_file="${XDG_RUNTIME_DIR:-/tmp}/ffrecord-wayland.log"
+record_dir="$HOME/videos"
+
+notify() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send "$1" "$2"
+    else
+        printf '%s: %s\n' "$1" "$2" >&2
+    fi
+}
+
+# Serialize rapid presses so they cannot launch two recorders.
+exec 9>"${pid_file}.lock"
+flock -n 9 || exit 0
+
+if [[ -r "$pid_file" ]]; then
+    IFS= read -r pid < "$pid_file"
+    if [[ "$pid" =~ ^[0-9]+$ ]] &&
+       [[ "$(ps -p "$pid" -o comm= 2>/dev/null | tr -d ' ')" == wf-recorder ]]; then
+        kill -TERM "$pid" 2>/dev/null || true # Gracefully finalize the MP4.
+        rm -f "$pid_file"
+        notify 'Screen recording' 'Stopping recording (finalizing MP4)'
+        exit 0
+    fi
+    rm -f "$pid_file" # Stale PID; never signal an unrelated process.
+fi
+
+if ! command -v wf-recorder >/dev/null 2>&1; then
+    notify 'Screen recording unavailable' 'Install wf-recorder: sudo pacman -S wf-recorder'
+    exit 1
+fi
+
+monitor="$(hyprctl -j activeworkspace | jq -r '.monitor // empty')"
+if [[ -z "$monitor" ]]; then
+    notify 'Screen recording unavailable' 'Could not determine the active Hyprland monitor'
+    exit 1
+fi
+
+mkdir -p "$record_dir"
+output="$record_dir/video-$(date '+%Y-%m-%d_%H_%M_%S').mp4"
+# wf-recorder captures Wayland frames and encodes via FFmpeg; -a uses the
+# default audio source, matching the old script's microphone recording.
+nohup wf-recorder -o "$monitor" -f "$output" --audio \
+    >"$log_file" 2>&1 </dev/null 9>&- &
+pid=$!
+printf '%s\n' "$pid" > "$pid_file"
+sleep 1
+if [[ "$(ps -p "$pid" -o comm= 2>/dev/null | tr -d ' ')" != wf-recorder ]]; then
+    rm -f "$pid_file"
+    notify 'Screen recording failed' "See $log_file"
+    exit 1
+fi
+notify 'Screen recording started' "$output ($monitor)"
