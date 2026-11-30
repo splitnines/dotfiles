@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Waybar replacements for Polybar's script modules. The existing cron job
+# keeps ~/.cache/polybar/weather-cache current; do not start Polybar here.
+set -u
+cache_dir="$HOME/.cache/polybar"
+
+case "${1:-}" in
+    date)
+        date '+%a %d %b %H:%M' | tr '[:upper:]' '[:lower:]'
+        ;;
+    weather)
+        name=Home
+        if [[ -s "$cache_dir/weather-selected-location" ]]; then
+            IFS= read -r name < "$cache_dir/weather-selected-location"
+        fi
+        if [[ -r "$cache_dir/weather-cache" ]]; then
+            while IFS='|' read -r location temp _; do
+                if [[ "$location" == "$name" ]]; then
+                    printf '%s<span foreground="#3a698f">f</span>\n' "${temp:---}"
+                    exit 0
+                fi
+            done < "$cache_dir/weather-cache"
+        fi
+        printf '%s\n' '--'
+        ;;
+    weather-select)
+        [[ -r "$cache_dir/weather-config" ]] || exit 0
+        choice="$(cut -d '|' -f 1 "$cache_dir/weather-config" | rofi -dmenu -p weather)" || exit 0
+        [[ -n "$choice" ]] || exit 0
+        printf '%s\n' "$choice" > "$cache_dir/weather-selected-location"
+        # signal 8 updates both bars immediately without restarting Waybar.
+        pkill -RTMIN+8 -u "$(id -u)" -x waybar 2>/dev/null || true
+        ;;
+    volume)
+        output="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)" || exit 0
+        if [[ "$output" == *MUTED* ]]; then
+            printf '%s\n' 'v̶'
+        else
+            percent="$(awk '{printf "%.0f", $2 * 100}' <<< "$output")"
+            printf 'v%s\n' "${percent:-0}"
+        fi
+        ;;
+    mic)
+        output="$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null)" || exit 0
+        [[ "$output" == *MUTED* ]] && printf '%s\n' 'm̶i̶c̶'
+        ;;
+    recording)
+        pid_file="${XDG_RUNTIME_DIR:-/tmp}/ffrecord.pid"
+        [[ -r "$pid_file" ]] || exit 0
+        IFS= read -r pid < "$pid_file"
+        [[ "$pid" =~ ^[0-9]+$ ]] || exit 0
+        kill -0 "$pid" 2>/dev/null || exit 0
+        elapsed="$(ps -o etimes= -p "$pid" 2>/dev/null)" || exit 0
+        [[ "$elapsed" =~ ^[[:space:]]*[0-9]+[[:space:]]*$ ]] || exit 0
+        elapsed=$((elapsed))
+        printf '%02d:%02d:%02d ●\n' "$((elapsed / 3600))" "$(((elapsed % 3600) / 60))" "$((elapsed % 60))"
+        ;;
+    reboot)
+        installed="$(pacman -Q linux 2>/dev/null)" || exit 0
+        installed="${installed#linux }"
+        running="$(uname -r)"
+        [[ "${running/-/.}" == "$installed" ]] || printf '%s\n' REBOOT
+        ;;
+    *)
+        printf 'Usage: %s {date|weather|weather-select|volume|mic|recording|reboot}\n' "$0" >&2
+        exit 2
+        ;;
+esac

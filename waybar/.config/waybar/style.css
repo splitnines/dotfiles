@@ -1,0 +1,41 @@
+/* OneDark Polybar port: 24px high, flat black, compact text. */
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols", monospace;
+    font-size: 14px;
+    font-weight: normal;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar.main * {
+    font-size: 16px;
+}
+
+window#waybar {
+    background: #000000;
+    color: #abb2bf;
+}
+
+#workspaces { padding-left: 6px; }
+#workspaces button {
+    padding: 0 6px;
+    margin: 0;
+    min-width: 0;
+    background: transparent;
+    color: #3a698f;
+    box-shadow: none;
+}
+#workspaces button:hover { background: #282c34; }
+#workspaces button.active {
+    background: #3a698f;
+    color: #abb2bf;
+}
+#workspaces button.urgent { color: #e06c75; }
+
+#custom-date, #custom-weather { padding: 0 9px; }
+#custom-reboot, #custom-recording, #cpu, #disk, #memory,
+#battery, #custom-volume, #custom-mic { padding: 0 7px; }
+#custom-reboot, #custom-recording { color: #ff0000; }
+#custom-volume, #custom-mic { color: #3a698f; }
+#tray { padding: 0 8px; }

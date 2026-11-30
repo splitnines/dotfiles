@@ -1,0 +1,126 @@
+// Port of ~/.config/polybar/config.ini. Internal bar has battery;
+// external bar mirrors [bar/main-secondary] without battery.
+[
+  {
+    "name": "main",
+    "output": "eDP-1",
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "exclusive": true,
+    "spacing": 0,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["custom/date", "custom/weather"],
+    "modules-right": ["custom/reboot", "custom/recording", "cpu", "disk", "memory", "battery", "custom/volume", "custom/mic", "tray"],
+    "hyprland/workspaces": {
+      "all-outputs": false,
+      "sort-by-number": true,
+      "format": "{name}",
+      "on-scroll-up": "",
+      "on-scroll-down": ""
+    },
+    "custom/date": {
+      "exec": "/home/rickey/.config/waybar/bar-status date",
+      "interval": 1,
+      "format": "{}",
+      "on-click": "env GTK_THEME=Pinentry-OneDark gsimplecal"
+    },
+    "custom/weather": {
+      "exec": "/home/rickey/.config/waybar/bar-status weather",
+      "interval": 30,
+      "signal": 8,
+      "format": "{}",
+      "on-click": "/home/rickey/.config/waybar/bar-status weather-select"
+    },
+    "custom/reboot": {
+      "exec": "/home/rickey/.config/waybar/bar-status reboot",
+      "interval": 5,
+      "format": "{}"
+    },
+    "custom/recording": {
+      "exec": "/home/rickey/.config/waybar/bar-status recording",
+      "interval": 1,
+      "format": "{}"
+    },
+    "cpu": { "interval": 2, "format": "<span foreground='#3a698f'>c</span>{usage}" },
+    "disk": { "paths": ["/"], "interval": 10, "format": "<span foreground='#3a698f'>d</span>{percentage_used}" },
+    "memory": { "interval": 2, "format": "<span foreground='#3a698f'>m</span>{percentage}" },
+    "battery": {
+      "bat": "BAT0", "adapter": "AC", "interval": 1,
+      "format": "<span foreground='#3a698f'>b</span>{capacity}",
+      "format-charging": "", "format-full": ""
+    },
+    "custom/volume": {
+      "exec": "/home/rickey/.config/waybar/bar-status volume",
+      "interval": 1,
+      "format": "{}"
+    },
+    "custom/mic": {
+      "exec": "/home/rickey/.config/waybar/bar-status mic",
+      "interval": 1,
+      "format": "{}",
+      "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+      "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+    "tray": { "spacing": 6 }
+  },
+  {
+    "name": "main-secondary",
+    "output": "HDMI-A-1",
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "exclusive": true,
+    "spacing": 0,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["custom/date", "custom/weather"],
+    "modules-right": ["custom/reboot", "custom/recording", "cpu", "disk", "memory", "custom/volume", "custom/mic"],
+    "hyprland/workspaces": {
+      "all-outputs": false,
+      "sort-by-number": true,
+      "format": "{name}",
+      "on-scroll-up": "",
+      "on-scroll-down": ""
+    },
+    "custom/date": {
+      "exec": "/home/rickey/.config/waybar/bar-status date",
+      "interval": 1,
+      "format": "{}",
+      "on-click": "env GTK_THEME=Pinentry-OneDark gsimplecal"
+    },
+    "custom/weather": {
+      "exec": "/home/rickey/.config/waybar/bar-status weather",
+      "interval": 30,
+      "signal": 8,
+      "format": "{}",
+      "on-click": "/home/rickey/.config/waybar/bar-status weather-select"
+    },
+    "custom/reboot": {
+      "exec": "/home/rickey/.config/waybar/bar-status reboot",
+      "interval": 5,
+      "format": "{}"
+    },
+    "custom/recording": {
+      "exec": "/home/rickey/.config/waybar/bar-status recording",
+      "interval": 1,
+      "format": "{}"
+    },
+    "cpu": { "interval": 2, "format": "<span foreground='#3a698f'>c</span>{usage}" },
+    "disk": { "paths": ["/"], "interval": 10, "format": "<span foreground='#3a698f'>d</span>{percentage_used}" },
+    "memory": { "interval": 2, "format": "<span foreground='#3a698f'>m</span>{percentage}" },
+    "custom/volume": {
+      "exec": "/home/rickey/.config/waybar/bar-status volume",
+      "interval": 1,
+      "format": "{}"
+    },
+    "custom/mic": {
+      "exec": "/home/rickey/.config/waybar/bar-status mic",
+      "interval": 1,
+      "format": "{}",
+      "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+      "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    }
+  }
+]
