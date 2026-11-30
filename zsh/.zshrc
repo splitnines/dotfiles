@@ -391,7 +391,13 @@ fk() {
 }
 
 # copy to clipboard
-y() { command -v xclip >/dev/null 2>&1 && xclip -selection clipboard; }
+y() { 
+    if [[ "${XDG_SESSION_TYPE:-}" == wayland ]] && command -v wl-copy >/dev/null 2>&1; then
+        wl-copy
+    else
+        command -v xclip >/dev/null 2>&1 && xclip -selection clipboard;
+    fi
+}
 
 # toggle screenkey
 sk() {

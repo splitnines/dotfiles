@@ -63,8 +63,8 @@ hl.config({
         gaps_out         = 6,
         border_size      = 1,
         col              = {
-            active_border   = "rgba(61afefff)", -- OneDark blue
-            inactive_border = "rgba(282c34ff)", -- OneDark background
+            active_border   = "rgba(61afefff)",
+            inactive_border = "rgba(282c34ff)",
         },
         resize_on_border = true,
         allow_tearing    = false,
@@ -268,6 +268,9 @@ hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
 hl.bind(mainMod .. " + Escape",
     hl.dsp.exec_cmd(
         [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 15%; }']]))
+
+-- open url on the clipboard in the broswer
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(home .. "/.local/bin/browser-open"))
 
 -- Camera preview (floating/pinned by the window rule below) and recording toggle.
 hl.bind(mainMod .. " + SHIFT + F4", hl.dsp.exec_cmd(home .. "/.local/bin/camera-stream"))
