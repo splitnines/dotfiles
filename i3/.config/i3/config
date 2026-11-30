@@ -66,8 +66,8 @@ hide_edge_borders smart
 
 #                       border    bg        text   indicator child_border
 client.focused          $blue     $blue     $black $blue     $blue
-client.focused_inactive $black    $black    $fg    $black    $black
-client.unfocused        $black    $black    $gray  $black    $black
+client.focused_inactive $bg       $bg       $fg    $black    $gray
+client.unfocused        $bg       $bg       $gray  $black    $gray
 client.urgent           $red      $red      $black $red      $red
 client.placeholder      $bg       $bg       $fg    $bg       $bg
 
