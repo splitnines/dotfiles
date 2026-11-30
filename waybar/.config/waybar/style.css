@@ -1,7 +1,7 @@
 /* OneDark Polybar port: 24px high, flat black, compact text. */
 * {
     font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols", monospace;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: normal;
     border: none;
     border-radius: 0;
@@ -9,7 +9,7 @@
 }
 
 window#waybar.main * {
-    font-size: 16px;
+    font-size: 18;
 }
 
 window#waybar {

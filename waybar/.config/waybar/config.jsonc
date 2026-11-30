@@ -11,7 +11,7 @@
     "spacing": 0,
     "modules-left": ["hyprland/workspaces"],
     "modules-center": ["custom/date", "custom/weather"],
-    "modules-right": ["custom/reboot", "custom/recording", "cpu", "disk", "memory", "battery", "custom/volume", "custom/mic", "tray"],
+    "modules-right": ["custom/reboot", "custom/recording", "cpu", "disk", "memory", "battery", "custom/volume", "custom/mic"],
     "hyprland/workspaces": {
       "all-outputs": false,
       "sort-by-number": true,
