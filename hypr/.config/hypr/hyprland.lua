@@ -278,26 +278,28 @@ hl.bind(mainMod .. " + SHIFT + F5", hl.dsp.exec_cmd(home .. "/.local/bin/ffrecor
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))
--- Alt+Space: focus the pinned camera; press again to return to the last window.
+-- i3's focus mode_toggle: alternate between tiled and floating windows.
+-- Prefer the most recently focused window of the other type on this workspace.
 hl.bind(mainMod .. " + space", function()
     local current = hl.get_active_window()
-    if current and current.class == "ffplay" and current.pinned then
-        hl.dispatch(hl.dsp.focus({ last = true }))
-        return
-    end
+    if not current or not current.monitor then return end
 
-    local camera
-    for _, window in ipairs(hl.get_windows({ class = "ffplay" })) do
-        if window.mapped and window.pinned then
-            if current and current.monitor and window.monitor
-                and current.monitor.id == window.monitor.id then
-                camera = window
-                break
+    local workspace = hl.get_active_special_workspace(current.monitor)
+        or hl.get_active_workspace(current.monitor)
+    if not workspace then return end
+
+    local target, best_rank
+    for _, window in ipairs(hl.get_windows({ monitor = current.monitor })) do
+        if window.floating ~= current.floating and window.visible and not window.hidden
+            and window.workspace and (window.pinned or window.workspace.id == workspace.id) then
+            local rank = window.focus_history_id
+            if rank < 0 then rank = math.huge end -- Never focused: use only as a fallback.
+            if not target or rank < best_rank then
+                target, best_rank = window, rank
             end
-            camera = camera or window
         end
     end
-    if camera then hl.dispatch(hl.dsp.focus({ window = camera })) end
+    if target then hl.dispatch(hl.dsp.focus({ window = target })) end
 end)
 hl.bind(mainMod .. " + SHIFT + space", hl.dsp.group.toggle()) -- tabbed approximation
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
