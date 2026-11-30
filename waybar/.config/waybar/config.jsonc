@@ -17,30 +17,36 @@
       "sort-by-number": true,
       "format": "{name}",
       "on-scroll-up": "",
-      "on-scroll-down": ""
+      "on-scroll-down": "",
+      "tootip": false
     },
     "custom/date": {
       "exec": "/home/rickey/.config/waybar/bar-status date",
       "interval": 1,
       "format": "{}",
-      "on-click": "env GTK_THEME=Pinentry-OneDark gsimplecal"
+      "on-click": "env GTK_THEME=Pinentry-OneDark gsimplecal",
+      "tootip": false
     },
     "custom/weather": {
       "exec": "/home/rickey/.config/waybar/bar-status weather",
       "interval": 30,
       "signal": 8,
       "format": "{}",
-      "on-click": "/home/rickey/.config/waybar/bar-status weather-select"
+      "on-click": "/home/rickey/.config/waybar/bar-status weather-select",
+      "tooltip": false
     },
     "custom/reboot": {
       "exec": "/home/rickey/.config/waybar/bar-status reboot",
       "interval": 5,
-      "format": "{}"
+      "format": "{}",
+      "tooltip": false
     },
     "custom/recording": {
       "exec": "/home/rickey/.config/waybar/bar-status recording",
       "interval": 1,
-      "format": "{}"
+      "format": "{}",
+      "tooltip": false
+
     },
     "cpu": { "interval": 2, "format": "<span foreground='#3a698f'>c</span>{usage}" },
     "disk": { "paths": ["/"], "interval": 10, "format": "<span foreground='#3a698f'>d</span>{percentage_used}" },
@@ -53,7 +59,8 @@
     "custom/volume": {
       "exec": "/home/rickey/.config/waybar/bar-status volume",
       "interval": 1,
-      "format": "{}"
+      "format": "{}",
+      "tootip": false
     },
     "custom/mic": {
       "exec": "/home/rickey/.config/waybar/bar-status mic",
@@ -61,7 +68,8 @@
       "format": "{}",
       "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
       "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
-      "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+      "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+      "tootip": false
     },
     "tray": { "spacing": 6 }
   },
@@ -81,30 +89,35 @@
       "sort-by-number": true,
       "format": "{name}",
       "on-scroll-up": "",
-      "on-scroll-down": ""
+      "on-scroll-down": "",
+      "tooltip": false
     },
     "custom/date": {
       "exec": "/home/rickey/.config/waybar/bar-status date",
       "interval": 1,
       "format": "{}",
-      "on-click": "env GTK_THEME=Pinentry-OneDark gsimplecal"
+      "on-click": "env GTK_THEME=Pinentry-OneDark gsimplecal",
+      "tooltip": false
     },
     "custom/weather": {
       "exec": "/home/rickey/.config/waybar/bar-status weather",
       "interval": 30,
       "signal": 8,
       "format": "{}",
-      "on-click": "/home/rickey/.config/waybar/bar-status weather-select"
+      "on-click": "/home/rickey/.config/waybar/bar-status weather-select",
+      "tooltip": false
     },
     "custom/reboot": {
       "exec": "/home/rickey/.config/waybar/bar-status reboot",
       "interval": 5,
-      "format": "{}"
+      "format": "{}",
+      "tooltip": false
     },
     "custom/recording": {
       "exec": "/home/rickey/.config/waybar/bar-status recording",
       "interval": 1,
-      "format": "{}"
+      "format": "{}",
+      "tooltip": false
     },
     "cpu": { "interval": 2, "format": "<span foreground='#3a698f'>c</span>{usage}" },
     "disk": { "paths": ["/"], "interval": 10, "format": "<span foreground='#3a698f'>d</span>{percentage_used}" },
@@ -112,7 +125,8 @@
     "custom/volume": {
       "exec": "/home/rickey/.config/waybar/bar-status volume",
       "interval": 1,
-      "format": "{}"
+      "format": "{}",
+      "tooltip": false
     },
     "custom/mic": {
       "exec": "/home/rickey/.config/waybar/bar-status mic",
@@ -120,7 +134,8 @@
       "format": "{}",
       "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
       "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
-      "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+      "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+      "tooltip": false
     }
   }
 ]
