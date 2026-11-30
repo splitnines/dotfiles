@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=OneDarkDeep
+Description=One Dark-inspired theme matching the LightDM Slick Greeter
+Author=Local
+License=CC0
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=onedarkdeep
+Theme-API=2.0
