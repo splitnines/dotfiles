@@ -307,6 +307,8 @@ end)
 hl.bind(mainMod .. " + SHIFT + space", hl.dsp.group.toggle()) -- tabbed approximation
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- move current window to other monitro
 hl.bind(mainMod .. " + X", function()
     local current = hl.get_active_monitor()
     if not current then return end
@@ -329,13 +331,13 @@ for key, direction in pairs({
 end
 
 for i = 1, 10 do
-    local key = i % 10 -- Alt+0 means workspace 10.
+    local key = i % 10
     hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + " .. key,
         hl.dsp.window.move({ workspace = i }))
 end
 
--- Hyprland special workspace approximates the i3 scratchpad.
+-- Hyprland special workspace
 hl.bind(mainMod .. " + SHIFT + minus",
     hl.dsp.window.move({ workspace = "special:scratchpad" }))
 hl.bind(mainMod .. " + minus", hl.dsp.workspace.toggle_special("scratchpad"))
@@ -368,10 +370,8 @@ hl.bind(mainMod .. " + SHIFT + F9", hl.dsp.exec_cmd("brightnessctl --device='tpa
 
 -- Flameshot may require portal setup on Wayland; try it before relying on it.
 hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"))
+
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
--- i3 split h/v, focus parent, sticky, and focus mode_toggle have no
--- direct equivalent in this dwindle layout; no fake binds.
--- Alt+Shift+R (i3 restart) is intentionally left unset; Super+M logs out.
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
