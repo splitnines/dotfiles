@@ -410,6 +410,14 @@ hl.window_rule({
     no_focus = true,
 })
 
+-- move gsimplecal to the correct location
+hl.window_rule({
+    name  = "calendar-below-waybar",
+    match = { class = "^gsimplecal$" },
+    float = true,
+    move  = "(monitor_w-window_w)/2 30",
+})
+
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",

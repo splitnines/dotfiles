@@ -1,6 +1,6 @@
 /* OneDark GTK3 theme for pinentry-gtk. */
 
-@define-color onedark_bg #282c34;
+@define-color onedark_bg #000000;
 @define-color onedark_bg_dark #1e222a;
 @define-color onedark_bg_light #3e4451;
 @define-color onedark_fg #abb2bf;
