@@ -20,7 +20,7 @@
 ---- MONITORS ----
 ------------------
 
--- i3 local display_layout: internal 1920x1080 at (0,0), external at (1920,0).
+-- local display_layout: internal 1920x1080 at (0,0), external at (1920,0).
 -- Hyprland calls these connectors eDP-1 and HDMI-A-1 on this host.
 hl.monitor({
     output = "eDP-1", mode = "1920x1080@60", position = "0x0", scale = 1,
@@ -29,36 +29,16 @@ hl.monitor({
     output = "HDMI-A-1", mode = "1920x1080@60", position = "1920x0", scale = 1,
 })
 
-
----------------------
----- MY PROGRAMS ----
----------------------
-
--- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "dolphin"
-local menu        = "rofi -show run"
-
-
 -------------------
 ---- AUTOSTART ----
 -------------------
-
--- See https://wiki.hypr.land/configuring/core/autostart/
-
--- Only start installed Wayland-compatible services. This event does not run on reload.
--- X11-only i3 services (Polybar, picom, hsetroot, xset, xss-lock,
--- i3 autotiling, and the xrandr monitor script) must NOT be started here.
--- hyprlock/hypridle configs are prepared. After installing both packages and
--- verifying Super+L locks and unlocks successfully, uncomment hypridle below.
 hl.on("hyprland.start", function()
-    -- hl.exec_cmd("hypridle") -- 900-second auto-lock + lock before suspend
+    hl.exec_cmd("hypridle")
     hl.exec_cmd("waybar")
     hl.exec_cmd("dunst")
     hl.exec_cmd("nm-applet")
-    -- i3 starts these at login; the window rules below place the first two.
     hl.exec_cmd("thunderbird")
-    hl.exec_cmd("st")
+    hl.exec_cmd("kitty")
     hl.exec_cmd("chromium")
 end)
 
@@ -71,7 +51,6 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-
 
 -----------------------
 ----- PERMISSIONS -----
@@ -272,50 +251,17 @@ hl.device({
     sensitivity = -0.5,
 })
 
-
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
 
-local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+local mainMod = "ALT"
 
--- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
--- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M",
+-- Hyprland-only logout shortcut retained so Super+M still returns to SDDM.
+hl.bind("SUPER + M",
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
--- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
-
--- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
-for i = 1, 10 do
-    local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
-end
-
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-
--- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
-
--- Move/resize windows with mainMod + LMB/RMB and dragging
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind("SUPER + L", hl.dsp.exec_cmd("pidof hyprlock >/dev/null || hyprlock"))
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
@@ -336,31 +282,22 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 
--- Manual Wayland screen lock. Test after installing hyprlock; do not enable
--- the idle daemon until the password prompt unlocks reliably.
-hl.bind("SUPER + L", hl.dsp.exec_cmd("pidof hyprlock >/dev/null || hyprlock"))
 
--- i3 keymap (Mod1 = Alt). Keep the original SUPER+Q terminal, SUPER+C close,
--- and SUPER+M logout binds above as known-working fallback shortcuts.
-local i3mod = "ALT"
+-- Applications and launchers.
 local home = os.getenv("HOME")
-local function i3exec(key, command, opts)
-    hl.bind(i3mod .. " + " .. key, hl.dsp.exec_cmd(command), opts)
-end
-
--- Applications and scripts that do not depend on i3/X11.
-i3exec("T", "kitty")
-i3exec("Return", "kitty tmux new-session")
-i3exec("SHIFT + Return", "kitty --class floating-term tmux new-session")
-i3exec("C", "kitty --class floating-term bc")
-i3exec("SHIFT + B", home .. "/.local/bin/btt")
-i3exec("P", home .. "/.local/bin/passmenu-rofi")
-i3exec("SHIFT + A", "dunstctl history-pop")
-i3exec("D", "rofi -config " .. home .. "/.config/rofi/config.rasi -show drun")
-i3exec("SHIFT + D", "rofi -config " .. home .. "/.config/rofi/config.rasi -show run")
-i3exec("period", "rofi -modi emoji -show emoji")
-i3exec("Escape",
-    [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 15%; }']])
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty tmux new-session"))
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("kitty --class floating-term tmux new-session"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("kitty --class floating-term bc"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(home .. "/.local/bin/btt"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(home .. "/.local/bin/passmenu-rofi"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("dunstctl history-pop"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/.config/rofi/config.rasi -show drun"))
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/.config/rofi/config.rasi -show run"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
+hl.bind(mainMod .. " + Escape",
+    hl.dsp.exec_cmd(
+        [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 15%; }']]))
 
 -- i3 scripts retained only as commented reminders until ported to Wayland:
 -- Alt+Shift+S bspell-rofi (xclip), Alt+B browser-open (xclip),
@@ -369,36 +306,47 @@ i3exec("Escape",
 -- Alt+Z sk (screenkey is X11-only), and i3-toggle-* scripts (i3-msg).
 
 -- Window control.
-hl.bind(i3mod .. " + Q", hl.dsp.window.close())
-hl.bind(i3mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
-hl.bind(i3mod .. " + S", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(i3mod .. " + SHIFT + space", hl.dsp.group.toggle()) -- tabbed approximation
-hl.bind(i3mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(i3mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + space", hl.dsp.group.toggle()) -- tabbed approximation
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(mainMod .. " + X", function()
+    local current = hl.get_active_monitor()
+    if not current then return end
+
+    for _, monitor in ipairs(hl.get_monitors()) do
+        if monitor.id ~= current.id then
+            hl.dispatch(hl.dsp.workspace.move({ monitor = monitor.id }))
+            return
+        end
+    end
+end)
 
 for key, direction in pairs({
     H = "left", J = "down", K = "up", L = "right",
     left = "left", down = "down", up = "up", right = "right",
 }) do
-    hl.bind(i3mod .. " + " .. key, hl.dsp.focus({ direction = direction }))
-    hl.bind(i3mod .. " + SHIFT + " .. key,
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ direction = direction }))
+    hl.bind(mainMod .. " + SHIFT + " .. key,
         hl.dsp.window.move({ direction = direction }))
 end
 
 for i = 1, 10 do
-    local key = i % 10 -- i3: Alt+0 means workspace 10.
-    hl.bind(i3mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind(i3mod .. " + SHIFT + " .. key,
+    local key = i % 10 -- Alt+0 means workspace 10.
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key,
         hl.dsp.window.move({ workspace = i }))
 end
 
 -- Hyprland special workspace approximates the i3 scratchpad.
-hl.bind(i3mod .. " + SHIFT + minus",
+hl.bind(mainMod .. " + SHIFT + minus",
     hl.dsp.window.move({ workspace = "special:scratchpad" }))
-hl.bind(i3mod .. " + minus", hl.dsp.workspace.toggle_special("scratchpad"))
+hl.bind(mainMod .. " + minus", hl.dsp.workspace.toggle_special("scratchpad"))
 
 -- Resize mode. Escape, Return, or Alt+R returns to normal keybindings.
-hl.bind(i3mod .. " + R", hl.dsp.submap("resize"))
+hl.bind(mainMod .. " + R", hl.dsp.submap("resize"))
 hl.define_submap("resize", function()
     for key, delta in pairs({
         H = { -5, 0 }, J = { 0, 5 }, K = { 0, -5 }, L = { 5, 0 },
@@ -410,24 +358,24 @@ hl.define_submap("resize", function()
     end
     hl.bind("Return", hl.dsp.submap("reset"))
     hl.bind("Escape", hl.dsp.submap("reset"))
-    hl.bind(i3mod .. " + R", hl.dsp.submap("reset"))
+    hl.bind(mainMod .. " + R", hl.dsp.submap("reset"))
 end)
 
--- Audio, brightness and keyboard backlight from i3.
-i3exec("F1", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+-- Audio, brightness and keyboard backlight.
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
 hl.bind("F2", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"), { repeating = true })
 hl.bind("F3", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true })
-i3exec("F4", "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")
+hl.bind(mainMod .. " + F4", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
 hl.bind("F5", hl.dsp.exec_cmd("brightnessctl set 5%-"), { repeating = true })
 hl.bind("F6", hl.dsp.exec_cmd("brightnessctl set +5%"), { repeating = true })
-i3exec("F9", "brightnessctl --device='tpacpi::kbd_backlight' set 2")
-i3exec("SHIFT + F9", "brightnessctl --device='tpacpi::kbd_backlight' set 0")
+hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("brightnessctl --device='tpacpi::kbd_backlight' set 2"))
+hl.bind(mainMod .. " + SHIFT + F9", hl.dsp.exec_cmd("brightnessctl --device='tpacpi::kbd_backlight' set 0"))
 
 -- Flameshot may require portal setup on Wayland; try it before relying on it.
 hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"))
-i3exec("SHIFT + C", "hyprctl reload")
--- i3 split h/v, focus parent, sticky, focus mode_toggle, and workspace-to-next-
--- monitor have no direct equivalents in this dwindle layout; no fake binds.
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
+-- i3 split h/v, focus parent, sticky, and focus mode_toggle have no
+-- direct equivalent in this dwindle layout; no fake binds.
 -- Alt+Shift+R (i3 restart) is intentionally left unset; Super+M logs out.
 
 --------------------------------
@@ -479,32 +427,32 @@ hl.window_rule({
     float = true,
 })
 
--- i3 assign/for_window equivalents. Verify actual app IDs with hyprctl clients.
+-- assign/for_window equivalents. Verify actual app IDs with hyprctl clients.
 hl.window_rule({
-    name = "i3-chromium-ws4",
+    name = "chromium-ws4",
     match = { class = "^(chromium|Chromium)$" },
     workspace = "4",
 })
 hl.window_rule({
-    name = "i3-thunderbird-ws2",
-    match = { class = "^(thunderbird|Thunderbird)$" },
+    name = "thunderbird-ws2",
+    match = { class = "^org[.]mozilla[.]Thunderbird$" },
     workspace = "2",
 })
 hl.window_rule({
-    name = "i3-floating-term",
+    name = "floating-term",
     match = { class = "^floating-term$" },
     float = true,
     size = "1100 700",
     move = "(monitor_w-window_w)/2 (monitor_h-window_h)/2",
 })
 hl.window_rule({
-    name = "i3-ffplay-camera",
+    name = "ffplay-camera",
     match = { class = "^ffplay$" },
     float = true,
     size = "306 174",
 })
 hl.window_rule({
-    name = "i3-flameshot",
+    name = "flameshot",
     match = { class = "^[Ff]lameshot$" },
     float = true,
     size = "1000 700",
