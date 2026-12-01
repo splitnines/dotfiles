@@ -51,9 +51,9 @@ hl.config({
             border_inactive = "rgba(263b4dff)",
         },
         groupbar = {
-            height = 22,          -- overall bar height
-            indicator_height = 4, -- thickness of the colored line
-            indicator_gap = 2,    -- space between line and titles
+            height = 22,
+            indicator_height = 4,
+            indicator_gap = 2,
             font_size = 12,
             text_color = "rgba(ffffffff)",
             col = {
@@ -265,6 +265,7 @@ hl.bind(mainMod .. " + space", function()
     if target then hl.dispatch(hl.dsp.focus({ window = target })) end
 end)
 
+-- grouped window controls
 hl.bind(mainMod .. " + SHIFT + space", hl.dsp.group.toggle())
 hl.bind(mainMod .. " + Tab", hl.dsp.group.next())
 hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.next("b"))
@@ -272,7 +273,6 @@ hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.next("b"))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- move current window to other monitro
 hl.bind(mainMod .. " + X", function()
     local current = hl.get_active_monitor()
     if not current then return end
@@ -340,10 +340,6 @@ hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
-
--- See https://wiki.hypr.land/configuring/core/rules/
-
--- Ignore maximize requests from all apps
 local suppressMaximizeRule = hl.window_rule({
     name           = "suppress-maximize-events",
     match          = { class = ".*" },
@@ -352,7 +348,6 @@ local suppressMaximizeRule = hl.window_rule({
 })
 suppressMaximizeRule:set_enabled(true)
 
--- Fix some dragging issues with XWayland
 hl.window_rule({
     name     = "fix-xwayland-drags",
     match    = {
@@ -367,7 +362,6 @@ hl.window_rule({
     no_focus = true,
 })
 
--- move gsimplecal to the correct location
 hl.window_rule({
     name  = "calendar-below-waybar",
     match = { class = "^gsimplecal$" },
@@ -375,15 +369,6 @@ hl.window_rule({
     move  = "(monitor_w-window_w)/2 30",
 })
 
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
-
--- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
     match = { class = "hyprland-run" },
@@ -392,7 +377,6 @@ hl.window_rule({
     float = true,
 })
 
--- assign apps to a workspace
 hl.window_rule({
     name = "chromium-ws4",
     match = { class = "^(chromium|Chromium)$" },
@@ -404,7 +388,6 @@ hl.window_rule({
     workspace = "2",
 })
 
--- floating terminal
 hl.window_rule({
     name = "floating-term",
     match = { class = "^floating-term$" },
@@ -413,8 +396,6 @@ hl.window_rule({
     move = "(monitor_w-window_w)/2 (monitor_h-window_h)/2",
 })
 
--- Camera preview: floating on the selected monitor, visible on its workspaces.
--- Alt+left-drag moves it; pinned windows are not cloned across monitors.
 hl.window_rule({
     name = "ffplay-camera",
     match = { class = "^ffplay$" },
