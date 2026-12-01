@@ -121,7 +121,6 @@ hl.config({
 ----------------
 ----  MISC  ----
 ----------------
-
 hl.config({
     misc = {
         force_default_wallpaper  = 0, -- plain background until a Wayland wallpaper tool is installed
@@ -131,22 +130,18 @@ hl.config({
     },
 })
 
-
 ----------------
 ---- LAYERS ----
 ----------------
-
 hl.config({
     layers = {
         allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window
     },
 })
 
-
 ---------------
 ---- INPUT ----
 ---------------
-
 hl.config({
     input = {
         kb_layout    = "us",
@@ -157,7 +152,7 @@ hl.config({
 
         follow_mouse = 1,
 
-        sensitivity  = 0, -- -1.0 - 1.0, 0 means no modification.
+        sensitivity  = 0,
 
         touchpad     = {
             natural_scroll = false,
@@ -171,8 +166,6 @@ hl.gesture({
     action = "workspace"
 })
 
--- Example per-device config
--- See https://wiki.hypr.land/configuring/core/devices/ for more
 hl.device({
     name        = "epic-mouse-v1",
     sensitivity = -0.5,
@@ -184,8 +177,7 @@ hl.device({
 
 local mainMod = "ALT"
 
--- Hyprland-only logout shortcut retained so Super+M still returns to SDDM.
-hl.bind("SUPER + M",
+hl.bind("SUPER + Q",
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
 hl.bind("SUPER + L", hl.dsp.exec_cmd("pidof hyprlock >/dev/null || hyprlock"))
