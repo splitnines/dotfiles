@@ -1,9 +1,6 @@
 ------------------
 ---- MONITORS ----
 ------------------
-
--- local display_layout: internal 1920x1080 at (0,0), external at (1920,0).
--- Hyprland calls these connectors eDP-1 and HDMI-A-1 on this host.
 hl.monitor({
     output = "eDP-1", mode = "1920x1080@60", position = "0x0", scale = 1,
 })
@@ -18,45 +15,20 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("waybar")
     hl.exec_cmd("dunst")
-    -- hl.exec_cmd("nm-applet")
     hl.exec_cmd("thunderbird")
     hl.exec_cmd("kitty")
     hl.exec_cmd("chromium")
 end)
 
-
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
-
--- See https://wiki.hypr.land/configuring/core/environment-variables/
-
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 -----------------------
------ PERMISSIONS -----
------------------------
-
--- See https://wiki.hypr.land/configuring/core/advanced-configuration/permissions/
--- Please note permission changes here require a Hyprland restart and are not applied on-the-fly
--- for security reasons
-
--- hl.config({
---   ecosystem = {
---     enforce_permissions = true,
---   },
--- })
-
--- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
--- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
--- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
-
------------------------
 ---- LOOK AND FEEL ----
 -----------------------
-
--- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
         gaps_in          = 4,
@@ -106,9 +78,9 @@ hl.curve("easy", { type = "spring", mass = 1, stiffness = 700, damping = 60 })
 
 hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows", enabled = true, speed = 1.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 1.1, bezier = "linear", style = "slide" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 0.8, bezier = "linear", style = "slide" })
+hl.animation({ leaf = "windows", enabled = true, speed = 2.47, spring = "easy" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2.47, bezier = "linear", style = "slide" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2.47, bezier = "linear", style = "slide" })
 hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
@@ -117,9 +89,9 @@ hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQu
 hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "slide" })
-hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "slide" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "slide" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2.47, bezier = "almostLinear", style = "slide" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 2.47, bezier = "almostLinear", style = "slide" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 2.47, bezier = "almostLinear", style = "slide" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
 -- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more

@@ -17,12 +17,46 @@ exec 9>"${pid_file}.lock"
 flock -n 9 || exit 0
 
 if [[ -r "$pid_file" ]]; then
-    IFS= read -r pid <"$pid_file"
+    {
+        IFS= read -r pid || true
+        IFS= read -r output || true
+    } <"$pid_file"
+
     if [[ "$pid" =~ ^[0-9]+$ ]] &&
         [[ "$(ps -p "$pid" -o comm= 2>/dev/null | tr -d ' ')" == wf-recorder ]]; then
         kill -TERM "$pid" 2>/dev/null || true
+        notify 'Screen recording' 'Stopping and syncing recording'
+
+        # Wait for wf-recorder to finish writing the MP4.
+        for ((i = 0; i < 150; i++)); do
+            [[ "$(ps -p "$pid" -o comm= 2>/dev/null | tr -d ' ')" != wf-recorder ]] && break
+            sleep 0.2
+        done
+        if [[ "$(ps -p "$pid" -o comm= 2>/dev/null | tr -d ' ')" == wf-recorder ]]; then
+            notify 'Screen recording' 'Recorder did not finish; sync skipped'
+            exit 1
+        fi
+
         rm -f "$pid_file"
-        notify 'Screen recording' 'Stopping recording (finalizing MP4)'
+        if [[ -n "${output:-}" && -s "$output" ]]; then
+            synced="${output%.mp4}-synced.mp4"
+            if ffmpeg -hide_banner -loglevel error -n -i "$output" \
+                -map 0:v:0 -map 0:a:0 \
+                -c:v copy -af "adelay=300:all=1" \
+                -c:a aac -b:a 192k "$synced" >>"$log_file" 2>&1; then
+                if mv -- "$synced" "$output"; then
+                    notify 'Screen recording saved' "$output"
+                else
+                    notify 'Screen recording sync failed' "Could not replace $output; corrected file: $synced"
+                    exit 1
+                fi
+            else
+                notify 'Screen recording sync failed' "Original preserved: $output; see $log_file"
+                exit 1
+            fi
+        else
+            notify 'Screen recording' 'Output path unavailable; sync skipped'
+        fi
         exit 0
     fi
     rm -f "$pid_file"
@@ -45,15 +79,17 @@ output="$record_dir/video-$(date '+%Y-%m-%d_%H_%M_%S').mp4"
 
 nohup wf-recorder \
     -o "$monitor" \
-    -f "$output" --audio \
-    -r 30 \
+    -f "$output" \
+    --audio \
+    -r 60 \
+    -D \
     -c libx264 \
     -p qp=0 \
     -x yuv420p \
     >"$log_file" 2>&1 </dev/null 9>&- &
 
 pid=$!
-printf '%s\n' "$pid" >"$pid_file"
+printf '%s\n%s\n' "$pid" "$output" >"$pid_file"
 sleep 1
 
 if [[ "$(ps -p "$pid" -o comm= 2>/dev/null | tr -d ' ')" != wf-recorder ]]; then
