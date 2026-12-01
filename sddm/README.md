@@ -9,7 +9,7 @@
 2. Install SDDM and the theme font:
 
    ```sh
-   sudo pacman -S --needed sddm ttf-jetbrains-mono
+   sudo pacman -S sddm
    ```
 
 3. Install the wallpaper, theme, and SDDM config from the repo:
@@ -22,9 +22,10 @@
    sudo install -Dm644 sddm.conf /etc/sddm.conf.d/onedarkdeep.conf
    ```
 
-4. Enable SDDM as the display manager, then reboot:
+4. Disable LightDM and enable SDDM as the display manager, then reboot:
 
    ```sh
+   sudo systemctl disable lightdm.service
    sudo systemctl enable --force sddm.service
    sudo reboot
    ```
