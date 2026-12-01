@@ -19,7 +19,7 @@ window#waybar {
 
 #workspaces { padding-left: 6px; }
 #workspaces button {
-    padding: 0 6px;
+    padding: 0 10px;
     margin: 0;
     min-width: 0;
     background: transparent;
@@ -38,4 +38,3 @@ window#waybar {
 #battery, #custom-volume, #custom-mic { padding: 0 7px; }
 #custom-reboot, #custom-recording { color: #ff0000; }
 #custom-volume, #custom-mic { color: #3a698f; }
-#tray { padding: 0 8px; }

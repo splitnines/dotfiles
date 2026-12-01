@@ -1,5 +1,3 @@
-// Port of ~/.config/polybar/config.ini. Internal bar has battery;
-// external bar mirrors [bar/main-secondary] without battery.
 [
   {
     "name": "main",
