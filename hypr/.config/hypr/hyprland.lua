@@ -62,7 +62,6 @@ hl.config({
             },
         },
     },
-
     decoration = {
         rounding         = 3,
         rounding_power   = 2,
@@ -185,7 +184,6 @@ hl.device({
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
-
 local mainMod = "ALT"
 
 hl.bind("SUPER + Q",
@@ -227,7 +225,6 @@ hl.bind(mainMod .. " + Escape",
     hl.dsp.exec_cmd(
         [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 15%; }']]))
 
--- open url on the clipboard in the broswer
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(home .. "/.local/bin/browser-open"))
 
 hl.bind(mainMod .. " + SHIFT + F4", hl.dsp.exec_cmd(home .. "/.local/bin/camera-stream"))
@@ -235,7 +232,7 @@ hl.bind(mainMod .. " + SHIFT + F5", hl.dsp.exec_cmd(home .. "/.local/bin/ffrecor
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
--- toggle floating
+
 hl.bind(mainMod .. " + S", function()
     hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
     hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700 }))
