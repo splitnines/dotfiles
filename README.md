@@ -25,6 +25,8 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/).
 ## Programs
 
 - Bash
+- Hyprland
+- Kitty
 - Neovim
 - Pi
 - Picom
@@ -33,6 +35,7 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/).
 - Rofi
 - SSH
 - Screenkey
+- Waybar
 - WirePlumber
 - Zathura
 - Zsh
@@ -44,28 +47,35 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ## Directories
 
-- `applications/`
-- `autotiling/`
-- `bash/`
-- `config/`
-- `dunst/`
-- `i3/`
-- `local-bin/`
-- `nvim/`
-- `pi/`
-- `picom/`
-- `polybar/`
-- `ranger/`
-- `rofi/`
-- `screenkey/`
-- `ssh/`
-- `tests/`
-- `themes/`
-- `tmux/`
-- `top/`
-- `wireplumber/`
-- `zathura/`
-- `zsh/`
+- `/applications`
+- `/autotiling`
+- `/bash`
+- `/config`
+- `/dunst`
+- `/fastfetch`
+- `/flameshot`
+- `/hypr`
+- `/i3`
+- `/kitty`
+- `/local-bin`
+- `/nvim`
+- `/pi`
+- `/picom`
+- `/polybar`
+- `/ranger`
+- `/rofi`
+- `/screenkey`
+- `/sddm`
+- `/ssh`
+- `/themes`
+- `/thunderbird`
+- `/tmux`
+- `/top`
+- `/waybar`
+- `/wireplumber`
+- `/xdg-desktop-portal`
+- `/zathura`
+- `/zsh`
 
 ## Files
 
