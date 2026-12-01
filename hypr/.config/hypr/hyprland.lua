@@ -33,7 +33,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 ---- LOOK AND FEEL ----
 -----------------------
 hl.config({
-    general = {
+    general    = {
         gaps_in          = 4,
         gaps_out         = 6,
         border_size      = 1,
@@ -44,6 +44,23 @@ hl.config({
         resize_on_border = true,
         allow_tearing    = false,
         layout           = "dwindle",
+    },
+    group      = {
+        col = {
+            border_active = "rgba(61afefff)",
+            border_inactive = "rgba(263b4dff)",
+        },
+        groupbar = {
+            height = 22,          -- overall bar height
+            indicator_height = 4, -- thickness of the colored line
+            indicator_gap = 2,    -- space between line and titles
+            font_size = 12,
+            text_color = "rgba(ffffffff)",
+            col = {
+                active = "rgba(61afefff)",
+                inactive = "rgba(263b4dff)",
+            },
+        },
     },
 
     decoration = {
@@ -97,21 +114,18 @@ hl.animation({ leaf = "workspacesIn", enabled = true, speed = 2.47, bezier = "al
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 2.47, bezier = "almostLinear", style = "slide" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
--- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
 hl.config({
     dwindle = {
-        preserve_split = true, -- You probably want this
+        preserve_split = true,
     },
 })
 
--- See https://wiki.hypr.land/configuring/layouts/master-layout/ for more
 hl.config({
     master = {
         new_status = "master",
     },
 })
 
--- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
 hl.config({
     scrolling = {
         fullscreen_on_one_column = true,
@@ -123,7 +137,7 @@ hl.config({
 ----------------
 hl.config({
     misc = {
-        force_default_wallpaper  = 0, -- plain background until a Wayland wallpaper tool is installed
+        force_default_wallpaper  = 0,
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
         background_color         = 0xff000000
@@ -135,7 +149,7 @@ hl.config({
 ----------------
 hl.config({
     layers = {
-        allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window
+        allow_new_top_layers_over_existing_fullscreen = true,
     },
 })
 
@@ -149,11 +163,8 @@ hl.config({
         kb_model     = "",
         kb_options   = "",
         kb_rules     = "",
-
         follow_mouse = 1,
-
         sensitivity  = 0,
-
         touchpad     = {
             natural_scroll = false,
         },
@@ -200,8 +211,6 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
-
-
 -- Applications and launchers.
 local home = os.getenv("HOME")
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
@@ -221,14 +230,17 @@ hl.bind(mainMod .. " + Escape",
 -- open url on the clipboard in the broswer
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(home .. "/.local/bin/browser-open"))
 
--- Camera preview (floating/pinned by the window rule below) and recording toggle.
 hl.bind(mainMod .. " + SHIFT + F4", hl.dsp.exec_cmd(home .. "/.local/bin/camera-stream"))
 hl.bind(mainMod .. " + SHIFT + F5", hl.dsp.exec_cmd(home .. "/.local/bin/ffrecord-wayland"))
 
--- Window control.
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
-hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))
+-- toggle floating
+hl.bind(mainMod .. " + S", function()
+    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+    hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700 }))
+    hl.dispatch(hl.dsp.window.center())
+end)
 
 -- alternate between tiled and floating windows.
 hl.bind(mainMod .. " + space", function()
@@ -253,7 +265,10 @@ hl.bind(mainMod .. " + space", function()
     if target then hl.dispatch(hl.dsp.focus({ window = target })) end
 end)
 
-hl.bind(mainMod .. " + SHIFT + space", hl.dsp.group.toggle()) -- tabbed approximation
+hl.bind(mainMod .. " + SHIFT + space", hl.dsp.group.toggle())
+hl.bind(mainMod .. " + Tab", hl.dsp.group.next())
+hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.next("b"))
+
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
