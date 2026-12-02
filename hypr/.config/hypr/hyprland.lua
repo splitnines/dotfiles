@@ -186,11 +186,8 @@ hl.device({
 ---------------------
 local mainMod = "ALT"
 
-hl.bind("SUPER + Q",
-    hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-
+hl.bind("SUPER + Q", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind("SUPER + L", hl.dsp.exec_cmd("pidof hyprlock >/dev/null || hyprlock"))
-
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 2.0 @DEFAULT_AUDIO_SINK@ 10%+"),
