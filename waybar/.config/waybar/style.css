@@ -9,7 +9,7 @@
 }
 
 window#waybar.main * {
-    font-size: 18;
+    font-size: 18px;
 }
 
 window#waybar {
