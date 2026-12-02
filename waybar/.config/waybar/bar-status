@@ -67,7 +67,7 @@ volume)
     if [[ "$output" == *MUTED* ]]; then
         printf '%s\n' 'v̶'
     else
-        percent="$(awk '{printf "%.0f", $2 * 100}' <<<"$output")"
+        percent="$(awk '{printf "%.0f", $2 * 50}' <<<"$output")"
         # printf 'v%s\n' "${percent:-0}"
         printf 'v<span foreground="#abb2bf">%s</span>' "${percent:-0}"
     fi
