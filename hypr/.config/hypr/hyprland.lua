@@ -222,9 +222,10 @@ local home = os.getenv("HOME")
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty tmux new-session"))
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("kitty --class floating-term tmux new-session"))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("kitty --class floating-term bc"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("kitty --class bc-term bc -q"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(home .. "/.local/bin/btt"))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(home .. "/.local/bin/passmenu-rofi"))
+hl.bind(mainMod .. " + P",
+    hl.dsp.exec_cmd(home .. "/.local/bin/passmenu-rofi -theme-str 'window { width: 20%; height: 26%; }'"))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("dunstctl history-pop"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/.config/rofi/config.rasi -show drun"))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/.config/rofi/config.rasi -show run"))
@@ -388,6 +389,14 @@ hl.window_rule({
     match = { class = "^floating-term$" },
     float = true,
     size = "1100 700",
+    move = "(monitor_w-window_w)/2 (monitor_h-window_h)/2",
+})
+
+hl.window_rule({
+    name = "bc-term",
+    match = { class = "^bc-term$" },
+    float = true,
+    size = "700 400",
     move = "(monitor_w-window_w)/2 (monitor_h-window_h)/2",
 })
 
