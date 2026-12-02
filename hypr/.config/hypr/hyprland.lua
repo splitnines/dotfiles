@@ -234,7 +234,7 @@ hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
 hl.bind(mainMod .. " + Escape",
     hl.dsp.exec_cmd(
-        [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 15%; }']]))
+        [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 16%; }']]))
 
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(home .. "/.local/bin/browser-open"))
 
