@@ -98,7 +98,7 @@ if [[ -s $HOME/.config/shell/onedark-colors.sh ]]; then
 fi
 
 # Tab completion
-zstyle ':completion:*' menu yes select
+# zstyle ':completion:*' menu yes select
 zstyle ':completion:*' verbose yes
 zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
 zstyle ':completion:*' group-name ''
@@ -108,6 +108,7 @@ zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "$HOME/.cache/zsh/zcompcache"
 setopt AUTO_MENU AUTO_LIST COMPLETE_IN_WORD ALWAYS_TO_END
+unsetopt MENU_COMPLETE
 setopt AUTO_PARAM_SLASH LIST_PACKED
 
 # define g for git tab-complete
