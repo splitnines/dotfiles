@@ -1,4 +1,4 @@
--- Standalone Neovim configuration.
+-- init -- Standalone Neovim configuration.
 --
 -- ============================================================================
 -- Options
@@ -32,6 +32,7 @@ vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 vim.opt.autoread = true
 vim.opt.clipboard = "unnamedplus"
+vim.opt.fillchars:append({ eob = " " })
 
 vim.diagnostic.config({ underline = false })
 
