@@ -49,7 +49,7 @@ weather-select)
     ((${#rows[@]})) || exit 0
     choice="$(printf '%s\n' "${rows[@]}" |
         rofi -dmenu -p weather -location 2 -yoffset 50 \
-            -theme-str 'window { width: 22%; height: 18%; }')" || exit 0
+            -theme-str 'window { width: 22%; height: 22%; }')" || exit 0
 
     for i in "${!rows[@]}"; do
         if [[ "$choice" == "${rows[i]}" ]]; then

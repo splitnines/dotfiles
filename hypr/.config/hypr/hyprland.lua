@@ -29,7 +29,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general    = {
         gaps_in          = 4,
-        gaps_out         = 6,
+        gaps_out         = 2,
         border_size      = 2,
         col              = {
             active_border   = "rgba(61afefff)",
