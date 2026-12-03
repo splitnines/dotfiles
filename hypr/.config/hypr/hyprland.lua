@@ -362,7 +362,7 @@ hl.window_rule({
     name  = "calendar-below-waybar",
     match = { class = "^gsimplecal$" },
     float = true,
-    move  = "(monitor_w-window_w)/2 30",
+    move  = "(monitor_w-window_w)/2 50",
 })
 
 hl.window_rule({

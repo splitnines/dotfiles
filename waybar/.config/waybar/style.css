@@ -34,8 +34,9 @@ window#waybar {
     background: #3a698f;
     color: #000000;
 }
-#workspaces button:hover { 
+#workspaces button:not(.active):hover { 
     background: #282c34;
+    color: #abb2bf;
 }
 #workspaces button.urgent { 
     color: #e06c75;
