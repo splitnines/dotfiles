@@ -1,0 +1,11 @@
+stow -D autotiling i3 picom polybar screenkey
+
+sudo pacman -Rns i3-wm i3blocks i3lock i3status \
+    xorg-xev xorg-xinit xorg-xinput xorg-xmodmap \
+    xorg-xrdb xorg-xset xterm
+
+pacman -Qi bsdmainutils-debug cyrus-sasl-xoauth2-git-debug farbfeld-debug \
+    haskell-generically quilt simde uthash
+
+sudo pacman -Rns bsdmainutils-debug cyrus-sasl-xoauth2-git-debug \
+    farbfeld-debug haskell-generically quilt simde uthash
