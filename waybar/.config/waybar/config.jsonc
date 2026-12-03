@@ -17,7 +17,7 @@
       "format": "{name}",
       "on-scroll-up": "",
       "on-scroll-down": "",
-      "tooltip": false
+      "tooltip": true
     },
     "custom/date": {
       "exec": "/home/rickey/.config/waybar/bar-status date",
@@ -90,7 +90,7 @@
       "format": "{name}",
       "on-scroll-up": "",
       "on-scroll-down": "",
-      "tooltip": false
+      "tooltip": true
     },
     "custom/date": {
       "exec": "/home/rickey/.config/waybar/bar-status date",

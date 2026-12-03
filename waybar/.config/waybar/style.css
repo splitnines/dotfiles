@@ -2,7 +2,7 @@
     font-family: "JetBrainsMono Nerd Font Propo";
     font-weight: normal;
     border: none;
-    border-radius: 3px;
+    border-radius: 8px;
     min-height: 0px;
 }
 
@@ -28,7 +28,7 @@ window#waybar {
     background: transparent;
     color: #3a698f;
     box-shadow: none;
-    border-radius: 3px;
+    border-radius: 8px;
 }
 #workspaces button.active {
     background: #3a698f;
