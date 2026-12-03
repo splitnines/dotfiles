@@ -39,8 +39,8 @@ entry {
   border: 1px solid @onedark_bg_light;
   border-radius: 4px;
   padding: 5px 7px;
-  selection-background-color: @onedark_blue;
-  selection-color: @onedark_bg;
+  /* selection-background-color: @onedark_blue; */
+  /* selection-color: @onedark_bg; */
   box-shadow: none;
   text-shadow: none;
 }
