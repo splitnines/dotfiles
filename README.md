@@ -44,7 +44,6 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/).
 ## Directories
 
 - `/applications`
-- `/autotiling`
 - `/bash`
 - `/config`
 - `/dunst`
