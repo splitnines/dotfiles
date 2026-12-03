@@ -496,7 +496,8 @@ local plugin_telescope = {
         local themes = require("telescope.themes")
         telescope.setup({
             defaults = {
-                borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
+                border = true,
+                borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
                 initial_mode = "normal",
                 mappings = {
                     i = {
@@ -686,7 +687,7 @@ local plugin_lsp = {
     config = function()
         require("mason").setup({
             ui = {
-                border = "single",
+                border = "rounded",
             },
         })
 
@@ -1070,16 +1071,7 @@ require("lazy").setup({
     -- Keep runtime-generated state out of this one-file config directory.
     lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json",
     ui = {
-        border = {
-            { "┌", "LazyBorder" },
-            { "─", "LazyBorder" },
-            { "┐", "LazyBorder" },
-            { "│", "LazyBorder" },
-            { "┘", "LazyBorder" },
-            { "─", "LazyBorder" },
-            { "└", "LazyBorder" },
-            { "│", "LazyBorder" },
-        },
+        border = "rounded",
     },
 })
 

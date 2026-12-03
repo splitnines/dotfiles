@@ -4,12 +4,6 @@
 hl.monitor({
     output = "", mode = "preferred", position = "auto", scale = 1,
 })
--- hl.monitor({
---     output = "eDP-1", mode = "1920x1080@60", position = "0x0", scale = 1,
--- })
--- hl.monitor({
---     output = "HDMI-A-1", mode = "1920x1080@60", position = "1920x0", scale = 1,
--- })
 
 -------------------
 ---- AUTOSTART ----
@@ -36,7 +30,7 @@ hl.config({
     general    = {
         gaps_in          = 4,
         gaps_out         = 6,
-        border_size      = 1,
+        border_size      = 2,
         col              = {
             active_border   = "rgba(61afefff)",
             inactive_border = "rgba(263b4dff)",
@@ -63,8 +57,8 @@ hl.config({
         },
     },
     decoration = {
-        rounding         = 3,
-        rounding_power   = 2,
+        rounding         = 8,
+        rounding_power   = 3,
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
         shadow           = {
@@ -240,7 +234,7 @@ hl.bind(mainMod .. " + SHIFT + F4", hl.dsp.exec_cmd(home .. "/.local/bin/camera-
 hl.bind(mainMod .. " + SHIFT + F5", hl.dsp.exec_cmd(home .. "/.local/bin/ffrecord-wayland"))
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
 
 hl.bind(mainMod .. " + S", function()
     hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
@@ -271,10 +265,7 @@ hl.bind(mainMod .. " + space", function()
     if target then hl.dispatch(hl.dsp.focus({ window = target })) end
 end)
 
--- grouped window controls
-hl.bind(mainMod .. " + SHIFT + space", hl.dsp.group.toggle())
-hl.bind(mainMod .. " + Tab", hl.dsp.group.next())
-hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.next("b"))
+hl.bind(mainMod .. " + Tab", hl.dsp.window.cycle_next())
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
