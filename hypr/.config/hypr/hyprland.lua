@@ -17,7 +17,7 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
--- CONFIGS
+-- CONFIG
 hl.config({
     general    = {
         gaps_in          = 4,
@@ -28,24 +28,11 @@ hl.config({
             inactive_border = "rgba(263b4dff)",
         },
         resize_on_border = true,
-        allow_tearing    = false,
-        layout           = "dwindle",
     },
     group      = {
         col = {
             border_active = "rgba(61afefff)",
             border_inactive = "rgba(263b4dff)",
-        },
-        groupbar = {
-            height = 22,
-            indicator_height = 4,
-            indicator_gap = 2,
-            font_size = 12,
-            text_color = "rgba(ffffffff)",
-            col = {
-                active = "rgba(61afefff)",
-                inactive = "rgba(263b4dff)",
-            },
         },
     },
     decoration = {
@@ -53,75 +40,23 @@ hl.config({
         rounding_power   = 3,
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
-        shadow           = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
-        },
         blur             = {
-            enabled  = false,
-            size     = 3,
-            passes   = 1,
-            vibrancy = 0.1696,
+            enabled = false,
         },
     },
-    animations = {
-        enabled = true,
-    },
-})
-
-hl.config({
-    dwindle = {
+    dwindle    = {
         preserve_split = true,
     },
-})
-
-hl.config({
-    master = {
-        new_status = "master",
-    },
-})
-
-hl.config({
-    scrolling = {
-        fullscreen_on_one_column = true,
-    },
-})
-
-hl.config({
-    misc = {
+    misc       = {
         force_default_wallpaper  = 0,
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
-        background_color         = 0xff000000
-    },
-})
-
-hl.config({
-    layers = {
-        allow_new_top_layers_over_existing_fullscreen = true,
-    },
-})
-
-hl.config({
-    input = {
-        kb_layout    = "us",
-        kb_variant   = "",
-        kb_model     = "",
-        kb_options   = "",
-        kb_rules     = "",
-        follow_mouse = 1,
-        sensitivity  = 0,
-        touchpad     = {
-            natural_scroll = false,
-        },
+        background_color         = 0x000000
     },
 })
 
 -- CURVES
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
 hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
@@ -153,12 +88,6 @@ hl.gesture({
     action = "workspace"
 })
 
--- DEVICES
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
-
 -- KEYBINDINGS
 local mainMod = "ALT"
 local home = os.getenv("HOME")
@@ -168,70 +97,33 @@ hl.bind("F2", hl.dsp.exec_cmd("wpctl set-volume -l 2.0 @DEFAULT_AUDIO_SINK@ 10%-
     { repeating = true })
 hl.bind("F3", hl.dsp.exec_cmd("wpctl set-volume -l 2.0 @DEFAULT_AUDIO_SINK@ 10%+"),
     { repeating = true })
+hl.bind(mainMod .. " + SHIFT + F4", hl.dsp.exec_cmd(home .. "/.local/bin/camera-stream"))
 hl.bind("F5", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind(mainMod .. " + SHIFT + F5", hl.dsp.exec_cmd(home .. "/.local/bin/ffrecord-wayland"))
 hl.bind("F6", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("F9", hl.dsp.exec_cmd("brightnessctl --device='tpacpi::kbd_backlight' set 2"))
 hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("brightnessctl --device='tpacpi::kbd_backlight' set 0"))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("kitty --class floating-term"))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("kitty --class bc-term bc -q"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(home .. "/.local/bin/btt"))
-hl.bind(mainMod .. " + P",
-    hl.dsp.exec_cmd(home .. "/.local/bin/passmenu-rofi -theme-str 'window { width: 20%; height: 26%; }'"))
-hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("dunstctl history-pop"))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/.config/rofi/config.rasi -show drun"))
-hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/.config/rofi/config.rasi -show run"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
 hl.bind(mainMod .. " + Escape",
     hl.dsp.exec_cmd(
         [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 16%; }']]))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(home .. "/.local/bin/browser-open"))
-hl.bind(mainMod .. " + SHIFT + F4", hl.dsp.exec_cmd(home .. "/.local/bin/camera-stream"))
-hl.bind(mainMod .. " + SHIFT + F5", hl.dsp.exec_cmd(home .. "/.local/bin/ffrecord-wayland"))
-hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
-
-hl.bind(mainMod .. " + S", function()
-    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-    hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700 }))
-    hl.dispatch(hl.dsp.window.center())
-end)
-
 hl.bind(mainMod .. " + space", hl.dsp.window.cycle_next())
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-
-hl.bind(mainMod .. " + X", function()
-    local current = hl.get_active_monitor()
-    if not current then return end
-
-    for _, monitor in ipairs(hl.get_monitors()) do
-        if monitor.id ~= current.id then
-            hl.dispatch(hl.dsp.workspace.move({ monitor = monitor.id }))
-            return
-        end
-    end
-end)
-
-for key, direction in pairs({
-    H = "left", J = "down", K = "up", L = "right",
-    left = "left", down = "down", up = "up", right = "right",
-}) do
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ direction = direction }))
-    hl.bind(mainMod .. " + SHIFT + " .. key,
-        hl.dsp.window.move({ direction = direction }))
-end
-
-for i = 1, 10 do
-    local key = i % 10
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key,
-        hl.dsp.window.move({ workspace = i }))
-end
-
 hl.bind(mainMod .. " + SHIFT + minus",
     hl.dsp.window.move({ workspace = "special:scratchpad" }))
 hl.bind(mainMod .. " + minus", hl.dsp.workspace.toggle_special("scratchpad"))
+hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("dunstctl history-pop"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(home .. "/.local/bin/browser-open"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(home .. "/.local/bin/btt"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("kitty --class bc-term bc -q"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/.config/rofi/config.rasi -show drun"))
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/.config/rofi/config.rasi -show run"))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind(mainMod .. " + P",
+    hl.dsp.exec_cmd(home .. "/.local/bin/passmenu-rofi -theme-str 'window { width: 20%; height: 26%; }'"))
+hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 hl.bind(mainMod .. " + R", hl.dsp.submap("resize"))
 hl.define_submap("resize", function()
@@ -248,8 +140,46 @@ hl.define_submap("resize", function()
     hl.bind(mainMod .. " + R", hl.dsp.submap("reset"))
 end)
 
-hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
+
+hl.bind(mainMod .. " + S", function()
+    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+    hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700 }))
+    hl.dispatch(hl.dsp.window.center())
+end)
+
+hl.bind(mainMod .. " + X", function()
+    local current = hl.get_active_monitor()
+    if not current then return end
+
+    for _, monitor in ipairs(hl.get_monitors()) do
+        if monitor.id ~= current.id then
+            hl.dispatch(hl.dsp.workspace.move({ monitor = monitor.id }))
+            return
+        end
+    end
+end)
+
+-- map h, j, k and l
+for key, direction in pairs({
+    H = "left", J = "down", K = "up", L = "right",
+    left = "left", down = "down", up = "up", right = "right",
+}) do
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ direction = direction }))
+    hl.bind(mainMod .. " + SHIFT + " .. key,
+        hl.dsp.window.move({ direction = direction }))
+end
+
+-- map numbers to workspaces
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key,
+        hl.dsp.window.move({ workspace = i }))
+end
+
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- WINDOWS AND WORKSPACES
 local suppressMaximizeRule = hl.window_rule({
@@ -297,7 +227,7 @@ hl.window_rule({
 hl.window_rule({
     name = "thunderbird-ws2",
     match = { class = "^org[.]mozilla[.]Thunderbird$" },
-    workspace = "2",
+    workspace = "2 silent",
 })
 
 hl.window_rule({
@@ -328,6 +258,9 @@ hl.window_rule({
     name = "flameshot",
     match = { class = "^[Ff]lameshot$" },
     float = true,
+    border_size = 0,
+    dim_around = true,
+    no_shadow = true,
     size = "1000 700",
     move = "(monitor_w-window_w)/2 (monitor_h-window_h)/2",
 })
