@@ -82,6 +82,7 @@ _G.StatuslineGitStatus = function()
 end
 
 vim.opt.statusline = table.concat({
+    "%#StatuslineOuterCap#%#StatusLine#",
     "%#StatuslineMode# %{v:lua.StatuslineMode()} %#StatusLine#",
     "%=",
     " %t%m%r ",
@@ -89,6 +90,7 @@ vim.opt.statusline = table.concat({
     " %{v:lua.StatuslineGitStatus()} ",
     " %L ",
     " %l:%c ",
+    "%#StatuslineOuterCap#",
 })
 
 local statusline_group = vim.api.nvim_create_augroup("NativeStatusline", {
@@ -979,6 +981,10 @@ local plugin_ui = {
                 vim.api.nvim_set_hl(0, "StatuslineGitBranch", { fg = "#b64f58", bg = "#242424", })
                 -- Misspelled words red curly line
                 vim.api.nvim_set_hl(0, "SpellBad", { fg = "#e86671", sp = "#e86671", undercurl = true, underline = true })
+                vim.api.nvim_set_hl(0, "StatuslineOuterCap", {
+                    fg = "#242424", -- matches the gray statusline background
+                    bg = "#000000", -- matches your transparent editor background
+                })
             end
 
             vim.api.nvim_create_autocmd("ColorScheme", {
