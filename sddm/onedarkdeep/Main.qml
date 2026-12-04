@@ -101,7 +101,7 @@ Rectangle {
                 width: parent.width - 82; height: parent.height
                 text: userModel.lastUser
                 color: root.inputColor; textColor: root.ink
-                radius: 3
+                radius: 8
                 borderColor: "transparent"; focusColor: root.accent
                 font.pixelSize: 13
                 KeyNavigation.tab: password
@@ -121,7 +121,7 @@ Rectangle {
                 id: password
                 width: parent.width - 82 - 30; height: parent.height
                 color: root.inputColor; textColor: root.ink
-                radius: 3
+                radius: 8
                 borderColor: "transparent"; focusColor: root.accent
                 font.pixelSize: 13
                 KeyNavigation.tab: loginButton
@@ -132,7 +132,7 @@ Rectangle {
                 id: loginButton
                 width: 30; height: parent.height
                 color: loginMouse.containsMouse ? root.accent : "#303a44"
-                radius: 3
+                radius: 8
                 Text {
                     anchors.centerIn: parent
                     text: "›"
