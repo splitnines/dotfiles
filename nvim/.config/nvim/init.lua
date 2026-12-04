@@ -706,7 +706,7 @@ local plugin_lsp = {
             settings = {
                 Lua = {
                     completion = { callSnippet = "Replace" },
-                    diagnostics = { globals = { "vim" } },
+                    diagnostics = { globals = { "vim", "hl" } },
                     workspace = {
                         checkThirdParty = false,
                         library = vim.api.nvim_get_runtime_file("", true),
