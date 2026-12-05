@@ -970,7 +970,7 @@ local plugin_ui = {
                 vim.api.nvim_set_hl(0, "WhichKeyFloat", { link = "NormalFloat" })
                 -- Cursor line
                 vim.api.nvim_set_hl(0, "CursorLine", { bg = "#1a1a1a" })
-                vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#abb2bf", })
+                vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#abb2bf", bg = "#1a1a1a", })
                 vim.api.nvim_set_hl(0, "CursorLineSign", { bg = "#1a1a1a", })
                 vim.api.nvim_set_hl(0, "CursorLineFold", { bg = "#1a1a1a", })
                 vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#1a1a1a" })
