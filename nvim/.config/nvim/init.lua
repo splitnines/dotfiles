@@ -36,6 +36,12 @@ vim.opt.fillchars:append({ eob = " " })
 
 vim.diagnostic.config({ underline = false })
 
+vim.api.nvim_create_autocmd("TermOpen", {
+    callback = function()
+        vim.cmd("startinsert")
+    end,
+})
+
 local bash_path = vim.fn.exepath("bash")
 if bash_path ~= "" then
     vim.opt.shell = bash_path
