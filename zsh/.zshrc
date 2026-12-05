@@ -318,6 +318,7 @@ export FZF_DEFAULT_OPTS='
   --prompt="❯ "
   --margin=1,3
   --padding=1
+  --tiebreak=length,begin,index
   --color=fg:#abb2bf,fg+:#ffffff,hl:#e5c07b,hl+:#e5c07b
   --color=info:#56b6c2,prompt:#61afef,pointer:#98c379
   --color=marker:#98c379,spinner:#e06c75,header:#61afef
@@ -422,7 +423,8 @@ ms () {
         command -v $cmd >/dev/null 2>&1 || return 1
     done
 
-    man -k . | fzf --prompt='man page search ❯ ' |
+    man -k . | fzf --exact --nth=1 \
+        --prompt='man page search ❯ ' |
         awk '{gsub(/[()]/, "", $2); printf "%s %s", $2, $1}' |
         xargs -r man
 }
