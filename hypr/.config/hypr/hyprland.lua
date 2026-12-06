@@ -11,6 +11,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("thunderbird")
     hl.exec_cmd("kitty")
     hl.exec_cmd("chromium")
+    hl.exec_cmd("wl-clip-persist -c both")
 end)
 
 -- ENVIRONMENT VARIABLES
