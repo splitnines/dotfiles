@@ -10,7 +10,7 @@ require_cmd() {
     done
 }
 
-require_cmd aspell fzf xclip
+require_cmd aspell fzf wl-copy
 
 word=${1:-}
 if [[ -z $word ]]; then
@@ -38,9 +38,9 @@ done < <(printf '%s\n' "$word" | aspell -a --sug-mode=bad-spellers)
 if command -v tmux >/dev/null 2>&1; then
     printf '%s\n' "${suggestions[@]}" |
         fzf --prompt="selection > " --popup center,20%,50% |
-        xclip -selection clipboard -rmlastnl
+        wl-copy
 else
     printf '%s\n' "${suggestions[@]}" |
         fzf --prompt="selection > " |
-        xclip -selection clipboard -rmlastnl
+        wl-copy
 fi

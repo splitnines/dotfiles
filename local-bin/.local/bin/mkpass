@@ -92,12 +92,12 @@ if [[ $INCLUDE_NUMBERS == 1 ]]; then
 fi
 
 if [[ $COPY == 1 ]]; then
-    dep_check xclip
+    dep_check wl-copy
     password="$(tr -dc "$CHARS" </dev/urandom | head -c "$LEN" || true)"
     while ! check_string "$password"; do
         password="$(tr -dc "$CHARS" </dev/urandom | head -c "$LEN" || true)"
     done
-    printf "%s" "$password" | xclip -selection clipboard -in
+    printf "%s" "$password" | wl-copy
     exit 0
 fi
 

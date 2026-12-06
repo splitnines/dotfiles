@@ -19,7 +19,7 @@ require_cmd() {
     done
 }
 
-require_cmd aspell rofi xclip
+require_cmd aspell rofi wl-copy
 
 word=$(
     rofi -dmenu -p 'spelling' \
@@ -47,4 +47,4 @@ done < <(printf '%s\n' "$word" | aspell -a --sug-mode=bad-spellers)
 printf '%s\n' "${suggestions[@]}" |
     rofi -dmenu -p 'suggestions' \
         -theme-str 'window { width: 20%; height: 20%; }' |
-    xclip -selection clipboard -rmlastnl
+    wl-copy

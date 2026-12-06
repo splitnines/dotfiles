@@ -142,8 +142,8 @@ bindkey -s '^Xr' $'exec zsh\r'
 # use y to yank text to clipboard
 vi-yank-to-clipboard() {
     zle vi-yank
-    if command -v xclip >/dev/null 2>&1; then
-        print -rn -- "$CUTBUFFER" | xclip -selection clipboard
+    if command -v wl-copy >/dev/null 2>&1; then
+        print -rn -- "$CUTBUFFER" | wl-copy
     fi
 }
 zle -N vi-yank-to-clipboard
@@ -151,8 +151,8 @@ bindkey -M vicmd 'y' vi-yank-to-clipboard
 
 # copy the contents of the command line to the clipboard
 copy-to-clipboard() {
-    if command -v xclip >/dev/null 2>&1; then
-        echo -n $BUFFER | xclip -selection clipboard
+    if command -v wl-copy >/dev/null 2>&1; then
+        echo -n $BUFFER | wl-copy
     fi
 }
 zle -N copy-to-clipboard
@@ -398,7 +398,7 @@ y() {
     if [[ "${XDG_SESSION_TYPE:-}" == wayland ]] && command -v wl-copy >/dev/null 2>&1; then
         wl-copy
     else
-        command -v xclip >/dev/null 2>&1 && xclip -selection clipboard;
+        command -v wl-copy >/dev/null 2>&1 && wl-copy
     fi
 }
 
