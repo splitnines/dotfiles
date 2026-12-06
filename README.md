@@ -25,21 +25,25 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/).
 ## Programs
 
 - Bash
+- Dunst
+- Fastfetch
+- Flameshot
+- Gsimplecal
 - Hyprland
 - Kitty
 - Neovim
 - Pi
 - Ranger
 - Rofi
+- SDDM
 - SSH
+- Thunderbird
+- TMUX
+- Top
 - Waybar
 - WirePlumber
 - Zathura
 - Zsh
-- dunst
-- gsimplecal
-- tmux
-- top
 
 ## Directories
 
