@@ -379,6 +379,8 @@ fk() {
 
 # copy command output to clipboard
 y() {
+    command -v wl-copy >/dev/null 2>&1 &&
+        wl-copy && return 0
     command -v xclip >/dev/null 2>&1 &&
         xclip -selection clipboard
 }
