@@ -4,7 +4,7 @@
 if [[ "${XDG_SESSION_TYPE:-}" == "wayland" ]]; then
 	log="${XDG_RUNTIME_DIR:-/tmp}/camera-stream.log"
 	if [[ ! -r /dev/video0 ]]; then
-		notify-send -h string:frcolor:'#e06c75' 'Camera stream' '/dev/video0 is unavailable'
+		notify-send -u critical 'Camera stream' '/dev/video0 is unavailable'
 		exit 1
 	fi
 	# This camera advertises MJPEG at 960x540, not YUYV at 960x540.

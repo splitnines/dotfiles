@@ -4,7 +4,7 @@ word=${1:-$(wl-paste 2>/dev/null)}
 
 re="^[a-zA-Z]+([-'][a-zA-Z]+)*$"
 if [[ ! $word =~ $re ]]; then
-    notify-send -h string:frcolor:'#e06c75' -t 3000 "Not a valid word"
+    notify-send -u critical -t 3000 "Not a valid word"
     exit 1
 fi
 
@@ -14,7 +14,7 @@ fi
 
 URL="https://freedictionaryapi.com/api/v1/entries/en"
 if ! query=$(curl -sf --connect-timeout 5 --max-time 10 "$URL/$word"); then
-    notify-send -h string:frcolor:'#e06c75' -t 3000 "Connection error."
+    notify-send -u critical -t 3000 "Connection error."
     exit 1
 fi
 
@@ -26,7 +26,7 @@ mapfile -t defs <<<"$(
 )"
 
 if [[ -z ${defs[0]} ]]; then
-    notify-send -h string:frcolor:'#e06c75' -t 3000 "Invalid word."
+    notify-send -u critical -t 3000 "Invalid word."
     exit 1
 fi
 
