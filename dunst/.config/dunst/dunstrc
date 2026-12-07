@@ -13,3 +13,6 @@ corner_radius = 8
 background = "#000000"
 foreground = "#abb2bf"
 timeout = 5
+
+[urgency_critical]
+frame_color = "#e06c75"
