@@ -2,22 +2,22 @@
 
 # Keep the i3/X11 behavior below; xrandr cannot enumerate Hyprland outputs.
 if [[ "${XDG_SESSION_TYPE:-}" == "wayland" ]]; then
-    log="${XDG_RUNTIME_DIR:-/tmp}/camera-stream.log"
-    if [[ ! -r /dev/video0 ]]; then
-        notify-send -u critical 'Camera stream' '/dev/video0 is unavailable'
-        exit 1
-    fi
-    # This camera advertises MJPEG at 960x540, not YUYV at 960x540.
-    exec env SDL_VIDEODRIVER=wayland ffplay -hide_banner -loglevel warning \
-        -f v4l2 -input_format mjpeg -framerate 30 -video_size 960x540 \
-        -fflags nobuffer -flags low_delay -vf hflip -i /dev/video0 \
-        >"$log" 2>&1
+	log="${XDG_RUNTIME_DIR:-/tmp}/camera-stream.log"
+	if [[ ! -r /dev/video0 ]]; then
+		notify-send -h string:frcolor:'#e06c75' 'Camera stream' '/dev/video0 is unavailable'
+		exit 1
+	fi
+	# This camera advertises MJPEG at 960x540, not YUYV at 960x540.
+	exec env SDL_VIDEODRIVER=wayland ffplay -hide_banner -loglevel warning \
+		-f v4l2 -input_format mjpeg -framerate 30 -video_size 960x540 \
+		-fflags nobuffer -flags low_delay -vf hflip -i /dev/video0 \
+		>"$log" 2>&1
 fi
 
 extract_geometry() {
 	line="$(
 		xrandr --listmonitors |
-		awk '
+			awk '
 			NR == 1 {
 				count = $2
 				next
@@ -26,19 +26,19 @@ extract_geometry() {
 			count < 2  && $1 ~ /^0:/ { print; exit }
 		'
 	)"
-	
+
 	if [[ -z "${line}" ]]; then
 		printf 'failed to determine monitor geometry\n' >&2
 		exit 1
 	fi
-	
+
 	geometry="$(awk '{ print $3 }' <<<"$line")"
-	
+
 	if [[ ! $geometry =~ ^([0-9]+)/[0-9]+x([0-9]+)/[0-9]+\+([0-9]+)\+([0-9]+)$ ]]; then
 		printf 'failed to parse geometry: %s\n' "$geometry" >&2
 		exit 1
 	fi
-	
+
 	width="${BASH_REMATCH[1]}"
 	height="${BASH_REMATCH[2]}"
 	x="${BASH_REMATCH[3]}"
