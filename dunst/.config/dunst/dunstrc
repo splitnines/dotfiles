@@ -1,7 +1,10 @@
 [global]
+monitor = 0
+follow = keyboard
 font = JetBrains Mono 10
-line_height = 2
+line_height = 1
 padding = 12
+gap_size = 2
 history_length = 10
 sticky_history = yes
 frame_width = 2
