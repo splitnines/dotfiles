@@ -2,6 +2,8 @@ configuration {
     show-icons:      false;
     display-drun:    "launch";
     display-run:     "run";
+    drun-display-format: "{name}";
+    run-display-format: "{name}";
     disable-history: false;
     // modes: [ "run", "drun", "window"];
     modes: [ "run", "drun"];
