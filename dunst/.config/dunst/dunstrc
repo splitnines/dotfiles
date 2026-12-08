@@ -1,12 +1,9 @@
 [global]
-monitor = 0
 follow = keyboard
 font = JetBrains Mono 10
 line_height = 1
-padding = 12
 gap_size = 2
 history_length = 10
-sticky_history = yes
 frame_width = 4
 frame_color = "#3a698f"
 corner_radius = 8
