@@ -88,7 +88,7 @@ _G.StatuslineGitStatus = function()
 end
 
 vim.opt.statusline = table.concat({
-    "%#StatuslineOuterCap#%#StatusLine#",
+    "%#StatuslineOuterCap# %#StatusLine#",
     "%#StatuslineMode# %{v:lua.StatuslineMode()} %#StatusLine#",
     "%=",
     " %t%m%r ",
@@ -96,7 +96,7 @@ vim.opt.statusline = table.concat({
     " %{v:lua.StatuslineGitStatus()} ",
     " %L ",
     " %l:%c ",
-    "%#StatuslineOuterCap#",
+    "%#StatuslineOuterCap# ",
 })
 
 local statusline_group = vim.api.nvim_create_augroup("NativeStatusline", {
