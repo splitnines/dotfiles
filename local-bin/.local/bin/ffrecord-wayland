@@ -42,8 +42,10 @@ if [[ -r "$pid_file" ]]; then
             synced="${output%.mp4}-synced.mp4"
             if ffmpeg -hide_banner -loglevel error -n -i "$output" \
                 -map 0:v:0 -map 0:a:0 \
-                -c:v copy -af "adelay=300:all=1" \
-                -c:a aac -b:a 192k "$synced" >>"$log_file" 2>&1; then
+                -vf "eq=saturation=1.25" \
+                -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p \
+                -af "adelay=300:all=1" \
+                -c:a aac -b:a 192k "$synced" >>"$log_file" 2>&1; then # -c:v copy -af "adelay=300:all=1" \
                 if mv -- "$synced" "$output"; then
                     notify 'Screen recording saved' "$output"
                 else
