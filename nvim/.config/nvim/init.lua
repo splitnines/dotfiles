@@ -280,11 +280,14 @@ vim.keymap.set({ "n", "v" }, "<leader>f", function()
     })
 end, { desc = "Format Python with Ruff" })
 
--- Append date to end of current line
+local function date()
+    return os.date("(%Y-%m-%d)")
+end
+
 vim.keymap.set("n", "<leader>ad", function()
-    local line = vim.api.nvim_get_current_line()
-    vim.api.nvim_set_current_line(line .. " " .. os.date("(%Y-%m-%d)"))
-end, { desc = "Append date to current line" })
+    vim.api.nvim_put({ date() }, "c", true, true)
+end, { desc = "Append date" })
+
 
 -- Force :Man to open in current window
 vim.cmd([[
