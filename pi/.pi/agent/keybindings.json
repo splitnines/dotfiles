@@ -6,6 +6,9 @@
   "tui.editor.cursorLineEnd": "ctrl+e",
   "tui.select.down": ["down", "ctrl+j"],
   "tui.select.up": ["up", "ctrl+k"],
+  "tui.editor.cursorLeft": ["left", "ctrl+b", "ctrl+h"],
+  "tui.editor.cursorRight": ["right", "ctrl+f", "ctrl+l"],
+  "app.model.select": [],
   "tui.input.newLine": "shift+enter",
   "tui.editor.deleteToLineEnd": "alt+k"
 }
