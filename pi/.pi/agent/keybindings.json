@@ -1,0 +1,11 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "tui.editor.cursorDown": ["down", "ctrl+j"],
+  "tui.editor.cursorUp": ["up", "ctrl+k"],
+  "tui.editor.cursorLineStart": "ctrl+a",
+  "tui.editor.cursorLineEnd": "ctrl+e",
+  "tui.select.down": ["down", "ctrl+j"],
+  "tui.select.up": ["up", "ctrl+k"],
+  "tui.input.newLine": "shift+enter",
+  "tui.editor.deleteToLineEnd": "alt+k"
+}
