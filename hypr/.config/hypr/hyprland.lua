@@ -20,6 +20,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- CONFIG
 hl.config({
+    render     = {
+        cm_auto_hdr = 0,
+    },
     general    = {
         gaps_in          = 4,
         gaps_out         = 2,
