@@ -16,6 +16,7 @@ const PROFILE_SYSTEM_FILES: Partial<Record<AgentName, string>> = {
 	"commit-messages": join(AGENT_DIR, "commit-messages", "SYSTEM.md"),
 };
 const READ_ONLY_TOOLS = ["read", "grep", "find", "ls", "web_search", "websearch", "view_video"];
+const GENERAL_TOOLS = [...READ_ONLY_TOOLS, "bash"];
 const DEFAULT_TOOL_FALLBACK = ["read", "bash", "edit", "write", "web_search", "websearch", "view_video"];
 
 function readActiveAgent(): AgentName {
@@ -45,6 +46,15 @@ function isReadOnlyProfile(profile: AgentName): boolean {
 	return profile !== "default";
 }
 
+// Single-quote the entire command so the outer shell cannot interpret any of it.
+function shellQuote(value: string): string {
+	return `'${value.replaceAll("'", `'\\''`)}'`;
+}
+
+function sandboxCommand(command: string): string {
+	return `bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /var/tmp --tmpfs /run/user --unshare-pid --unshare-net -- /bin/sh -c ${shellQuote(command)}`;
+}
+
 export default function (pi: ExtensionAPI) {
 	let activeAgent = readActiveAgent();
 	let defaultActiveTools: string[] | undefined;
@@ -57,10 +67,10 @@ export default function (pi: ExtensionAPI) {
 	function applyActiveAgentTools() {
 		if (isReadOnlyProfile(activeAgent)) {
 			const current = pi.getActiveTools();
-			if (current.some((name) => !READ_ONLY_TOOLS.includes(name))) {
+			if (current.some((name) => !(activeAgent === "general" ? GENERAL_TOOLS : READ_ONLY_TOOLS).includes(name))) {
 				defaultActiveTools = current;
 			}
-			pi.setActiveTools(availableToolNames(READ_ONLY_TOOLS));
+			pi.setActiveTools(availableToolNames(activeAgent === "general" && existsSync("/sbin/bwrap") ? GENERAL_TOOLS : READ_ONLY_TOOLS));
 			return;
 		}
 
@@ -84,7 +94,7 @@ export default function (pi: ExtensionAPI) {
 
 		const profilePrompt = readProfileSystemPrompt(activeAgent).trim();
 		return {
-			systemPrompt: `${profilePrompt}\n\nThe following Pi runtime, tool, context-file, and safety instructions still apply:\n\n${event.systemPrompt}`,
+			systemPrompt: `${event.systemPrompt}\n\n${profilePrompt}`,
 			message: {
 				customType: "agent-switcher",
 				content: `Using agent profile: ${activeAgent}`,
@@ -96,12 +106,25 @@ export default function (pi: ExtensionAPI) {
 	pi.on("tool_call", async (event) => {
 		activeAgent = readActiveAgent();
 		if (!isReadOnlyProfile(activeAgent)) return;
+		if (activeAgent === "general" && event.toolName === "bash") {
+			if (!existsSync("/sbin/bwrap")) return { block: true, reason: "Read-only shell sandbox is unavailable." };
+			const input = event.input as { command: string };
+			input.command = sandboxCommand(input.command);
+			return;
+		}
 		if (READ_ONLY_TOOLS.includes(event.toolName)) return;
 
 		return {
 			block: true,
-			reason: `The ${activeAgent} agent profile is read-only. Allowed tools: ${READ_ONLY_TOOLS.join(", ")}.`,
+			reason: `The ${activeAgent} agent profile is read-only. Allowed tools: ${(activeAgent === "general" ? GENERAL_TOOLS : READ_ONLY_TOOLS).join(", ")}.`,
 		};
+	});
+
+	// The user's !/!! shell shortcut bypasses tool_call; never run it outside the sandbox.
+	pi.on("user_bash", (event) => {
+		activeAgent = readActiveAgent();
+		if (!isReadOnlyProfile(activeAgent)) return;
+		return { result: { output: "Shell shortcuts are disabled in read-only profiles; use the sandboxed bash tool in general.", exitCode: 1, cancelled: false, truncated: false } };
 	});
 
 	pi.registerCommand("agent", {
