@@ -703,7 +703,7 @@ local plugin_lsp = {
         })
 
         require("mason-lspconfig").setup({
-            ensure_installed = { "lua_ls", "clangd", "bashls", "jdtls", "rust_analyzer", "ruff" },
+            ensure_installed = { "lua_ls", "clangd", "bashls", "rust_analyzer", "ruff" },
         })
 
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -766,19 +766,6 @@ local plugin_lsp = {
             },
         })
         vim.lsp.enable("rust_analyzer")
-
-        local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":p:h:t")
-        local jdtls_workspace = vim.fn.stdpath("cache") .. "/jdtls-workspaces/" .. project_name
-
-        cfg("jdtls", {
-            cmd = {
-                vim.fn.stdpath("data") .. "/mason/bin/jdtls",
-                "-data",
-                jdtls_workspace,
-            },
-            capabilities = capabilities,
-        })
-        vim.lsp.enable("jdtls")
 
         cfg("ruff", {
             cmd = { "ruff", "server" },
