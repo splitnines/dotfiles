@@ -414,9 +414,6 @@ sk() {
 # list tmux session
 tl() { command -v tmux >/dev/null 2>&1 && tmux list-sessions | column -t; }
 
-# list i3wm keybindings
-i3keys() { grep -hE '^[[:space:]]*bindsym' ~/.config/i3/config 2>/dev/null; }
-
 # man page search
 ms () {
     for cmd in fzf awk xargs; do
@@ -429,12 +426,18 @@ ms () {
         xargs -r man
 }
 
+# open a PFD in zathura and detach
 z () {
     if command -v zathura >/dev/null 2>&1; then
         nohup zathura "$1" >/dev/null 2>&1 &
     else
         echo "error: zathura not found"
     fi
+}
+
+# check git status of remote
+gsr () {
+    git fetch && git status -sb
 }
 
 # Aliases
