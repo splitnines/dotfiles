@@ -5,6 +5,7 @@ usage() {
     echo "Options:"
     echo -e "\t-l: landscape"
     echo -e "\t-n: no page numbers"
+    echo -e "\t-b: dra page border"
     exit 1
 }
 
@@ -13,12 +14,13 @@ usage() {
 landscape=0
 no_numbers="plain"
 
-while getopts :hln opts; do
+while getopts :hlnb opts; do
     case $opts in
     h) usage ;;
     l) landscape=1 ;;
     n) no_numbers="empty" ;;
-    *) ;;
+    b) border=1 ;;
+    *) usage ;;
     esac
 done
 shift $((OPTIND - 1))
@@ -58,7 +60,6 @@ cat >"$tmp_header" <<'LATEX'
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usepackage{everypage}
 \usepackage{enumitem}
 \usepackage{longtable}
 
@@ -108,16 +109,6 @@ cat >"$tmp_header" <<'LATEX'
 \setlist[itemize,2]{label=\mdBulletTwo}
 \setlist[itemize,3]{label=\mdBulletThree}
 
-
-\AddEverypageHook{
-    \begin{tikzpicture}[remember picture,overlay]
-    \draw[line width=1.5pt]
-    ([xshift=0.5in,yshift=-0.5in]current page.north west)
-    rectangle
-    ([xshift=-0.5in,yshift=0.5in]current page.south east);
-    \end{tikzpicture}
-}
-
 \setlength{\emergencystretch}{3em}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{
     breaklines,
@@ -133,6 +124,20 @@ cat >"$tmp_header" <<'LATEX'
     breaksymbolright={}
 }
 LATEX
+
+if [[ "$border" -eq 1 ]]; then
+    cat >>"$tmp_header" <<'LATEX'
+\usepackage{everypage}
+\AddEverypageHook{
+    \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=0.5pt]
+    ([xshift=0.5in,yshift=-0.5in]current page.north west)
+    rectangle
+    ([xshift=-0.5in,yshift=0.5in]current page.south east);
+    \end{tikzpicture}
+}
+LATEX
+fi
 
 cat >"$tmp_filter" <<'LUA'
 function HorizontalRule()
