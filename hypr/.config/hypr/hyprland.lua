@@ -98,7 +98,7 @@ hl.bind(mainMod .. " + SHIFT + F5", hl.dsp.exec_cmd(home .. "/.local/bin/ffrecor
 hl.bind("F6", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("F9", hl.dsp.exec_cmd("brightnessctl --device='tpacpi::kbd_backlight' set 2"))
 hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("brightnessctl --device='tpacpi::kbd_backlight' set 0"))
-hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("kitty --class floating-term"))
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty --class floating-term"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
 hl.bind(mainMod .. " + Escape",
     hl.dsp.exec_cmd(
