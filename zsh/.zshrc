@@ -225,9 +225,9 @@ auto_venv() {
 os_icon() {
     case $OS in
         arch)
-            print -n '' ;;
+            print -n ' ' ;;
         ubuntu) 
-            print -n '' ;;
+            print -n ' ' ;;
         *) 
             print -n '@' ;;
     esac
@@ -263,7 +263,7 @@ set_prompt() {
 
     venv_segment=''
     [[ -n ${VIRTUAL_ENV:-} ]] && \
-        venv_segment="${venv_color}π ${prompt_color}"
+        venv_segment="${venv_color}󰌠 ${prompt_color}"
 
     git_segment=''
     branch=$(git_branch_name)
@@ -274,14 +274,15 @@ set_prompt() {
             if [[ $OS_ICON == '@' ]]; then
                 git_segment+=" ${dirty_color} !! "
             else
-                git_segment+=" ${dirty_color}${OS_ICON}"
+                git_segment+=" ${dirty_color}${OS_ICON} "
             fi
         fi
         git_segment+='%f'
     fi
     PS1=$'\n'
     PS1+="${prompt_color}${venv_segment}${info_color}%n${OS_ICON}%m "
-    PS1+="${prompt_color}${info_color}%~${prompt_color}${git_segment}"
+    # PS1+="${prompt_color}${info_color}%~${prompt_color}${git_segment}"
+    PS1+="${prompt_color}${info_color}%~${prompt_color}${git_segment} %F{0}.%f"
     PS1+=$'\n'
     PS1+="${info_color}${pointer}%f "
 }
