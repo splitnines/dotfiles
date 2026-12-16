@@ -55,7 +55,9 @@ if [[ $OS == ubuntu ]]; then
     done
 fi
 
+is_wsl=0
 if grep -qi microsoft /proc/version 2>/dev/null; then
+    is_wsl=1
     for p in /usr/lib/wsl/lib /mnt/c/WINDOWS/System32 /mnt/c/WINDOWS; do
         [[ -d $p ]] && path+=( "$p" )
     done
@@ -225,7 +227,12 @@ auto_venv() {
 os_icon() {
     case $OS in
         arch)
-            print -n ' ' ;;
+            if [[ "$is_wsl" -eq 1 ]]; then
+                print -n ''
+            else 
+                print -n ' '
+            fi
+            ;;
         ubuntu) 
             print -n ' ' ;;
         *) 
@@ -263,7 +270,11 @@ set_prompt() {
 
     venv_segment=''
     [[ -n ${VIRTUAL_ENV:-} ]] && \
-        venv_segment="${venv_color} ${prompt_color}"
+        if [[ "$is_wsl" -eq 1 ]]; then
+            venv_segment="${venv_color}${prompt_color}"
+        else
+            venv_segment="${venv_color} ${prompt_color}"
+        fi
 
     git_segment=''
     branch=$(git_branch_name)
