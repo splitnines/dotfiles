@@ -17,7 +17,7 @@
     "hyprland/workspaces": {
       "all-outputs": false,
       "sort-by-number": true,
-      "format": "{name}",
+      "format": " {name} ",
       "on-scroll-up": "",
       "on-scroll-down": "",
       "tooltip": false,
@@ -107,7 +107,7 @@
     "hyprland/workspaces": {
       "all-outputs": false,
       "sort-by-number": true,
-      "format": "{name}",
+      "format": " {name} ",
       "on-scroll-up": "",
       "on-scroll-down": "",
       "tooltip": false,
