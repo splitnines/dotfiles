@@ -240,7 +240,7 @@ __set_prompt() {
 
     venv_segment=''
     if [[ -n "$VIRTUAL_ENV" ]]; then
-        venv_segment="${prompt_color}${venv_color}󰌠 ${prompt_color}"
+        venv_segment="${prompt_color}${venv_color} ${prompt_color}"
     fi
 
     git_segment=''

@@ -263,7 +263,7 @@ set_prompt() {
 
     venv_segment=''
     [[ -n ${VIRTUAL_ENV:-} ]] && \
-        venv_segment="${venv_color}󰌠 ${prompt_color}"
+        venv_segment="${venv_color} ${prompt_color}"
 
     git_segment=''
     branch=$(git_branch_name)
