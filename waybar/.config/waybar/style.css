@@ -41,6 +41,7 @@ window#waybar {
     color: #e06c75;
 }
 
+#custom-arch {padding: 0px 2px; color: #1793d1}
 #custom-date, #custom-weather { padding: 0px 9px; }
 #custom-reboot, #custom-recording, #cpu, #disk, #memory,
 #battery, #custom-volume, #custom-mic { padding: 0px 7px; }
