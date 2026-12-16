@@ -24,7 +24,8 @@
     },
     "custom/arch": {
       "format": " ",
-      "tooltip": false
+      "tooltip": true,
+      "tooltip-format": "BTW"
     },
     "custom/date": {
       "exec": "/home/rickey/.config/waybar/bar-status date",
@@ -118,7 +119,8 @@
     },
     "custom/arch": {
       "format": " ",
-      "tooltip": false
+      "tooltip": true,
+      "tooltip-format": "BTW"
     },
     "custom/date": {
       "exec": "/home/rickey/.config/waybar/bar-status date",
