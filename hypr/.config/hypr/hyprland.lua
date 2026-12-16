@@ -1,7 +1,16 @@
 -- MONITORS
+-- Laptop screen on the left
 hl.monitor({
-    output = "", mode = "preferred", position = "auto", scale = 1,
+    output = "eDP-1", mode = "preferred", position = "0x0", scale = 1,
 })
+
+-- External monitor on the right
+hl.monitor({
+    output = "HDMI-A-1", mode = "preferred", position = "1920x0", scale = 1,
+})
+-- hl.monitor({
+--     output = "", mode = "preferred", position = "auto", scale = 1,
+-- })
 
 -- AUTOSTART
 hl.on("hyprland.start", function()
