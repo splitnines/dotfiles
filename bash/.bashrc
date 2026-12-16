@@ -54,7 +54,9 @@ if [[ $__OS == "ubuntu" ]]; then
 fi
 
 # WSL
+is_wsl=0
 if grep -qi "microsoft" /proc/version 2>/dev/null; then
+    is_wsl=1
     for p in /usr/lib/wsl/lib /mnt/c/WINDOWS/System32 /mnt/c/WINDOWS; do
         [[ -d "$p" ]] && PATH="$PATH:$p"
     done
@@ -199,9 +201,9 @@ __auto_venv() {
 # Prompt
 __os_icon() {
     if [[ "$__OS" == "arch" ]]; then
-        printf " "
+        printf ""
     elif [[ "$__OS" == "ubuntu" ]]; then
-        printf " "
+        printf ""
     else
         printf "@"
     fi
@@ -240,7 +242,7 @@ __set_prompt() {
 
     venv_segment=''
     if [[ -n "$VIRTUAL_ENV" ]]; then
-        venv_segment="${prompt_color}${venv_color} ${prompt_color}"
+        venv_segment="${prompt_color}${venv_color}π ${prompt_color}"
     fi
 
     git_segment=''
@@ -258,7 +260,7 @@ __set_prompt() {
     fi
 
     PS1="\n${prompt_color}${venv_segment}${info_color}\u${prompt_symbol}\h "
-    PS1+="${prompt_color}${info_color}\w${prompt_color}${git_segment}\[\033[30m\].\[\033[0m\]\n"
+    PS1+="${prompt_color}${info_color}\w${prompt_color}${git_segment}\n"
     PS1+="${info_color}${dollar}\[\033[0m\] "
 }
 
