@@ -11,7 +11,7 @@
     "margin-bottom": 6,
     "margin-right": 10,
     "margin-left": 10,
-    "modules-left": ["hyprland/workspaces"],
+    "modules-left": ["custom/arch", "hyprland/workspaces"],
     "modules-center": ["custom/date", "custom/weather"],
     "modules-right": ["custom/reboot", "custom/recording", "cpu", "disk", "memory", "battery", "custom/volume", "custom/mic"],
     "hyprland/workspaces": {
@@ -21,6 +21,10 @@
       "on-scroll-up": "",
       "on-scroll-down": "",
       "tooltip": false,
+    },
+    "custom/arch": {
+      "format": " ",
+      "tooltip": false
     },
     "custom/date": {
       "exec": "/home/rickey/.config/waybar/bar-status date",
@@ -101,7 +105,7 @@
     "margin-bottom": 6,
     "margin-right": 10,
     "margin-left": 10,
-    "modules-left": ["hyprland/workspaces"],
+    "modules-left": ["custom/arch", "hyprland/workspaces"],
     "modules-center": ["custom/date", "custom/weather"],
     "modules-right": ["custom/reboot", "custom/recording", "cpu", "disk", "memory", "custom/volume", "custom/mic"],
     "hyprland/workspaces": {
@@ -111,6 +115,10 @@
       "on-scroll-up": "",
       "on-scroll-down": "",
       "tooltip": false,
+    },
+    "custom/arch": {
+      "format": " ",
+      "tooltip": false
     },
     "custom/date": {
       "exec": "/home/rickey/.config/waybar/bar-status date",
