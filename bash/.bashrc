@@ -222,7 +222,7 @@ __git_is_dirty() {
 __set_prompt() {
     # Minimal ASCII prompt for Linux virtual consoles
     if [[ "$TERM" == linux ]]; then
-        PS1='\[\033[0;36m\]\u@\h \[\033[0;37m\]\w \[\033[0;36m\]\$\[\033[0m\] '
+        PS1='\u@\h \w \$ '
         return
     fi
 

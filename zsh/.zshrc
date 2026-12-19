@@ -246,9 +246,9 @@ git_is_dirty() {
 }
 
 set_prompt() {
-    # Minimal ASCII prompt for Linux virtual consoles
+    # minimal prompt for linux virtual consoles
     if [[ "$TERM" == linux ]]; then
-        PS1='%F{6}%n@%m %F{7}%~ %F{6}%(#.#.$)%f '
+        PS1='%n@%m %~ %# '
         return
     fi
 
