@@ -246,6 +246,12 @@ git_is_dirty() {
 }
 
 set_prompt() {
+    # Minimal ASCII prompt for Linux virtual consoles
+    if [[ "$TERM" == linux ]]; then
+        PS1='%F{6}%n@%m %F{7}%~ %F{6}%(#.#.$)%f '
+        return
+    fi
+
     local prompt_color info_color branch_color venv_color dirty_color
     local dollar branch git_segment venv_segment
 
