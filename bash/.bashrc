@@ -222,7 +222,7 @@ __git_is_dirty() {
 __set_prompt() {
     # Minimal ASCII prompt for Linux virtual consoles
     if [[ "$TERM" == linux ]]; then
-        PS1='\u@\h \w \$ '
+        PS1='\u@\h \w \$_ '
         return
     fi
 
@@ -236,7 +236,7 @@ __set_prompt() {
     venv_color='\[\033[0;32m\]'
     dirty_color='\[\033[38;5;208m\]'
     prompt_symbol="$__OS_ICON"
-    dollar='$'
+    dollar='\$_'
 
     if [[ "$EUID" -eq 0 ]]; then
         prompt_color='\[\033[0;94m\]'
