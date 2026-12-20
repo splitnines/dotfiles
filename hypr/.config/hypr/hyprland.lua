@@ -133,7 +133,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + R", hl.dsp.submap("resize"))
 hl.define_submap("resize", function()
     for key, delta in pairs({
-        H = { -5, 0 }, J = { 0, 5 }, K = { 0, -5 }, L = { 5, 0 },
+        h = { -5, 0 }, j = { 0, 5 }, k = { 0, -5 }, l = { 5, 0 },
         left = { -5, 0 }, down = { 0, 5 }, up = { 0, -5 }, right = { 5, 0 },
     }) do
         hl.bind(key, hl.dsp.window.resize({
@@ -147,10 +147,44 @@ end)
 
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 
+local float_geometry = {}
+
 hl.bind(mainMod .. " + S", function()
-    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-    hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700 }))
-    hl.dispatch(hl.dsp.window.center())
+    local win = hl.get_active_window()
+    if not win then return end
+
+    local id = win.stable_id
+
+    if win.floating then
+        -- Save floating geometry before returning to tiled mode
+        float_geometry[id] = {
+            x = win.at.x or win.at[1],
+            y = win.at.y or win.at[2],
+            w = win.size.x or win.size[1],
+            h = win.size.y or win.size[2],
+        }
+
+        hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+    else
+        -- Switch to floating mode
+        hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+
+        local geo = float_geometry[id]
+
+        if geo then
+            -- Restore previous floating geometry
+            hl.dispatch(hl.dsp.window.resize({
+                x = geo.w, y = geo.h,
+            }))
+            hl.dispatch(hl.dsp.window.move({
+                x = geo.x, y = geo.y, relative = false,
+            }))
+        else
+            -- First time floating this window
+            hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700 }))
+            hl.dispatch(hl.dsp.window.center())
+        end
+    end
 end)
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
