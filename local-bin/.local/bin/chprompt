@@ -1,10 +1,24 @@
 #!/usr/bin/env bash
 
-if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
-    echo "Run this with: source $0"
-    exit 1
-fi
+if [[ -n ${BASH_VERSION:-} ]]; then
+    if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+        echo "Run this with: source $0"
+        exit 1
+    fi
 
-alt_ps1='\n\[\033[0;34m\]$ \[\033[0m\]'
-unset PROMPT_COMMAND
-PS1=$alt_ps1
+    alt_ps1='\n\[\033[0;34m\]\$_ \[\033[0m\]'
+    unset PROMPT_COMMAND
+    PS1=$alt_ps1
+elif [[ -n ${ZSH_VERSION:-} ]]; then
+    if [[ $ZSH_EVAL_CONTEXT != *:file ]]; then
+        echo "Run this with: source $0"
+        exit 1
+    fi
+
+    alt_ps1=$'\n%F{4}\u276F_ %f'
+    autoload -Uz add-zsh-hook
+    add-zsh-hook -d precmd set_prompt
+    RPROMPT=''
+    PS1=$alt_ps1
+fi
+# ❯_
