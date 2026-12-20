@@ -248,7 +248,7 @@ git_is_dirty() {
 set_prompt() {
     # minimal prompt for linux virtual consoles
     if [[ "$TERM" == linux ]]; then
-        PS1='%n@%m %~ %# '
+        PS1='%n@%m %~ >_ '
         return
     fi
 
@@ -260,7 +260,7 @@ set_prompt() {
     branch_color='%F{1}'
     venv_color='%F{2}'
     dirty_color='%F{208}'
-    pointer='❯'
+    pointer='❯%B_%b'
 
     if (( EUID == 0 )); then
         prompt_color='%F{12}'
@@ -497,7 +497,6 @@ alias t="telnet"
 alias ta="tmux attach -t"
 alias ts="tailscale"
 alias vim="nvim"
-# alias z='zathura'
 
 # Load local aliases
 if [[ -f $HOME/.config/shell/local_aliases ]]; then
