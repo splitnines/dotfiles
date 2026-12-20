@@ -730,6 +730,9 @@ local plugin_lsp = {
         cfg("clangd", {
             cmd = { "clangd", "--background-index", "--clang-tidy" },
             capabilities = capabilities,
+            init_options = {
+                fallbackFlags = { "-std=c23" },
+            },
         })
         vim.lsp.enable("clangd")
 
