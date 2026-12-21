@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 
 # This script is run from crontab and collects the temperature
-# for the coordinates listed in $HOME/.cache/polybar/weather-config
-# and write the temperature to $HOME/.cache/polybar/weather-cache
+# for the coordinates listed in $HOME/.cache/weather/weather-config
+# and write the temperature to $HOME/.cache/weather/weather-cache
 #
 # Dependencies: curl, jq
 
 FIELDS='"\(.current.temperature_2m // "--")|\(.daily.temperature_2m_min[0] // "--")|\(.daily.temperature_2m_max[0] // "--")"'
-config_file="$HOME/.cache/polybar/weather-config"
-cache_file="$HOME/.cache/polybar/weather-cache"
+config_file="$HOME/.cache/weather/weather-config"
+cache_file="$HOME/.cache/weather/weather-cache"
 
 # Pull the temperature from the API
 # return temperature

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Waybar replacements for Polybar's script modules. The existing cron job
-# keeps ~/.cache/polybar/weather-cache current; do not start Polybar here.
+
 set -u
-cache_dir="$HOME/.cache/polybar"
+
+cache_dir="$HOME/.cache/weather"
 
 case "${1:-}" in
 date)
