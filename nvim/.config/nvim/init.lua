@@ -144,6 +144,7 @@ vim.keymap.set({ "n", "i", "v", "c" }, "<PageDown>", "<Nop>")
 -- Remap :w1 and wq1 FFS
 vim.cmd("cnoreabbrev w1 w!")
 vim.cmd("cnoreabbrev wq1 wq!")
+vim.cmd("cnoreabbrev q1 q!")
 
 -- Remap for home/end of current line
 vim.keymap.set("i", "<C-a>", "<C-o>0", { noremap = true })
