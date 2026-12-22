@@ -1,0 +1,7 @@
+{
+  "name": "local-pi-team",
+  "private": true,
+  "type": "module",
+  "pi": {"extensions": ["./index.ts"]},
+  "scripts": {"test": "node --test board.test.ts"}
+}
