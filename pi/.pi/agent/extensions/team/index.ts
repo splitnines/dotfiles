@@ -69,7 +69,7 @@ export default function (pi: ExtensionAPI) {
       const lines = b.summary(), key = lines.join("\n");
       if (last !== key) {
         last = key;
-        ctx.ui.setStatus("pi-team", `team: ${b.role}${paused ? " [paused]" : ""}`);
+        ctx.ui.setStatus("pi-team", `team: ${b.role} · ${b.mode()}${paused ? " [paused]" : ""}`);
         if (dashboard) ctx.ui.setWidget("pi-team", lines);
       }
       if (paused) return;
@@ -133,11 +133,17 @@ export default function (pi: ExtensionAPI) {
   pi.on("before_agent_start", (e) => {
     if (!b) return;
     enable();
+    const mode = b.mode();
+    const authority = mode === "autonomous"
+      ? (b.role === "coordinator"
+        ? `Autonomous coordinator: carry the owner's requested milestone through a tested handoff. Do not request permission for routine reversible choices, delegation, local task branches, scoped task-branch commits, tests, corrections or reviews. Inspect the actual changes and test evidence. For verified routine work use approve ID, then done ID to release dependencies. Done only tracks completion, never merge permission or proof of integration. Check the actual base before assigning dependent work. Continue ready tasks on reports; do not poll or ask whether to continue. Escalate only genuine blockers, scope changes or protected actions; batch questions. Stop at the requested boundary. A planning-only request does not authorize implementation.`
+        : `Autonomous team: resolve routine implementation details within the assignment. Local commits of assigned changes on your own task branch are authorized for coding tasks unless restricted. Never commit on the main branch. Escalate blockers to the coordinator. Read-only tasks stay read-only.`)
+      : "Standard mode: done ID requires the human coordinator.";
     const role = b.role === "coordinator"
       ? "coordinator. Delegate routine work via spawn NAME TASK or assign NAME TASK, track blockers and review before requesting human integration. Do not claim worker tasks."
       : `${b.role} worker. Only work on assigned tasks. Do not spawn agents. Use review ID SUMMARY or block ID REASON when finished or blocked.`;
     return {
-      systemPrompt: `${e.systemPrompt}\nPi Team role: ${role} ${rules} ${
+      systemPrompt: `${e.systemPrompt}\nPi Team role: ${role} ${rules} ${authority} ${
         b.readOnly
           ? "Read-only observer: read files and report only. No shell, edits or file reservations."
           : ""
@@ -168,7 +174,7 @@ export default function (pi: ExtensionAPI) {
     if (e.toolName !== "bash") return;
     const command = String(e.input.command);
     if (
-      /\bgit\b[^\n;&|]*\b(push|merge|rebase|cherry-pick|reset|clean|restore|checkout|switch)\b|\b(rm|rmdir|sudo|shred|truncate|mkfs)\b|\bgit\s+(branch\s+-\w*[dD]|worktree\s+remove)\b/
+      /\bgit\b[^\n;&|]*\b(push|merge(?!-base\b)|rebase|cherry-pick|reset|clean|restore|checkout|switch)\b|\b(rm|rmdir|sudo|shred|truncate|mkfs)\b|\bgit\s+(branch\s+-\w*[dD]|worktree\s+remove)\b/
         .test(command)
     ) {
       if (b.role !== "coordinator" || ctx.mode !== "tui" || /\bgit\b[^\n;&|]*\bpush\b/.test(command)) {
@@ -274,7 +280,7 @@ export default function (pi: ExtensionAPI) {
     defaultActive: false,
     executionMode: "sequential",
     description:
-      `Local team only. One command without /team prefix. message stores an update; ask requests a response. Only coordinator can spawn, scout, assign or approve. Human only: start/join/observe/leave/dashboard/budget/done. Output clipped at 11000 characters. ${help}`,
+      `Local team only. One command without /team prefix. message stores an update; ask requests a response. Only coordinator can spawn, scout, assign or approve. Human only: start/join/observe/leave/dashboard/budget and changing mode. Check mode with status. Only an autonomous coordinator may use done ID after approve ID; no merges. Output clipped at 11000 characters. ${help}`,
     parameters: Type.Object({ command: Type.String({ maxLength: 3200 }) }),
     async execute(_id, args, _signal, _update, ctx) {
       const text = shorten(clean(await run(args.command, ctx)));

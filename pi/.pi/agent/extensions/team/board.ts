@@ -41,6 +41,7 @@ spawn NAME [assignment] | scout NAME [read-only assignment] | prepare NAME | ass
 claim ID | update ID NOTE | block ID REASON | review ID SUMMARY | approve ID | reopen ID
 message NAME TEXT | ask NAME TEXT | broadcast TEXT | reserve PATH | release PATH
 pause [NAME] | resume [NAME] | stop [NAME] | budget N | done ID
+mode [standard|autonomous] (owner sets per project)
 Use /team start in the main checkout. Join from a different worktree. No automatic merges.`;
 
 export class Board {
@@ -66,6 +67,7 @@ export class Board {
         CREATE INDEX IF NOT EXISTS inbox ON queue(dest,delivered,id);
         CREATE TABLE IF NOT EXISTS tasks(id INTEGER PRIMARY KEY, title TEXT, owner TEXT, state TEXT, dependency INTEGER, note TEXT DEFAULT '');
         CREATE TABLE IF NOT EXISTS holds(path TEXT PRIMARY KEY, role TEXT);
+        CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS limits(id INTEGER PRIMARY KEY, wakes INTEGER);
         INSERT OR IGNORE INTO limits VALUES(1,20);`);
       this.tx(() => {
@@ -157,11 +159,15 @@ export class Board {
     );
     this.run("INSERT INTO queue(sender,dest,body,wake) VALUES(?,?,?,?)", this.role, dest, body, Number(wake));
   }
+  mode(): "standard" | "autonomous" {
+    const value = this.all("SELECT value FROM settings WHERE key='mode'")[0]?.value;
+    return value === "autonomous" ? "autonomous" : "standard";
+  }
   summary() {
     const rows = this.live().map((a) => `${a.role}: ${a.control === "run" ? a.activity : a.control}`);
     const tasks = this.all("SELECT id,owner,state FROM tasks WHERE state!='done' ORDER BY id LIMIT 8");
     return [
-      `Team · ${rows.join("  ")} · wakes ${this.all("SELECT wakes FROM limits")[0].wakes}`,
+      `Team · ${this.mode()} · ${rows.join("  ")} · wakes ${this.all("SELECT wakes FROM limits")[0].wakes}`,
       tasks.map((t) => `#${t.id} ${t.owner || "-"} ${t.state}`).join(" | ") || "No open tasks",
     ];
   }
@@ -227,6 +233,14 @@ export class Board {
         return `${cmd} requested: ${targets.map((a) => a.role).join(", ")}`;
       }
       check(control === "run", "Worker paused or stopping.");
+      if (cmd === "mode") {
+        if (arg) {
+          check(human && coordinator, "Only the owner in the coordinator UI can change team mode.");
+          check(!tail && ["standard", "autonomous"].includes(arg), "Use /team mode standard or /team mode autonomous.");
+          this.run("INSERT OR REPLACE INTO settings(key,value) VALUES('mode',?)", arg);
+        }
+        return `Project mode: ${this.mode()}. No automatic merges.`;
+      }
       if (cmd === "budget") {
         check(human && coordinator && /^\d{1,3}$/.test(arg), "Coordinator UI only: budget 0–999");
         this.run("UPDATE limits SET wakes=?", Number(arg));
@@ -306,8 +320,8 @@ export class Board {
         state = "approved";
       } else if (cmd === "done") {
         check(
-          coordinator && human && state === "approved",
-          "Owner confirmation via /team done ID after review and integration required.",
+          coordinator && (human || this.mode() === "autonomous") && state === "approved" && owner !== me,
+          "Owner confirmation via /team done ID in standard mode; requires an approved worker task in either mode.",
         );
         state = "done";
         this.run("UPDATE tasks SET state='ready' WHERE dependency=? AND state='waiting'", task.id);
