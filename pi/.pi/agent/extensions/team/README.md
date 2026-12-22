@@ -27,11 +27,17 @@ After `/team start`, the coordinator model can use the `team_coord` tool to laun
 - `/team pause [NAME]` requests cancellation of current work and suspends delivery. `/team resume [NAME]` resumes delivery; use `ask` to restart interrupted work. `/team stop [NAME]` requests worker shutdown. Without a name these target all live workers, not the coordinator. Manually joined workers leave team mode but their interactive Pi stays open. `/team leave` disconnects this session. Stop workers before leaving: they can continue independently. After a crash allow 30 seconds for membership expiry. Manual participants must rejoin after `/reload`.
 - Maximum four workers per project. `/team budget N` (human coordinator only) sets the remaining shared automatic wake/steering batches to 0–999, initially 20 per project. Assignments, questions, blocks and reviews can wake idle agents. Ordinary messages can steer active ones. At zero, messages still arrive but do not request more turns. Increasing the budget doesn't replay prior items; use `ask`. This is **not a spending or token cap**. Each Pi process uses its own model and billing. Inspect `/session` in each. Local coordination does not make hosted model inference offline.
 
+## Project autonomy
+
+`/team mode` shows the current mode. Only the human at the coordinator UI can select `/team mode autonomous` or `/team mode standard`. The setting persists in this project's local SQLite database across sessions and is shared by its worktrees. Other repositories default to standard. Updated instructions apply on the next agent run; changing mode does not launch workers or replenish wakes.
+
+Autonomous mode delegates routine implementation, scoped worker-branch commits, testing, and review follow-up within the requested milestone. After checking review evidence the coordinator may mark an approved task done to release dependencies. This is board bookkeeping, **not** Git integration. Architecture and scope changes, destructive operations, and final integration still require the owner. No automatic merges or publishing.
+
 ## Task workflow
 
 1. Coordinator: `assign NAME TASK` for immediate work, `add TASK` for an unassigned task, or `after ID TASK` for a task waiting on another. Use `/team` before each command in the UI. IDs are numeric without `#`.
 2. Worker: `claim ID` on a ready task. `reserve PATH` and `release PATH` use repository-relative files or directories. Reservations are advisory, checked for ordinary Pi edits/writes and released on exit. `update ID NOTE` or `block ID REASON` reports progress. `review ID SUMMARY` submits the work; include the branch, relevant changes and test results. To inspect another worktree from a reviewer, provide the exact paths or committed branch to inspect.
-3. Coordinator: `reviews`, then `approve ID` after review or `reopen ID` to release an unfinished task for a new claim. `tasks` shows up to 60 recent items. `approve` does not merge anything. Only the human coordinator can mark approved work `done ID` once satisfied with integration. Dependent tasks then become ready.
+3. Coordinator: `reviews`, then `approve ID` after review or `reopen ID` to release an unfinished task for a new claim. `tasks` shows up to 60 recent items. `approve` does not merge anything. In standard mode only the human coordinator can mark approved work `done ID`; in autonomous mode the coordinator agent can also close verified work. Dependent tasks then become ready.
 
 ## Boundaries
 
