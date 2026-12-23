@@ -647,6 +647,38 @@ local plugin_telescope = {
             })
         end, { desc = "LSP references" })
 
+        map("n", "<leader>sd", function()
+            local action_state = require("telescope.actions.state")
+
+            builtin.find_files({
+                cwd = vim.fn.expand("~"),
+                find_command = {
+                    "fd",
+                    "--type", "d",
+                    "--color", "never",
+                    "--exclude", ".git",
+                },
+                hidden = true,
+                no_ignore = true,
+                previewer = false,
+                initial_mode = "normal",
+                prompt_title = "Search Directories",
+
+                attach_mappings = function(prompt_bufnr, _)
+                    actions.select_default:replace(function()
+                        local selection = action_state.get_selected_entry()
+                        actions.close(prompt_bufnr)
+
+                        if selection then
+                            vim.api.nvim_set_current_dir(selection.path)
+                        end
+                    end)
+
+                    return true
+                end,
+            })
+        end, { desc = "Search directories" })
+
         ----------------------------------------------------------------
         -- enable line numbers in all previews
         ----------------------------------------------------------------
