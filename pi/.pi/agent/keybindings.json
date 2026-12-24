@@ -1,5 +1,9 @@
 {
   "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "tui.altScreen.lineUp": "ctrl+up",
+  "tui.altScreen.lineDown": "ctrl+down",
+  "tui.altScreen.previousPrompt": "ctrl+shift+up",
+  "tui.altScreen.nextPrompt": "ctrl+shift+down",
   "tui.editor.cursorDown": ["down", "ctrl+j"],
   "tui.editor.cursorUp": ["up", "ctrl+k"],
   "tui.editor.cursorLineStart": "ctrl+a",
