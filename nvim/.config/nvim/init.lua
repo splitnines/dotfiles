@@ -450,6 +450,7 @@ local plugin_whichkey = {
             { "<leader>",  group = "Leader",                           mode = { "n", "v" } },
             { "<leader>s", group = "Search" },
             { "<leader>t", group = "Toggle" },
+            { "<leader>w", proxy = "<C-w>",                            group = "Windows" },
             { '"',         group = "Registers" },
             { "`",         group = "Marks" },
             { "g",         group = "Goto" },
