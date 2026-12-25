@@ -50,64 +50,6 @@ end
 -- Statusline
 vim.opt.laststatus = 3
 
-local statusline_modes = {
-    n = "NORMAL",
-    i = "INSERT",
-    v = "VISUAL",
-    V = "V-LINE",
-    ["\22"] = "V-BLOCK",
-    s = "SELECT",
-    S = "S-LINE",
-    ["\19"] = "S-BLOCK",
-    R = "REPLACE",
-    c = "COMMAND",
-    r = "PROMPT",
-    t = "TERMINAL",
-    ["!"] = "SHELL",
-}
-
-
-_G.StatuslineMode = function()
-    local mode = vim.api.nvim_get_mode().mode
-    if mode:sub(1, 2) == "no" then
-        return "O-PENDING"
-    end
-    return statusline_modes[mode:sub(1, 1)] or mode:upper()
-end
-
-_G.StatuslineGitBranch = function()
-    return vim.b.gitsigns_head or ""
-end
-
-_G.StatuslineGitStatus = function()
-    if (vim.b.gitsigns_head or "") == "" then
-        return ""
-    end
-
-    return vim.b.gitsigns_status or ""
-end
-
-vim.opt.statusline = table.concat({
-    "%#StatuslineOuterCap#%#StatusLine#",
-    "%#StatuslineMode# %{v:lua.StatuslineMode()} %#StatusLine#",
-    "%=",
-    " %t%m%r ",
-    " %#StatuslineGitBranch#%{v:lua.StatuslineGitBranch()}%#StatusLine#",
-    " %{v:lua.StatuslineGitStatus()} ",
-    " %L ",
-    " %l:%c ",
-    "%#StatuslineOuterCap#",
-})
-
-local statusline_group = vim.api.nvim_create_augroup("NativeStatusline", {
-    clear = true,
-})
-
-vim.api.nvim_create_autocmd("ModeChanged", {
-    group = statusline_group,
-    command = "redrawstatus!",
-})
-
 -- Floating diagnostic window
 vim.api.nvim_create_autocmd("CursorHold", {
     callback = function()
@@ -404,6 +346,190 @@ local plugin_gitsigns = {
         attach_to_untracked = true,
         current_line_blame = false,
     },
+}
+
+local plugin_lualine = {
+    "nvim-lualine/lualine.nvim",
+    lazy = false,
+    config = function()
+        local colors = {
+            fg = "#3a698f",
+            bg = "#242424",
+            git = "#b64f58",
+            outer = "#000000",
+        }
+
+        -- Use the same colors across all modes and sections.
+        local base = {
+            fg = colors.fg,
+            bg = colors.bg,
+        }
+
+        local theme = {}
+
+        for _, mode in ipairs({
+            "normal",
+            "insert",
+            "visual",
+            "replace",
+            "command",
+            "terminal",
+            "inactive",
+        }) do
+            theme[mode] = {
+                a = vim.deepcopy(base),
+                b = vim.deepcopy(base),
+                c = vim.deepcopy(base),
+                x = vim.deepcopy(base),
+                y = vim.deepcopy(base),
+                z = vim.deepcopy(base),
+            }
+        end
+
+        -- Preserve the existing mode labels.
+        local modes = {
+            n = "NORMAL",
+            i = "INSERT",
+            v = "VISUAL",
+            V = "V-LINE",
+            ["\22"] = "V-BLOCK",
+            s = "SELECT",
+            S = "S-LINE",
+            ["\19"] = "S-BLOCK",
+            R = "REPLACE",
+            c = "COMMAND",
+            r = "PROMPT",
+            t = "TERMINAL",
+            ["!"] = "SHELL",
+        }
+
+        local function mode_name()
+            local mode = vim.api.nvim_get_mode().mode
+
+            if mode:sub(1, 2) == "no" then
+                return "O-PENDING"
+            end
+
+            return modes[mode:sub(1, 1)] or mode:upper()
+        end
+
+        -- Use Gitsigns as the source of Git information.
+        local function git_branch()
+            local branch = vim.b.gitsigns_head or ""
+            return (branch:gsub("%%", "%%%%"))
+        end
+
+        local function git_status()
+            if (vim.b.gitsigns_head or "") == "" then
+                return ""
+            end
+
+            return vim.b.gitsigns_status or ""
+        end
+
+        -- Rounded outer edges.
+        local cap_color = {
+            fg = colors.bg,
+            bg = colors.outer,
+        }
+
+        require("lualine").setup({
+            options = {
+                theme = theme,
+                globalstatus = true,
+                icons_enabled = false,
+                component_separators = {
+                    left = "",
+                    right = "",
+                },
+                section_separators = {
+                    left = "",
+                    right = "",
+                },
+                always_divide_middle = true,
+            },
+
+            sections = {
+                -- Left edge and mode
+                lualine_a = {
+                    {
+                        function()
+                            return ""
+                        end,
+                        color = cap_color,
+                        padding = 0,
+                    },
+                    {
+                        mode_name,
+                        padding = 1,
+                    },
+                },
+
+                lualine_b = {},
+                lualine_c = {},
+
+                -- Filename and Git information
+                lualine_x = {
+                    {
+                        "%t%m%r",
+                        type = "stl",
+                        padding = 1,
+                    },
+                    {
+                        git_branch,
+                        color = {
+                            fg = colors.git,
+                            bg = colors.bg,
+                        },
+                        padding = { left = 1, right = 0 },
+                    },
+                    {
+                        git_status,
+                        padding = 1,
+                    },
+                },
+
+                -- Total number of lines
+                lualine_y = {
+                    {
+                        "%L",
+                        type = "stl",
+                        padding = 1,
+                    },
+                },
+
+                -- Cursor position and right edge
+                lualine_z = {
+                    {
+                        "%l:%c",
+                        type = "stl",
+                        padding = 1,
+                    },
+                    {
+                        function()
+                            return ""
+                        end,
+                        color = cap_color,
+                        padding = 0,
+                    },
+                },
+            },
+
+            inactive_sections = {
+                lualine_a = {},
+                lualine_b = {},
+                lualine_c = {},
+                lualine_x = {},
+                lualine_y = {},
+                lualine_z = {},
+            },
+
+            tabline = {},
+            winbar = {},
+            inactive_winbar = {},
+            extensions = {},
+        })
+    end,
 }
 
 -- whichkey.lua
@@ -1007,17 +1133,11 @@ local plugin_ui = {
                 vim.api.nvim_set_hl(0, "CursorLineSign", { bg = "#1a1a1a", })
                 vim.api.nvim_set_hl(0, "CursorLineFold", { bg = "#1a1a1a", })
                 vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#1a1a1a" })
-                -- Statusline
+                -- Statusline (fallback colors)
                 vim.api.nvim_set_hl(0, "StatusLine", { fg = "#3a698f", bg = "#242424", })
                 vim.api.nvim_set_hl(0, "StatusLineNC", { fg = "#3a698f", bg = "#242424", })
-                vim.api.nvim_set_hl(0, "StatuslineMode", { fg = "#3a698f", bg = "#242424", })
-                vim.api.nvim_set_hl(0, "StatuslineGitBranch", { fg = "#b64f58", bg = "#242424", })
                 -- Misspelled words red curly line
                 vim.api.nvim_set_hl(0, "SpellBad", { fg = "#e86671", sp = "#e86671", undercurl = true, underline = true })
-                vim.api.nvim_set_hl(0, "StatuslineOuterCap", {
-                    fg = "#242424", -- matches the gray statusline background
-                    bg = "#000000", -- matches your transparent editor background
-                })
             end
 
             vim.api.nvim_create_autocmd("ColorScheme", {
@@ -1093,6 +1213,7 @@ require("lazy").setup({
         { "folke/neodev.nvim", opts = {} },
 
         plugin_gitsigns,
+        plugin_lualine,
         plugin_whichkey,
         plugin_dressing,
         plugin_autopairs,
