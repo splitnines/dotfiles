@@ -343,13 +343,18 @@ local plugin_telescope = {
         },
         { "nvim-tree/nvim-web-devicons", },
         "nvim-telescope/telescope-file-browser.nvim",
+        "nvim-telescope/telescope-ui-select.nvim",
     },
     config = function()
         local telescope = require("telescope")
         local actions = require("telescope.actions")
         telescope.setup({
+            extensions = {
+                ["ui-select"] = require("telescope.themes").get_dropdown(),
+            },
             defaults = {
                 initial_mode = "normal",
+                borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
                 mappings = {
                     i = {
                         ["<C-Space>"] = function()
@@ -366,6 +371,7 @@ local plugin_telescope = {
 
         pcall(telescope.load_extension, "fzf")
         telescope.load_extension("file_browser")
+        telescope.load_extension("ui-select")
 
         local builtin = require("telescope.builtin")
         local map = vim.keymap.set
