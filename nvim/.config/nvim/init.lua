@@ -348,188 +348,51 @@ local plugin_gitsigns = {
     },
 }
 
+-- lualine.lua
+local base = { fg = "#3a698f", bg = "#242424" }
+local cap = { fg = "#242424", bg = "#000000" }
+
 local plugin_lualine = {
     "nvim-lualine/lualine.nvim",
     lazy = false,
-    config = function()
-        local colors = {
-            fg = "#3a698f",
-            bg = "#242424",
-            git = "#b64f58",
-            outer = "#000000",
-        }
-
-        -- Use the same colors across all modes and sections.
-        local base = {
-            fg = colors.fg,
-            bg = colors.bg,
-        }
-
-        local theme = {}
-
-        for _, mode in ipairs({
-            "normal",
-            "insert",
-            "visual",
-            "replace",
-            "command",
-            "terminal",
-            "inactive",
-        }) do
-            theme[mode] = {
-                a = vim.deepcopy(base),
-                b = vim.deepcopy(base),
-                c = vim.deepcopy(base),
-                x = vim.deepcopy(base),
-                y = vim.deepcopy(base),
-                z = vim.deepcopy(base),
-            }
-        end
-
-        -- Preserve the existing mode labels.
-        local modes = {
-            n = "NORMAL",
-            i = "INSERT",
-            v = "VISUAL",
-            V = "V-LINE",
-            ["\22"] = "V-BLOCK",
-            s = "SELECT",
-            S = "S-LINE",
-            ["\19"] = "S-BLOCK",
-            R = "REPLACE",
-            c = "COMMAND",
-            r = "PROMPT",
-            t = "TERMINAL",
-            ["!"] = "SHELL",
-        }
-
-        local function mode_name()
-            local mode = vim.api.nvim_get_mode().mode
-
-            if mode:sub(1, 2) == "no" then
-                return "O-PENDING"
-            end
-
-            return modes[mode:sub(1, 1)] or mode:upper()
-        end
-
-        -- Use Gitsigns as the source of Git information.
-        local function git_branch()
-            local branch = vim.b.gitsigns_head or ""
-            return (branch:gsub("%%", "%%%%"))
-        end
-
-        local function git_status()
-            if (vim.b.gitsigns_head or "") == "" then
-                return ""
-            end
-
-            return vim.b.gitsigns_status or ""
-        end
-
-        -- Rounded outer edges.
-        local cap_color = {
-            fg = colors.bg,
-            bg = colors.outer,
-        }
-
-        require("lualine").setup({
-            options = {
-                theme = theme,
-                globalstatus = true,
-                icons_enabled = false,
-                component_separators = {
-                    left = "",
-                    right = "",
-                },
-                section_separators = {
-                    left = "",
-                    right = "",
-                },
-                always_divide_middle = true,
+    opts = {
+        options = {
+            globalstatus = true,
+            icons_enabled = false,
+            component_separators = "",
+            section_separators = "",
+            theme = {
+                normal = { a = base, b = base, c = base },
             },
-
-            sections = {
-                -- Left edge and mode
-                lualine_a = {
-                    {
-                        function()
-                            return ""
-                        end,
-                        color = cap_color,
-                        padding = 0,
-                    },
-                    {
-                        mode_name,
-                        padding = 1,
-                    },
+        },
+        sections = {
+            lualine_a = {
+                { "", type = "stl", color = cap, padding = 0 },
+                "mode",
+            },
+            lualine_b = {},
+            lualine_c = {},
+            lualine_x = {
+                "%t%m%r",
+                {
+                    "branch",
+                    color = { fg = "#b64f58" },
+                    padding = { left = 1, right = 0 },
                 },
-
-                lualine_b = {},
-                lualine_c = {},
-
-                -- Filename and Git information
-                lualine_x = {
-                    {
-                        "%t%m%r",
-                        type = "stl",
-                        padding = 1,
-                    },
-                    {
-                        git_branch,
-                        color = {
-                            fg = colors.git,
-                            bg = colors.bg,
-                        },
-                        padding = { left = 1, right = 0 },
-                    },
-                    {
-                        git_status,
-                        padding = 1,
-                    },
-                },
-
-                -- Total number of lines
-                lualine_y = {
-                    {
-                        "%L",
-                        type = "stl",
-                        padding = 1,
-                    },
-                },
-
-                -- Cursor position and right edge
-                lualine_z = {
-                    {
-                        "%l:%c",
-                        type = "stl",
-                        padding = 1,
-                    },
-                    {
-                        function()
-                            return ""
-                        end,
-                        color = cap_color,
-                        padding = 0,
-                    },
+                {
+                    "diff",
+                    colored = false,
+                    symbols = { added = "+", modified = "~", removed = "-" },
                 },
             },
-
-            inactive_sections = {
-                lualine_a = {},
-                lualine_b = {},
-                lualine_c = {},
-                lualine_x = {},
-                lualine_y = {},
-                lualine_z = {},
+            lualine_y = { "%L" },
+            lualine_z = {
+                "%l:%c",
+                { "", type = "stl", color = cap, padding = 0 },
             },
-
-            tabline = {},
-            winbar = {},
-            inactive_winbar = {},
-            extensions = {},
-        })
-    end,
+        },
+        inactive_sections = {},
+    },
 }
 
 -- whichkey.lua
