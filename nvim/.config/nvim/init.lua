@@ -8,6 +8,7 @@ _G.uv = vim.uv or vim.loop
 vim.g.mapleader = " "
 vim.g.netrw_banner = 0
 vim.g.netrw_winsize = 24
+vim.opt.laststatus = 3
 vim.opt.termguicolors = true
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -32,42 +33,9 @@ vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 vim.opt.autoread = true
 vim.opt.clipboard = "unnamedplus"
-vim.opt.fillchars:append({ eob = " " })
+vim.opt.fillchars:append("eob: ")
 
 vim.diagnostic.config({ underline = false })
-
-vim.api.nvim_create_autocmd("TermOpen", {
-    callback = function()
-        vim.cmd("startinsert")
-    end,
-})
-
-local bash_path = vim.fn.exepath("bash")
-if bash_path ~= "" then
-    vim.opt.shell = bash_path
-end
-
--- Statusline
-vim.opt.laststatus = 3
-
--- Floating diagnostic window
-vim.api.nvim_create_autocmd("CursorHold", {
-    callback = function()
-        vim.diagnostic.open_float(nil, { focus = false })
-    end,
-})
-
--- Keep the custom dictionary self-contained instead of requiring spell/ files.
-local custom_spellfile = vim.fn.stdpath("data") .. "/spell/en.utf-8.add"
-vim.fn.mkdir(vim.fn.fnamemodify(custom_spellfile, ":h"), "p")
-if vim.fn.filereadable(custom_spellfile) == 0 then
-    vim.fn.writefile({ "virtualization", "virtualized" }, custom_spellfile)
-end
-vim.opt.spellfile = custom_spellfile
-
-local function allow_plain_spellchecking()
-    vim.opt_local.spelloptions:remove("noplainbuffer")
-end
 
 -- ============================================================================
 -- Keymaps
@@ -88,11 +56,9 @@ vim.cmd("cnoreabbrev w1 w!")
 vim.cmd("cnoreabbrev wq1 wq!")
 vim.cmd("cnoreabbrev q1 q!")
 
--- Remap for home/end of current line
+-- Insert mode navigation
 vim.keymap.set("i", "<C-a>", "<C-o>0", { noremap = true })
 vim.keymap.set("i", "<C-e>", "<C-o>$", { noremap = true })
-
--- Insert mode navigation
 vim.keymap.set("i", "<C-h>", "<Left>")
 vim.keymap.set("i", "<C-j>", "<Down>")
 vim.keymap.set("i", "<C-k>", "<Up>")
@@ -116,6 +82,43 @@ vim.keymap.set("n", "<S-Tab>", ":bprevious<CR>")
 -- Jump to definition
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 
+-- Cycle through LSP references
+vim.keymap.set("n", "grr", function()
+    local filename = vim.api.nvim_buf_get_name(0)
+    local line = vim.fn.line(".")
+    local col = vim.fn.col(".")
+
+    vim.lsp.buf.references({ includeDeclaration = false }, {
+        on_list = function(options)
+            local items = options.items
+            if not items or #items == 0 then
+                return
+            end
+
+            local index = 1
+
+            -- Find the current reference and advance to the next
+            for i, item in ipairs(items) do
+                if item.filename == filename
+                    and item.lnum == line
+                    and col >= item.col
+                    and col < item.end_col
+                then
+                    index = (i % #items) + 1
+                    break
+                end
+            end
+
+            -- Jump without opening a picker
+            vim.fn.setloclist(0, {}, " ", options)
+            vim.cmd("silent ll " .. index)
+
+            -- Display reference position
+            vim.notify(string.format("Reference %d of %d", index, #items))
+        end,
+    })
+end, { desc = "Next LSP reference" })
+
 -- Explore
 vim.keymap.set("n", "<leader>d", "<CMD>Explore<CR>", { desc = "Directory explorer" })
 
@@ -126,6 +129,15 @@ vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing regi
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
+-- show definition
+vim.keymap.set("n", "K", vim.lsp.buf.hover, {
+    noremap = true,
+    silent = true,
+})
+
+-- ===========================================================================
+-- Toggles
+-- ===========================================================================
 -- Toggle LSP diagnostics
 vim.keymap.set("n", "<leader>tl", "<cmd>ToggleLint<CR>", {
     desc = "Toggle LSP diagnostics",
@@ -150,6 +162,10 @@ vim.keymap.set("n", "<leader>tm", function()
 end, { desc = "Toggle Markdown Render" })
 
 -- Toggle spell ckeck
+local function allow_plain_spellchecking()
+    vim.opt_local.spelloptions:remove("noplainbuffer")
+end
+
 vim.keymap.set("n", "<leader>ts", function()
     local new_state = not vim.wo.spell
 
@@ -223,14 +239,14 @@ vim.keymap.set({ "n", "v" }, "<leader>f", function()
     })
 end, { desc = "Format Python with Ruff" })
 
+-- add date
 local function date()
-    return os.date("(%Y-%m-%d)")
+    return os.date("(%Y-%m-%d)") --[[@as string]]
 end
 
 vim.keymap.set("n", "<leader>ad", function()
     vim.api.nvim_put({ date() }, "c", true, true)
 end, { desc = "Append date" })
-
 
 -- Force :Man to open in current window
 vim.cmd([[
@@ -272,14 +288,6 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-    group = vim.api.nvim_create_augroup("MarkdownSpellOptions", { clear = true }),
-    pattern = "markdown",
-    callback = function()
-        allow_plain_spellchecking()
-    end,
-})
-
 -- Highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking text",
@@ -289,9 +297,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
--- ====================================
 -- Open file links in nvim
--- ====================================
 vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)
         vim.keymap.set("n", "gx", function()
@@ -307,9 +313,7 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
--- =====================================
 -- python format on save
--- =====================================
 vim.api.nvim_create_autocmd("BufWritePre", {
     pattern = "*.py",
     callback = function()
@@ -322,10 +326,23 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     end,
 })
 
+-- Open terminal in insert mode
+vim.api.nvim_create_autocmd("TermOpen", {
+    callback = function()
+        vim.cmd("startinsert")
+    end,
+})
+
+-- Floating diagnostic window
+vim.api.nvim_create_autocmd("CursorHold", {
+    callback = function()
+        vim.diagnostic.open_float(nil, { focus = false })
+    end,
+})
+
 -- ============================================================================
 -- Plugin specifications
 -- ============================================================================
-
 -- gitsigns.lua
 local plugin_gitsigns = {
     "lewis6991/gitsigns.nvim",
@@ -532,25 +549,6 @@ local plugin_telescope = {
                 sorting_strategy = "descending",
             },
             pickers = {
-                live_grep = {
-                    prompt_title = "Search",
-                    results_title = "Results",
-                    preview_title = "Preview",
-                    mappings = {
-                        i = {
-                            ["<C-Space>"] = function()
-                                vim.cmd("stopinsert")
-                            end,
-                            ["<Esc>"] = actions.close,
-                        },
-                        n = {
-                            ["<C-Space>"] = function()
-                                vim.cmd("startinsert")
-                            end,
-                            ["<Esc>"] = actions.close,
-                        },
-                    },
-                },
                 find_files = {
                     preview_title = "Preview",
                     prompt_title = "Search Files",
@@ -585,29 +583,12 @@ local plugin_telescope = {
             builtin.find_files({
                 cwd = "~",
                 hidden = true,
-                previewer = false,
+                previewer = true,
                 no_ignore = true,
                 initial_mode = "normal",
                 prompt_title = "Search home",
             })
         end, { desc = "Search home" })
-
-        map("n", "<leader>sg", function()
-            builtin.live_grep({
-                cwd = vim.fn.expand("~"),
-                initial_mode = "normal",
-                prompt_title = "Grep home",
-                previewer = true,
-            })
-        end, { desc = "Grep home" })
-
-        map("n", "<leader>sb", function()
-            builtin.live_grep({
-                grep_open_files = true,
-                initial_mode = "normal",
-                prompt_title = "Grep Buffers",
-            })
-        end, { desc = "Grep buffers" })
 
         map("n", "<leader><leader>", function()
             builtin.buffers({ previewer = false })
@@ -625,17 +606,6 @@ local plugin_telescope = {
                 sorting_strategy = "descending",
             })
         end, { desc = "File browser" })
-
-        map("n", "grr", function()
-            require("telescope.builtin").lsp_references({
-                initial_mode = "normal",
-                show_line = true,
-                include_declaration = false,
-                previewer = false,
-                layout_strategy = "flex",
-                sorting_strategy = "descending",
-            })
-        end, { desc = "LSP references" })
 
         map("n", "<leader>sd", function()
             local action_state = require("telescope.actions.state")
@@ -726,7 +696,9 @@ local plugin_lsp = {
         })
 
         require("mason-lspconfig").setup({
-            ensure_installed = { "lua_ls", "clangd", "bashls", "rust_analyzer", "ruff" },
+            ensure_installed = {
+                "lua_ls", "clangd", "bashls", "rust_analyzer", "ruff"
+            },
         })
 
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -868,9 +840,15 @@ local plugin_conform = {
             lua = { "stylua" },
         },
         formatters = {
-            stylua = { prepend_args = { "--indent-type", "Spaces", "--indent-width", "2" } },
+            stylua = {
+                prepend_args = {
+                    "--indent-type", "Spaces", "--indent-width", "2"
+                }
+            },
             autopep8 = {
-                prepend_args = { "--style", "{based_on_style: pep8, column_limit: 79}" },
+                prepend_args = {
+                    "--style", "{based_on_style: pep8, column_limit: 79}"
+                },
             },
         },
         format_on_save = function(bufnr)
@@ -1000,7 +978,10 @@ local plugin_ui = {
                 vim.api.nvim_set_hl(0, "StatusLine", { fg = "#3a698f", bg = "#242424", })
                 vim.api.nvim_set_hl(0, "StatusLineNC", { fg = "#3a698f", bg = "#242424", })
                 -- Misspelled words red curly line
-                vim.api.nvim_set_hl(0, "SpellBad", { fg = "#e86671", sp = "#e86671", undercurl = true, underline = true })
+                vim.api.nvim_set_hl(0, "SpellBad", {
+                    sp = "#e86671",
+                    undercurl = true,
+                })
             end
 
             vim.api.nvim_create_autocmd("ColorScheme", {
@@ -1101,7 +1082,6 @@ require("lazy").setup({
 -- ============================================================================
 -- CSV / TSV utilities
 -- ============================================================================
-
 -- Detect delimiter
 local function detect_delim()
     local first = vim.fn.getline(1)
@@ -1249,21 +1229,3 @@ make_sort_cmd("CSVSortAlphaRev", "alpharev", "Sort alphabetically descending")
 -- ============================================================================
 -- Extra commands and mappings
 -- ============================================================================
--- Toggle lint
-do
-    vim.api.nvim_create_user_command("ToggleLint", function()
-        local bufnr = vim.api.nvim_get_current_buf()
-        if vim.diagnostic.is_enabled({ bufnr = bufnr }) then
-            vim.diagnostic.enable(false, { bufnr = bufnr })
-            vim.diagnostic.reset(nil, bufnr)
-            print("Diagnostics disabled")
-        else
-            vim.diagnostic.enable(true, { bufnr = bufnr })
-            print("Diagnostics enabled")
-        end
-    end, {})
-end
-vim.keymap.set("n", "K", vim.lsp.buf.hover, {
-    noremap = true,
-    silent = true,
-})
