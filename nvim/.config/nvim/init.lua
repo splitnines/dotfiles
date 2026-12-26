@@ -227,6 +227,13 @@ vim.api.nvim_create_autocmd("CursorHold", {
     end,
 })
 
+-- Do not add comments with o/O line insert
+vim.api.nvim_create_autocmd('FileType', {
+    callback = function()
+        vim.opt_local.formatoptions:remove('o')
+    end
+})
+
 -- ============================================================================
 -- Plugin specifications
 -- ============================================================================
@@ -352,12 +359,8 @@ local plugin_telescope = {
                 ["ui-select"] = require("telescope.themes").get_dropdown(),
             },
             defaults = {
-                initial_mode = "normal",
                 mappings = {
                     i = {
-                        ["<C-Space>"] = function()
-                            vim.cmd("stopinsert")
-                        end,
                         ["<C-j>"] = "move_selection_next",
                         ["<C-k>"] = "move_selection_previous",
                         ["<C-h>"] = "which_key",
@@ -369,7 +372,6 @@ local plugin_telescope = {
                 man_pages = {
                     sections = { "ALL" },
                     fuzzy = false,
-                    initial_mode = "insert",
                     prompt_title = "Man Page Search",
                 },
             },
