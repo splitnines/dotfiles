@@ -22,7 +22,6 @@ vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 vim.opt.clipboard = "unnamedplus"
 vim.opt.fillchars:append("eob: ")
-vim.diagnostic.config({ underline = false })
 
 -- ============================================================================
 -- Keymaps
@@ -52,8 +51,6 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 -- Insert line above/below
 vim.keymap.set("n", "<leader>o", ":put _<CR>", { desc = "Insert line below" })
 vim.keymap.set("n", "<leader>O", ":put! _<CR>", { desc = "Insert line above" })
--- Diagnostics
-vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics" })
 -- Buffer navigation
 vim.keymap.set("n", "<Tab>", ":bnext<CR>")
 vim.keymap.set("n", "<S-Tab>", ":bprevious<CR>")
@@ -220,18 +217,33 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     end,
 })
 
--- Floating diagnostic window
-vim.api.nvim_create_autocmd("CursorHold", {
-    callback = function()
-        vim.diagnostic.open_float(nil, { focus = false })
-    end,
-})
-
 -- Do not add comments with o/O line insert
 vim.api.nvim_create_autocmd('FileType', {
     callback = function()
         vim.opt_local.formatoptions:remove('o')
     end
+})
+
+-- ============================================================================
+-- Diagnostics
+-- ============================================================================
+vim.diagnostic.config({
+    severity_sort = true,
+    underline = false,
+    float = {
+        source = true,
+        header = "",
+    },
+})
+
+vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, {
+    desc = "Diagnostics",
+})
+
+vim.api.nvim_create_autocmd("CursorHold", {
+    callback = function()
+        vim.diagnostic.open_float({ focus = false })
+    end,
 })
 
 -- ============================================================================
@@ -416,6 +428,7 @@ local plugin_telescope = {
         end, { desc = "File browser" })
 
         vim.keymap.set("n", "<leader>sm", builtin.man_pages, { desc = "Search man pages" })
+        vim.keymap.set("n", "<leader>sq", builtin.diagnostics, { desc = "Search diagnostics" })
     end,
 }
 
