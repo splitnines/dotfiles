@@ -365,6 +365,14 @@ local plugin_telescope = {
                     n = { ["<C-h>"] = "which_key", },
                 },
             },
+            pickers = {
+                man_pages = {
+                    sections = { "ALL" },
+                    fuzzy = false,
+                    initial_mode = "insert",
+                    prompt_title = "Man Page Search",
+                },
+            },
         })
 
         pcall(telescope.load_extension, "fzf")
@@ -404,6 +412,8 @@ local plugin_telescope = {
                 display_stat = false,
             })
         end, { desc = "File browser" })
+
+        vim.keymap.set("n", "<leader>sm", builtin.man_pages, { desc = "Search man pages" })
     end,
 }
 
