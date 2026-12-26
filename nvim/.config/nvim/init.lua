@@ -433,18 +433,14 @@ local plugin_telescope = {
                 return vim.fn.executable("make") == 1
             end,
         },
-        "nvim-telescope/telescope-ui-select.nvim",
         { "nvim-tree/nvim-web-devicons", enabled = vim.g.have_nerd_font },
         "nvim-telescope/telescope-file-browser.nvim",
     },
     config = function()
         local telescope = require("telescope")
         local actions = require("telescope.actions")
-        local themes = require("telescope.themes")
         telescope.setup({
             defaults = {
-                border = true,
-                borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
                 initial_mode = "normal",
                 mappings = {
                     i = {
@@ -454,44 +450,18 @@ local plugin_telescope = {
                         end,
                         ["<C-j>"] = "move_selection_next",
                         ["<C-k>"] = "move_selection_previous",
+                        ["<C-h>"] = "which_key",
                     },
                     n = {
                         ["<Esc>"] = actions.close,
-                        ["<C-Space>"] = function()
-                            vim.cmd("startinsert")
-                        end,
-                    },
-                },
-                layout_strategy = "flex",
-                layout_config = {
-                    prompt_position = "bottom",
-                    height = 0.85,
-                    width = 0.85,
-                    horizontal = {
-                        preview_width = 0.5,
-                    },
-                    vertical = {
-                        preview_height = 0.5,
+                        ["<C-h>"] = "which_key",
                     },
                 },
                 sorting_strategy = "descending",
             },
-            pickers = {
-                find_files = {
-                    preview_title = "Preview",
-                    prompt_title = "Search Files",
-                },
-            },
-            extensions = {
-                ["ui-select"] = themes.get_dropdown(),
-                file_browser = {
-                    use_ui_input = false,
-                },
-            },
         })
 
         pcall(telescope.load_extension, "fzf")
-        pcall(telescope.load_extension, "ui-select")
         telescope.load_extension("file_browser")
 
         local builtin = require("telescope.builtin")
@@ -501,9 +471,18 @@ local plugin_telescope = {
             builtin.find_files({
                 hidden = true,
                 no_ignore = true,
+                file_ignore_patterns = {
+                    "%.git/",
+                    "%.venv/",
+                    "%.__pycache__/",
+                    "%.node_modules/",
+                    "%.pytest_cache/",
+                    "%.mypy_cache/",
+                    "%.ruff_cache/",
+                },
                 previewer = false,
+                prompt_title = "Search Files",
                 initial_mode = "normal",
-                prompt_title = "Find Files",
             })
         end, { desc = "Search files" })
 
@@ -534,6 +513,12 @@ local plugin_telescope = {
                     "--type", "d",
                     "--color", "never",
                     "--exclude", ".git",
+                    "--exclude", ".venv",
+                    "--exclude", "__pycache__",
+                    "--exclude", "node_modules",
+                    "--exclude", ".pytest_cache",
+                    "--exclude", ".mypy_cache",
+                    "--exclude", ".ruff_cache",
                 },
                 hidden = true,
                 no_ignore = true,
@@ -555,17 +540,6 @@ local plugin_telescope = {
                 end,
             })
         end, { desc = "Search directories" })
-
-        ----------------------------------------------------------------
-        -- enable line numbers in all previews
-        ----------------------------------------------------------------
-        vim.api.nvim_create_autocmd("User", {
-            pattern = "TelescopePreviewerLoaded",
-            callback = function()
-                vim.wo.number = true
-                vim.wo.relativenumber = false
-            end,
-        })
     end,
 }
 
