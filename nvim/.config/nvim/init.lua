@@ -341,20 +341,18 @@ local plugin_telescope = {
                 return vim.fn.executable("make") == 1
             end,
         },
-        { "nvim-tree/nvim-web-devicons", },
+        "nvim-tree/nvim-web-devicons",
         "nvim-telescope/telescope-file-browser.nvim",
         "nvim-telescope/telescope-ui-select.nvim",
     },
     config = function()
         local telescope = require("telescope")
-        local actions = require("telescope.actions")
         telescope.setup({
             extensions = {
                 ["ui-select"] = require("telescope.themes").get_dropdown(),
             },
             defaults = {
                 initial_mode = "normal",
-                borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
                 mappings = {
                     i = {
                         ["<C-Space>"] = function()
@@ -374,9 +372,8 @@ local plugin_telescope = {
         telescope.load_extension("ui-select")
 
         local builtin = require("telescope.builtin")
-        local map = vim.keymap.set
 
-        map("n", "<leader>sf", function()
+        vim.keymap.set("n", "<leader>sf", function()
             builtin.find_files({
                 hidden = true,
                 no_ignore = true,
@@ -394,11 +391,11 @@ local plugin_telescope = {
             })
         end, { desc = "Search files" })
 
-        map("n", "<leader><leader>", function()
+        vim.keymap.set("n", "<leader><leader>", function()
             builtin.buffers({ previewer = false })
         end, { desc = "Current buffers" })
 
-        map("n", "\\", function()
+        vim.keymap.set("n", "\\", function()
             telescope.extensions.file_browser.file_browser({
                 hidden = true,
                 grouped = true,
@@ -407,43 +404,6 @@ local plugin_telescope = {
                 display_stat = false,
             })
         end, { desc = "File browser" })
-
-        map("n", "<leader>sd", function()
-            local action_state = require("telescope.actions.state")
-
-            builtin.find_files({
-                cwd = vim.fn.expand("~"),
-                find_command = {
-                    "fd",
-                    "--type", "d",
-                    "--color", "never",
-                    "--exclude", ".git",
-                    "--exclude", ".venv",
-                    "--exclude", "__pycache__",
-                    "--exclude", "node_modules",
-                    "--exclude", ".pytest_cache",
-                    "--exclude", ".mypy_cache",
-                    "--exclude", ".ruff_cache",
-                },
-                hidden = true,
-                no_ignore = true,
-                previewer = false,
-                prompt_title = "Search Directories",
-
-                attach_mappings = function(prompt_bufnr, _)
-                    actions.select_default:replace(function()
-                        local selection = action_state.get_selected_entry()
-                        actions.close(prompt_bufnr)
-
-                        if selection then
-                            vim.api.nvim_set_current_dir(selection.path)
-                        end
-                    end)
-
-                    return true
-                end,
-            })
-        end, { desc = "Search directories" })
     end,
 }
 
