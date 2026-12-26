@@ -74,7 +74,6 @@ vim.keymap.set("n", "grr", function()
 
             local index = 1
 
-            -- Find the current reference and advance to the next
             for i, item in ipairs(items) do
                 if item.filename == filename
                     and item.lnum == line
@@ -89,7 +88,6 @@ vim.keymap.set("n", "grr", function()
             vim.fn.setloclist(0, {}, " ", options)
             vim.cmd("silent ll " .. index)
 
-            -- Display reference position
             vim.notify(string.format("Reference %d of %d", index, #items))
         end,
     })
@@ -99,6 +97,14 @@ vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing regi
 -- Center search results
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
+-- add date
+local function date()
+    return os.date("(%Y-%m-%d)") --[[@as string]]
+end
+
+vim.keymap.set("n", "<leader>ad", function()
+    vim.api.nvim_put({ date() }, "c", true, true)
+end, { desc = "Append date" })
 
 -- ===========================================================================
 -- Toggles
@@ -152,15 +158,6 @@ vim.keymap.set("n", "<leader>tg", function()
         vim.log.levels.INFO
     )
 end, { desc = "Toggle gutter and line numbers" })
-
--- add date
-local function date()
-    return os.date("(%Y-%m-%d)") --[[@as string]]
-end
-
-vim.keymap.set("n", "<leader>ad", function()
-    vim.api.nvim_put({ date() }, "c", true, true)
-end, { desc = "Append date" })
 
 -- ============================================================================
 -- Autocommands
@@ -279,10 +276,7 @@ local plugin_lualine = {
                     color = { fg = "#b64f58" },
                     padding = { left = 1, right = 0 },
                 },
-                {
-                    "diff",
-                    colored = false,
-                },
+                { "diff", colored = false, },
             },
             lualine_y = { "%L" },
             lualine_z = {
@@ -365,9 +359,7 @@ local plugin_telescope = {
                         ["<C-k>"] = "move_selection_previous",
                         ["<C-h>"] = "which_key",
                     },
-                    n = {
-                        ["<C-h>"] = "which_key",
-                    },
+                    n = { ["<C-h>"] = "which_key", },
                 },
             },
         })
@@ -483,9 +475,7 @@ local plugin_lsp = {
     },
     config = function()
         require("mason").setup({
-            ui = {
-                border = "rounded",
-            },
+            ui = { border = "rounded", },
         })
         require("mason-lspconfig").setup({
             ensure_installed = {
@@ -493,7 +483,6 @@ local plugin_lsp = {
             },
         })
 
-        local capabilities = require("cmp_nvim_lsp").default_capabilities()
         local cfg = vim.lsp.config
 
         vim.o.winborder = "single"
@@ -524,13 +513,11 @@ local plugin_lsp = {
 
         cfg("bashls", {
             cmd_env = {
-                SHELLCHECK_PATH = "",
-                BACKGROUND_ANALYSIS_MAX_FILES = "0",
+                SHELLCHECK_PATH = "", BACKGROUND_ANALYSIS_MAX_FILES = "0",
             },
             settings = {
                 bashIde = {
-                    shellcheckPath = "",
-                    backgroundAnalysisMaxFiles = 0,
+                    shellcheckPath = "", backgroundAnalysisMaxFiles = 0,
                 },
             },
         })
@@ -538,12 +525,8 @@ local plugin_lsp = {
         cfg("rust_analyzer", {
             settings = {
                 ["rust-analyzer"] = {
-                    cargo = {
-                        allFeatures = true,
-                    },
-                    check = {
-                        command = "clippy",
-                    },
+                    cargo = { allFeathures = true, },
+                    check = { command = "clippy", },
                 },
             },
         })
@@ -552,9 +535,7 @@ local plugin_lsp = {
             init_options = {
                 settings = {
                     lineLength = 79,
-                    lint = {
-                        select = { "E", "F", "W" },
-                    },
+                    lint = { select = { "E", "F", "W" }, },
                 },
             },
         })
