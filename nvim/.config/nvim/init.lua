@@ -6,9 +6,6 @@
 _G.uv = vim.uv or vim.loop
 
 vim.g.mapleader = " "
-vim.g.netrw_banner = 0
-vim.g.netrw_winsize = 24
-vim.opt.laststatus = 3
 vim.opt.termguicolors = true
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -109,7 +106,6 @@ vim.keymap.set("n", "grr", function()
                 end
             end
 
-            -- Jump without opening a picker
             vim.fn.setloclist(0, {}, " ", options)
             vim.cmd("silent ll " .. index)
 
@@ -119,9 +115,6 @@ vim.keymap.set("n", "grr", function()
     })
 end, { desc = "Next LSP reference" })
 
--- Explore
-vim.keymap.set("n", "<leader>d", "<CMD>Explore<CR>", { desc = "Directory explorer" })
-
 -- Paste without replacing register
 vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing register" })
 
@@ -129,7 +122,7 @@ vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing regi
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
--- show definition
+-- show documentation
 vim.keymap.set("n", "K", vim.lsp.buf.hover, {
     noremap = true,
     silent = true,
@@ -138,12 +131,6 @@ vim.keymap.set("n", "K", vim.lsp.buf.hover, {
 -- ===========================================================================
 -- Toggles
 -- ===========================================================================
--- Toggle LSP diagnostics
-vim.keymap.set("n", "<leader>tl", "<cmd>ToggleLint<CR>", {
-    desc = "Toggle LSP diagnostics",
-    silent = true,
-})
-
 -- Toggle markdown
 vim.keymap.set("n", "<leader>tm", function()
     require("lazy").load({ plugins = { "render-markdown.nvim" } })
@@ -193,51 +180,6 @@ vim.keymap.set("n", "<leader>tg", function()
         vim.log.levels.INFO
     )
 end, { desc = "Toggle gutter and line numbers" })
-
--- Toggle zen mode
-local zen_mode = false
-local zen_state
-
-vim.keymap.set("n", "<leader>tz", function()
-    zen_mode = not zen_mode
-
-    if zen_mode then
-        zen_state = {
-            number = vim.wo.number,
-            relativenumber = vim.wo.relativenumber,
-            signcolumn = vim.wo.signcolumn,
-            laststatus = vim.o.laststatus,
-            cmdheight = vim.o.cmdheight,
-            ruler = vim.o.ruler,
-        }
-
-        vim.wo.number = false
-        vim.wo.relativenumber = false
-        vim.wo.signcolumn = "no"
-        vim.o.laststatus = 0
-        vim.o.ruler = false
-        vim.o.cmdheight = 0
-    else
-        vim.wo.number = zen_state.number
-        vim.wo.relativenumber = zen_state.relativenumber
-        vim.wo.signcolumn = zen_state.signcolumn
-        vim.o.laststatus = zen_state.laststatus
-        vim.o.ruler = zen_state.ruler
-        vim.o.cmdheight = zen_state.cmdheight
-
-        vim.notify("Zen mode disabled", vim.log.levels.INFO)
-    end
-end, { desc = "Toggle Zen mode" })
-
--- Run formatter manually
-vim.keymap.set({ "n", "v" }, "<leader>f", function()
-    vim.lsp.buf.format({
-        async = true,
-        filter = function(client)
-            return client.name == "ruff"
-        end,
-    })
-end, { desc = "Format Python with Ruff" })
 
 -- add date
 local function date()
@@ -323,13 +265,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
                 return client.name == "ruff"
             end,
         })
-    end,
-})
-
--- Open terminal in insert mode
-vim.api.nvim_create_autocmd("TermOpen", {
-    callback = function()
-        vim.cmd("startinsert")
     end,
 })
 
@@ -475,13 +410,6 @@ local plugin_whichkey = {
             { "gS",        desc = "Surround selection with new lines", mode = "v" },
         })
     end,
-}
-
--- dressing.lua
-local plugin_dressing = {
-    "stevearc/dressing.nvim",
-    opts = {},
-    event = "VeryLazy",
 }
 
 -- autopairs.lua
@@ -1059,7 +987,6 @@ require("lazy").setup({
         plugin_gitsigns,
         plugin_lualine,
         plugin_whichkey,
-        plugin_dressing,
         plugin_autopairs,
         plugin_telescope,
         plugin_treesitter,
@@ -1225,7 +1152,3 @@ make_sort_cmd("CSVSortNum", "num", "Sort numerically ascending")
 make_sort_cmd("CSVSortNumRev", "numrev", "Sort numerically descending")
 make_sort_cmd("CSVSortAlpha", "alpha", "Sort alphabetically ascending")
 make_sort_cmd("CSVSortAlphaRev", "alpharev", "Sort alphabetically descending")
-
--- ============================================================================
--- Extra commands and mappings
--- ============================================================================
