@@ -3,10 +3,7 @@
 -- ============================================================================
 -- Options
 -- ============================================================================
-_G.uv = vim.uv or vim.loop
-
 vim.g.mapleader = " "
-vim.opt.termguicolors = true
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.mouse = "a"
@@ -20,18 +17,13 @@ vim.opt.splitright = true
 vim.opt.splitbelow = true
 vim.opt.scrolloff = 5
 vim.opt.cursorline = true
-vim.g.have_nerd_font = true
-vim.opt.inccommand = "nosplit"
 vim.opt.smartindent = true
-vim.opt.autoindent = true
 vim.opt.expandtab = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
-vim.opt.autoread = true
 vim.opt.clipboard = "unnamedplus"
 vim.opt.fillchars:append("eob: ")
-
 vim.diagnostic.config({ underline = false })
 
 -- ============================================================================
@@ -39,46 +31,36 @@ vim.diagnostic.config({ underline = false })
 -- ============================================================================
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
-
 -- F1 is Esc because I always typo it
 vim.keymap.set("n", "<F1>", "<Nop>", { silent = true })
 vim.keymap.set({ "i", "v", "c" }, "<F1>", "<Esc>", { silent = true })
-
 -- Disable page up and page down because I suck at typing
 vim.keymap.set({ "n", "i", "v", "c" }, "<PageUp>", "<Nop>")
 vim.keymap.set({ "n", "i", "v", "c" }, "<PageDown>", "<Nop>")
-
 -- Remap :w1 and wq1 FFS
 vim.cmd("cnoreabbrev w1 w!")
 vim.cmd("cnoreabbrev wq1 wq!")
 vim.cmd("cnoreabbrev q1 q!")
-
 -- Insert mode navigation
-vim.keymap.set("i", "<C-a>", "<C-o>0", { noremap = true })
-vim.keymap.set("i", "<C-e>", "<C-o>$", { noremap = true })
+vim.keymap.set("i", "<C-a>", "<C-o>0")
+vim.keymap.set("i", "<C-e>", "<C-o>$")
 vim.keymap.set("i", "<C-h>", "<Left>")
 vim.keymap.set("i", "<C-j>", "<Down>")
 vim.keymap.set("i", "<C-k>", "<Up>")
 vim.keymap.set("i", "<C-l>", "<Right>")
-
 -- Scroll centering
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
-
 -- Insert line above/below
 vim.keymap.set("n", "<leader>o", ":put _<CR>", { desc = "Insert line below" })
 vim.keymap.set("n", "<leader>O", ":put! _<CR>", { desc = "Insert line above" })
-
 -- Diagnostics
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostics" })
-
 -- Buffer navigation
 vim.keymap.set("n", "<Tab>", ":bnext<CR>")
 vim.keymap.set("n", "<S-Tab>", ":bprevious<CR>")
-
 -- Jump to definition
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-
 -- Cycle through LSP references
 vim.keymap.set("n", "grr", function()
     local filename = vim.api.nvim_buf_get_name(0)
@@ -114,19 +96,11 @@ vim.keymap.set("n", "grr", function()
         end,
     })
 end, { desc = "Next LSP reference" })
-
 -- Paste without replacing register
 vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing register" })
-
 -- Center search results
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
-
--- show documentation
-vim.keymap.set("n", "K", vim.lsp.buf.hover, {
-    noremap = true,
-    silent = true,
-})
 
 -- ===========================================================================
 -- Toggles
@@ -190,33 +164,17 @@ vim.keymap.set("n", "<leader>ad", function()
     vim.api.nvim_put({ date() }, "c", true, true)
 end, { desc = "Append date" })
 
--- Force :Man to open in current window
-vim.cmd([[
-   cnoreabbrev <expr> Man
-         \ getcmdtype() ==# ':' && getcmdline() ==# 'Man'
-         \ ? 'hide Man'
-         \ : 'Man'
-   ]])
-
 -- ============================================================================
 -- Autocommands
 -- ============================================================================
 -- File type specific settings
-local group = vim.api.nvim_create_augroup("IndentSettings", { clear = true })
+local group = vim.api.nvim_create_augroup("IndentSettings", {})
 
 vim.api.nvim_create_autocmd("FileType", {
     group = group,
     pattern = { "python" },
     callback = function()
         vim.opt_local.colorcolumn = "79"
-    end,
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-    group = group,
-    pattern = { "go" },
-    callback = function()
-        vim.opt_local.expandtab = false
     end,
 })
 
@@ -233,7 +191,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking text",
-    group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+    group = vim.api.nvim_create_augroup("highlight-yank", {}),
     callback = function()
         vim.hl.hl_op()
     end,
@@ -260,7 +218,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     pattern = "*.py",
     callback = function()
         vim.lsp.buf.format({
-            async = false,
             filter = function(client)
                 return client.name == "ruff"
             end,
@@ -290,13 +247,7 @@ local plugin_gitsigns = {
             topdelete = { text = "‾" },
             changedelete = { text = "≈" },
         },
-        signcolumn = true,
-        numhl = false,
-        linehl = false,
-        word_diff = false,
-        watch_gitdir = { interval = 1000, follow_files = true },
         attach_to_untracked = true,
-        current_line_blame = false,
     },
 }
 
@@ -306,7 +257,6 @@ local cap = { fg = "#242424", bg = "#000000" }
 
 local plugin_lualine = {
     "nvim-lualine/lualine.nvim",
-    lazy = false,
     opts = {
         options = {
             globalstatus = true,
@@ -334,7 +284,6 @@ local plugin_lualine = {
                 {
                     "diff",
                     colored = false,
-                    symbols = { added = "+", modified = "~", removed = "-" },
                 },
             },
             lualine_y = { "%L" },
@@ -353,39 +302,7 @@ local plugin_whichkey = {
     event = "VimEnter",
     config = function()
         local wk = require("which-key")
-        wk.setup({
-            plugins = { spelling = true },
-            presets = {
-                operators = true,
-                motions = true,
-                text_objects = true,
-                nav = true,
-            },
-            win = {
-                border = "single",
-                wo = {
-                    winblend = 0,
-                },
-            },
-            replace = { ["<leader>"] = "SPC", ["<space>"] = "SPC" },
-            icons = {
-                mappings = vim.g.have_nerd_font,
-                keys = vim.g.have_nerd_font and {} or {
-                    Up = "<Up> ",
-                    Down = "<Down> ",
-                    Left = "<Left> ",
-                    Right = "<Right> ",
-                    C = "<C-…> ",
-                    M = "<M-…> ",
-                    D = "<D-…> ",
-                    S = "<S-…> ",
-                    CR = "<CR> ",
-                    Esc = "<Esc> ",
-                    Space = "<Space> ",
-                    Tab = "<Tab> ",
-                },
-            },
-        })
+        wk.setup({ win = { border = 'single', }, })
 
         wk.add({
             { "<leader>",  group = "Leader",                           mode = { "n", "v" } },
@@ -399,13 +316,13 @@ local plugin_whichkey = {
             { "[",         group = "Previous" },
             { "]",         group = "Next" },
             -- nvim.surround
-            { "ys",        desc = "Add surround",                      mode = "n" },
-            { "yss",       desc = "Add surround line",                 mode = "n" },
-            { "yS",        desc = "Add surround with new lines",       mode = "n" },
-            { "ySS",       desc = "Add surround line with new lines",  mode = "n" },
-            { "ds",        desc = "Delete surround",                   mode = "n" },
-            { "cs",        desc = "Change surround",                   mode = "n" },
-            { "cS",        desc = "Change surround with new lines",    mode = "n" },
+            { "ys",        desc = "Add surround", },
+            { "yss",       desc = "Add surround line", },
+            { "yS",        desc = "Add surround with new lines", },
+            { "ySS",       desc = "Add surround line with new lines", },
+            { "ds",        desc = "Delete surround", },
+            { "cs",        desc = "Change surround", },
+            { "cS",        desc = "Change surround with new lines", },
             { "S",         desc = "Surround selection",                mode = "v" },
             { "gS",        desc = "Surround selection with new lines", mode = "v" },
         })
@@ -422,7 +339,6 @@ local plugin_autopairs = {
 -- telescope.lua
 local plugin_telescope = {
     "nvim-telescope/telescope.nvim",
-    branch = "master",
     event = "VeryLazy",
     dependencies = {
         "nvim-lua/plenary.nvim",
@@ -433,7 +349,7 @@ local plugin_telescope = {
                 return vim.fn.executable("make") == 1
             end,
         },
-        { "nvim-tree/nvim-web-devicons", enabled = vim.g.have_nerd_font },
+        { "nvim-tree/nvim-web-devicons", },
         "nvim-telescope/telescope-file-browser.nvim",
     },
     config = function()
@@ -444,7 +360,6 @@ local plugin_telescope = {
                 initial_mode = "normal",
                 mappings = {
                     i = {
-                        ["<Esc>"] = actions.close,
                         ["<C-Space>"] = function()
                             vim.cmd("stopinsert")
                         end,
@@ -453,11 +368,9 @@ local plugin_telescope = {
                         ["<C-h>"] = "which_key",
                     },
                     n = {
-                        ["<Esc>"] = actions.close,
                         ["<C-h>"] = "which_key",
                     },
                 },
-                sorting_strategy = "descending",
             },
         })
 
@@ -482,7 +395,6 @@ local plugin_telescope = {
                 },
                 previewer = false,
                 prompt_title = "Search Files",
-                initial_mode = "normal",
             })
         end, { desc = "Search files" })
 
@@ -492,14 +404,11 @@ local plugin_telescope = {
 
         map("n", "\\", function()
             telescope.extensions.file_browser.file_browser({
-                path = vim.loop.cwd(),
                 hidden = true,
                 grouped = true,
                 respect_gitignore = false,
                 previewer = false,
                 display_stat = false,
-                initial_mode = "normal",
-                sorting_strategy = "descending",
             })
         end, { desc = "File browser" })
 
@@ -523,7 +432,6 @@ local plugin_telescope = {
                 hidden = true,
                 no_ignore = true,
                 previewer = false,
-                initial_mode = "normal",
                 prompt_title = "Search Directories",
 
                 attach_mappings = function(prompt_bufnr, _)
@@ -546,11 +454,8 @@ local plugin_telescope = {
 -- treesitter.lua
 local plugin_treesitter = {
     "nvim-treesitter/nvim-treesitter",
-    lazy = false,
     build = ":TSUpdate",
     config = function()
-        require("nvim-treesitter").setup()
-
         require("nvim-treesitter").install({
             "bash",
             "c",
@@ -558,8 +463,6 @@ local plugin_treesitter = {
             "python",
             "markdown",
         })
-
-        vim.treesitter.language.register("bash", "sh")
 
         vim.api.nvim_create_autocmd("FileType", {
             pattern = { "sh", "bash" },
@@ -586,10 +489,9 @@ local plugin_lsp = {
                 border = "rounded",
             },
         })
-
         require("mason-lspconfig").setup({
             ensure_installed = {
-                "lua_ls", "clangd", "bashls", "rust_analyzer", "ruff"
+                "lua_ls", "clangd", "bashls", "rust_analyzer", "ruff", "ty",
             },
         })
 
@@ -598,9 +500,11 @@ local plugin_lsp = {
 
         vim.o.winborder = "single"
 
+        cfg("*", {
+            capabilities = require("cmp_nvim_lsp").default_capabilities(),
+        })
+
         cfg("lua_ls", {
-            cmd = { "lua-language-server" },
-            capabilities = capabilities,
             settings = {
                 Lua = {
                     completion = { callSnippet = "Replace" },
@@ -612,24 +516,19 @@ local plugin_lsp = {
                 },
             },
         })
-        vim.lsp.enable("lua_ls")
 
         cfg("clangd", {
             cmd = { "clangd", "--background-index", "--clang-tidy" },
-            capabilities = capabilities,
             init_options = {
                 fallbackFlags = { "-std=c23", "-std=gnu23", "-D_POSIX_C_SOURCE=20089L" },
             },
         })
-        vim.lsp.enable("clangd")
 
         cfg("bashls", {
-            cmd = { "bash-language-server", "start" },
             cmd_env = {
                 SHELLCHECK_PATH = "",
                 BACKGROUND_ANALYSIS_MAX_FILES = "0",
             },
-            capabilities = capabilities,
             settings = {
                 bashIde = {
                     shellcheckPath = "",
@@ -637,13 +536,8 @@ local plugin_lsp = {
                 },
             },
         })
-        vim.lsp.enable("bashls")
 
         cfg("rust_analyzer", {
-            cmd = { "rust-analyzer" },
-            filetypes = { "rust" },
-            root_markers = { "Cargo.toml", "rust-project.json", ".git" },
-            capabilities = capabilities,
             settings = {
                 ["rust-analyzer"] = {
                     cargo = {
@@ -655,37 +549,21 @@ local plugin_lsp = {
                 },
             },
         })
-        vim.lsp.enable("rust_analyzer")
 
         cfg("ruff", {
-            cmd = { "ruff", "server" },
-            capabilities = capabilities,
             init_options = {
                 settings = {
                     lineLength = 79,
-                    configurationPreference = "editorFirst",
                     lint = {
-                        enable = true,
                         select = { "E", "F", "W" },
                     },
-                    format = {
-                        enable = true,
-                    },
-                    organizeImports = true,
                 },
             },
         })
-        vim.lsp.enable("ruff")
 
         cfg("ty", {
-            cmd = { "ty", "server" },
-            capabilities = capabilities,
             settings = {
                 ty = {
-                    inlayHints = {
-                        variableTypes = true,
-                    },
-                    disableLanguageServices = false,
                     configuration = {
                         rules = {
                             ["unresolved-reference"] = "warn",
@@ -694,7 +572,6 @@ local plugin_lsp = {
                 },
             },
         })
-        vim.lsp.enable("ty")
     end,
 }
 
@@ -704,10 +581,7 @@ local plugin_lint = {
     config = function()
         local lint = require("lint")
 
-        lint.linters_by_ft = {
-            sh = { "shellcheck" },
-        }
-        local shellcheck_group = vim.api.nvim_create_augroup("shellcheck-on-save", { clear = true })
+        local shellcheck_group = vim.api.nvim_create_augroup("shellcheck-on-save", {})
         vim.api.nvim_create_autocmd("BufWritePost", {
             desc = "Run ShellCheck after saving a shell script",
             group = shellcheck_group,
@@ -737,11 +611,6 @@ local plugin_conform = {
                     "--indent-type", "Spaces", "--indent-width", "2"
                 }
             },
-            autopep8 = {
-                prepend_args = {
-                    "--style", "{based_on_style: pep8, column_limit: 79}"
-                },
-            },
         },
         format_on_save = function(bufnr)
             local disable = { c = true, cpp = true, python = true }
@@ -767,15 +636,10 @@ local plugin_cmp = {
         local cmp = require("cmp")
 
         cmp.setup({
-            snippet = {
-                expand = function(args)
-                    vim.snippet.expand(args.body)
-                end,
-            },
             mapping = cmp.mapping.preset.insert({
                 ["<C-j>"] = cmp.mapping.select_next_item(),
                 ["<C-k>"] = cmp.mapping.select_prev_item(),
-                ["<C-Space>"] = cmp.mapping.complete({}),
+                ["<C-Space>"] = cmp.mapping.complete(),
                 ["<TAB>"] = cmp.mapping.confirm({ select = true }),
             }),
             sources = {
@@ -795,32 +659,15 @@ local plugin_ui = {
         priority = 1000,
         config = function()
             require("onedark").setup({
-                style = "dark",
                 transparent = true,
             })
             require("onedark").load()
 
-            -- Disable blending so borders are not alpha-erased
-            vim.o.winblend = 0
-            vim.o.pumblend = 0
-
             local function set_ui()
                 -- Main editor stays transparent
                 vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
-                vim.api.nvim_set_hl(0, "NormalNC", { bg = "NONE" })
                 vim.api.nvim_set_hl(0, "SignColumn", { bg = "NONE" })
                 vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "NONE" })
-                vim.api.nvim_set_hl(0, "MsgArea", { bg = "NONE" })
-
-                -- Floating windows must have contrast
-                vim.api.nvim_set_hl(0, "NormalFloat", {
-                    bg = "NONE", -- this is the key fix
-                })
-
-                vim.api.nvim_set_hl(0, "FloatBorder", {
-                    fg = "#5c6370",
-                    bg = "#1e1e1e",
-                })
 
                 -- Unified popup + border theme
                 local popup_bg = "NONE"
@@ -842,23 +689,16 @@ local plugin_ui = {
                 -- Telescope
                 vim.api.nvim_set_hl(0, "TelescopeNormal", { link = "NormalFloat" })
                 vim.api.nvim_set_hl(0, "TelescopeBorder", { link = "FloatBorder" })
-                vim.api.nvim_set_hl(0, "TelescopePromptNormal", { link = "NormalFloat" })
                 vim.api.nvim_set_hl(0, "TelescopePromptBorder", { link = "FloatBorder" })
-                vim.api.nvim_set_hl(0, "TelescopeResultsNormal", { link = "NormalFloat" })
                 vim.api.nvim_set_hl(0, "TelescopeResultsBorder", { link = "FloatBorder" })
-                vim.api.nvim_set_hl(0, "TelescopePreviewNormal", { link = "NormalFloat" })
                 vim.api.nvim_set_hl(0, "TelescopePreviewBorder", { link = "FloatBorder" })
                 vim.api.nvim_set_hl(0, "TelescopeTitle", { link = "FloatTitle" })
                 -- Lazy.nvim
-                vim.api.nvim_set_hl(0, "LazyNormal", { link = "NormalFloat" })
                 vim.api.nvim_set_hl(0, "LazyBorder", { fg = "#5c6370", bg = popup_bg })
                 vim.api.nvim_set_hl(0, "LazyBackdrop", { bg = "NONE" })
                 -- Mason.nvim
-                vim.api.nvim_set_hl(0, "MasonNormal", { link = "NormalFloat" })
                 vim.api.nvim_set_hl(0, "MasonBorder", { link = "FloatBorder" })
                 -- Which-key (new + old group names for compatibility)
-                vim.api.nvim_set_hl(0, "WhichKeyNormal", { link = "NormalFloat" })
-                vim.api.nvim_set_hl(0, "WhichKeyBorder", { link = "FloatBorder" })
                 vim.api.nvim_set_hl(0, "WhichKeyFloat", { link = "NormalFloat" })
                 -- Cursor line
                 vim.api.nvim_set_hl(0, "CursorLine", { bg = "#1a1a1a" })
@@ -870,10 +710,6 @@ local plugin_ui = {
                 vim.api.nvim_set_hl(0, "StatusLine", { fg = "#3a698f", bg = "#242424", })
                 vim.api.nvim_set_hl(0, "StatusLineNC", { fg = "#3a698f", bg = "#242424", })
                 -- Misspelled words red curly line
-                vim.api.nvim_set_hl(0, "SpellBad", {
-                    sp = "#e86671",
-                    undercurl = true,
-                })
             end
 
             vim.api.nvim_create_autocmd("ColorScheme", {
@@ -894,9 +730,6 @@ local plugin_markdown = {
         anti_conceal = { enabled = false },
         enabled = false,
     },
-    config = function(_, opts)
-        require("render-markdown").setup(opts)
-    end,
 }
 
 -- surround.lua
@@ -904,9 +737,6 @@ local plugin_surround = {
     {
         "kylechui/nvim-surround",
         event = "VeryLazy",
-        config = function()
-            require("nvim-surround").setup({})
-        end,
     },
     {
         "gregorias/nvim-surround-wk",
@@ -915,9 +745,7 @@ local plugin_surround = {
             "folke/which-key.nvim",
         },
         event = "VeryLazy",
-        config = function()
-            require("nvim-surround-wk").setup()
-        end,
+        config = true,
     },
 }
 
@@ -930,8 +758,7 @@ local plugin_cisco = {
 
 -- lazy.nvim bootstrap and plugin registration
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-local lazy_uv = vim.uv or vim.loop
-if not lazy_uv.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
     vim.fn.system({
         "git",
         "clone",
