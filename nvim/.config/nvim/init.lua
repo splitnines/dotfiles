@@ -465,7 +465,7 @@ local plugin_telescope = {
                 layout_strategy = "flex",
                 layout_config = {
                     prompt_position = "bottom",
-                    height = 0.85,
+                    height = 0.45,
                     width = 0.85,
                     horizontal = {
                         preview_width = 0.5,
@@ -506,17 +506,6 @@ local plugin_telescope = {
                 prompt_title = "Find Files",
             })
         end, { desc = "Search files" })
-
-        map("n", "<leader>sh", function()
-            builtin.find_files({
-                cwd = "~",
-                hidden = true,
-                previewer = true,
-                no_ignore = true,
-                initial_mode = "normal",
-                prompt_title = "Search home",
-            })
-        end, { desc = "Search home" })
 
         map("n", "<leader><leader>", function()
             builtin.buffers({ previewer = false })
