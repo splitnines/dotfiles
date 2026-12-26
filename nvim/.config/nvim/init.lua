@@ -465,7 +465,7 @@ local plugin_telescope = {
                 layout_strategy = "flex",
                 layout_config = {
                     prompt_position = "bottom",
-                    height = 0.45,
+                    height = 0.85,
                     width = 0.85,
                     horizontal = {
                         preview_width = 0.5,
@@ -582,6 +582,7 @@ local plugin_treesitter = {
             "c",
             "lua",
             "python",
+            "markdown",
         })
 
         vim.treesitter.language.register("bash", "sh")
