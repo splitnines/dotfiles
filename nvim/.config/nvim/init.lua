@@ -205,19 +205,7 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
--- python format on save
-vim.api.nvim_create_autocmd("BufWritePre", {
-    pattern = "*.py",
-    callback = function()
-        vim.lsp.buf.format({
-            filter = function(client)
-                return client.name == "ruff"
-            end,
-        })
-    end,
-})
-
--- Do not add comments with o/O line insert
+-- Do not addcomments with o/O line insert
 vim.api.nvim_create_autocmd('FileType', {
     callback = function()
         vim.opt_local.formatoptions:remove('o')
@@ -579,17 +567,15 @@ local plugin_conform = {
         formatters = {
             stylua = {
                 prepend_args = {
-                    "--indent-type", "Spaces", "--indent-width", "2"
-                }
+                    "--indent-type", "Spaces",
+                    "--indent-width", "2",
+                },
             },
         },
-        format_on_save = function(bufnr)
-            local disable = { c = true, cpp = true, python = true }
-            return {
-                timeout_ms = 500,
-                lsp_format = disable[vim.bo[bufnr].filetype] and "never" or "fallback",
-            }
-        end,
+        format_on_save = {
+            timeout_ms = 500,
+            lsp_format = "fallback",
+        },
     },
 }
 
