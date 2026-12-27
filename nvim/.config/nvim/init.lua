@@ -231,6 +231,7 @@ vim.diagnostic.config({
     severity_sort = true,
     underline = false,
     float = {
+        border = "rounded",
         source = true,
         header = "",
     },
