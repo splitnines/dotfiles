@@ -41,6 +41,8 @@ vim.cmd("cnoreabbrev q1 q!")
 -- Insert mode navigation
 vim.keymap.set("i", "<C-a>", "<C-o>0")
 vim.keymap.set("i", "<C-h>", "<Left>")
+vim.keymap.set("i", "<C-j>", "<Down>")
+vim.keymap.set("i", "<C-k>", "<Up>")
 vim.keymap.set("i", "<C-l>", "<Right>")
 -- Scroll centering
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
@@ -253,6 +255,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
 
         local provider = client.server_capabilities.completionProvider
+        if not provider then
+            return
+        end
+
         local triggers = provider.triggerCharacters or {}
 
         for char in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):gmatch(".") do
@@ -276,7 +282,8 @@ vim.api.nvim_create_autocmd("CompleteDone", {
             return
         end
 
-        local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+        local cursor = vim.api.nvim_win_get_cursor(0)
+        local row, col = cursor[1], cursor[2]
         local line = vim.api.nvim_get_current_line()
         local before = line:sub(1, col)
         local pair = line:sub(col, col + 1)
@@ -296,28 +303,44 @@ local function popup_key(lhs, visible, normal)
     end, { expr = true })
 end
 
-popup_key("<C-j>", "<C-n>", "<Down>")
-popup_key("<C-k>", "<C-p>", "<Up>")
+-- Dismiss completion
+popup_key("<Esc>", "<C-e>", "<Esc>")
 popup_key("<C-e>", "<C-e>", "<C-o>$")
+
+-- Navigate completion menu and snippet placeholders
+local function completion_tab(key, move, direction)
+    vim.keymap.set("i", key, function()
+        if vim.fn.pumvisible() == 1 then
+            return move
+        end
+
+        if vim.snippet.active({ direction = direction }) then
+            return ("<Cmd>lua vim.snippet.jump(%d)<CR>"):format(direction)
+        end
+
+        return key
+    end, { expr = true })
+end
+
+completion_tab("<Tab>", "<Down>", 1)
+completion_tab("<S-Tab>", "<Up>", -1)
+
+-- Accept completion or insert newline
+vim.keymap.set("i", "<CR>", function()
+    if vim.fn.pumvisible() == 0 then
+        return require("nvim-autopairs").autopairs_cr()
+    end
+
+    return vim.keycode(
+        vim.fn.complete_info({ "selected" }).selected == -1
+        and "<C-n><C-y>" or "<C-y>"
+    )
+end, { expr = true, replace_keycodes = false })
 
 -- Trigger completion
 vim.keymap.set("i", "<C-Space>", function()
     vim.lsp.completion.get()
 end, { desc = "Trigger completion" })
-
--- Accept completion, jump snippet, or insert tab
-vim.keymap.set("i", "<Tab>", function()
-    if vim.fn.pumvisible() == 1 then
-        return vim.fn.complete_info({ "selected" }).selected == -1
-            and "<C-n><C-y>" or "<C-y>"
-    end
-
-    if vim.snippet.active({ direction = 1 }) then
-        return "<Cmd>lua vim.snippet.jump(1)<CR>"
-    end
-
-    return "<Tab>"
-end, { expr = true })
 
 -- File path completion
 vim.keymap.set("i", "<C-f>", "<C-x><C-f>", {
@@ -422,7 +445,9 @@ local plugin_whichkey = {
 local plugin_autopairs = {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
-    config = true,
+    opts = {
+        map_cr = false,
+    },
 }
 
 -- telescope.lua
@@ -558,6 +583,7 @@ local plugin_lsp = {
         cfg("lua_ls", {
             settings = {
                 Lua = {
+                    runtime = { version = "LuaJIT" },
                     completion = { callSnippet = "Replace" },
                     diagnostics = { globals = { "vim", "hl" } },
                     workspace = {
