@@ -500,7 +500,7 @@ local plugin_lsp = {
             },
         })
 
-        local cfg = vim.lsp.config
+        -- local cfg = vim.lsp.config
 
         vim.o.winborder = "single"
 
