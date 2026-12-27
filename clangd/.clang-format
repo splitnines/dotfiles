@@ -4,6 +4,3 @@ TabWidth: 4
 UseTab: Never
 ColumnLimit: 79
 BreakBeforeBraces: Allman
-AllowShortFunctionsOnASingleLine: None
-AllowShortIfStatementsOnASingleLine: Never
-AllowShortLoopsOnASingleLine: false

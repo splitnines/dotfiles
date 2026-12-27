@@ -418,6 +418,7 @@ local plugin_telescope = {
 
         vim.keymap.set("n", "<leader>sm", builtin.man_pages, { desc = "Search man pages" })
         vim.keymap.set("n", "<leader>sq", builtin.diagnostics, { desc = "Search diagnostics" })
+        vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "Search help" })
     end,
 }
 
@@ -557,12 +558,16 @@ local plugin_lint = {
 }
 
 -- conform.lua
+local clang_config = "--style={BasedOnStyle: LLVM, IndentWidth: 4, "
+clang_config = clang_config .. "UseTab: Never, BreakBeforeBraces: Allman}"
+
 local plugin_conform = {
     "stevearc/conform.nvim",
     event = "BufWritePre",
     opts = {
         formatters_by_ft = {
             lua = { "stylua" },
+            c = { "clang-format" },
         },
         formatters = {
             stylua = {
@@ -571,6 +576,11 @@ local plugin_conform = {
                     "--indent-width", "2",
                 },
             },
+            ["clang-format"] = {
+                prepend_args = {
+                    clang_config,
+                }
+            }
         },
         format_on_save = {
             timeout_ms = 500,
