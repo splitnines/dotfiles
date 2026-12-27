@@ -1,11 +1,10 @@
 configuration {
     show-icons:      false;
-    display-drun:    "launch";
-    display-run:     "run";
+    display-drun:    "";
+    display-run:     "";
     drun-display-format: "{name}";
     run-display-format: "{name}";
     disable-history: false;
-    // modes: [ "run", "drun", "window"];
     modes: [ "run", "drun"];
     kb-accept-entry: "Control+m,Return,KP_Enter";
     kb-row-down: "Down,Control+j";
@@ -17,16 +16,18 @@ configuration {
 
 * {
     font: "JetBrains Mono 12";
-    foreground: #abb2bf;
+    foreground: #3a698f;
     background-color: #000000;
     active-background: #1a1a1a;
     urgent-background: #ff5555;
     urgent-foreground: #282a36;
-    selected-background: @active-background;
+    selected-background: @foreground;
+    active-foreground: @background-color;
     selected-urgent-background: @urgent-background;
     selected-active-background: @active-background;
     separatorcolor: @active-background;
-    bordercolor: #3a698f;
+    bordercolor: @foreground;
+
 }
 
 #window {
@@ -76,7 +77,7 @@ configuration {
 }
 #element.selected.normal {
     background-color: @selected-background;
-    text-color:       @foreground;
+    text-color:       @background-color;
 }
 #element.selected.urgent {
     background-color: @selected-urgent-background;
@@ -135,11 +136,11 @@ configuration {
 }
 #textbox-prompt-colon {
     expand:     false;
-    str:        "❯ ";
+    str:        "❯_ ";
     margin:     0px 0.3em 0em 0em ;
     text-color: @foreground;
 }
-element-text, element-icon {
+#element-text, element-icon {
     background-color: inherit;
     text-color: inherit;
 }
