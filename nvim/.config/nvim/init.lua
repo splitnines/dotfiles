@@ -56,6 +56,21 @@ vim.keymap.set("n", "<Tab>", ":bnext<CR>")
 vim.keymap.set("n", "<S-Tab>", ":bprevious<CR>")
 -- Jump to definition
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
+-- Paste without replacing register
+vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing register" })
+-- Center search results
+vim.keymap.set("n", "n", "nzzzv")
+vim.keymap.set("n", "N", "Nzzzv")
+
+-- add date
+local function date()
+    return os.date("(%Y-%m-%d)") --[[@as string]]
+end
+
+vim.keymap.set("n", "<leader>ad", function()
+    vim.api.nvim_put({ date() }, "c", true, true)
+end, { desc = "Append date" })
+
 -- Cycle through LSP references
 vim.keymap.set("n", "grr", function()
     local filename = vim.api.nvim_buf_get_name(0)
@@ -89,23 +104,7 @@ vim.keymap.set("n", "grr", function()
         end,
     })
 end, { desc = "Next LSP reference" })
--- Paste without replacing register
-vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing register" })
--- Center search results
-vim.keymap.set("n", "n", "nzzzv")
-vim.keymap.set("n", "N", "Nzzzv")
--- add date
-local function date()
-    return os.date("(%Y-%m-%d)") --[[@as string]]
-end
 
-vim.keymap.set("n", "<leader>ad", function()
-    vim.api.nvim_put({ date() }, "c", true, true)
-end, { desc = "Append date" })
-
--- ===========================================================================
--- Toggles
--- ===========================================================================
 -- Toggle markdown
 vim.keymap.set("n", "<leader>tm", function()
     require("lazy").load({ plugins = { "render-markdown.nvim" } })
@@ -236,9 +235,9 @@ vim.api.nvim_create_autocmd("CursorHold", {
 })
 
 -- ============================================================================
--- Plugin specifications
+-- Plugins
 -- ============================================================================
--- gitsigns.lua
+-- Gitsigns
 local plugin_gitsigns = {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPre", "BufNewFile" },
@@ -254,7 +253,7 @@ local plugin_gitsigns = {
     },
 }
 
--- lualine.lua
+-- Lualine
 local base = { fg = "#3a698f", bg = "#242424" }
 local cap = { fg = "#242424", bg = "#000000" }
 
@@ -296,7 +295,7 @@ local plugin_lualine = {
     },
 }
 
--- whichkey.lua
+-- Whichkey
 local plugin_whichkey = {
     "folke/which-key.nvim",
     event = "VimEnter",
@@ -315,7 +314,6 @@ local plugin_whichkey = {
             { "z",         group = "Fold / Spell / View" },
             { "[",         group = "Previous" },
             { "]",         group = "Next" },
-            -- nvim.surround
             { "ys",        desc = "Add surround", },
             { "yss",       desc = "Add surround line", },
             { "yS",        desc = "Add surround with new lines", },
@@ -329,45 +327,29 @@ local plugin_whichkey = {
     end,
 }
 
--- autopairs.lua
+-- Autopairs
 local plugin_autopairs = {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
-    config = true,
+    opts = {
+        map_cr = false,
+    }
 }
 
--- cmp.lua
-local plugin_cmp = {
-    "hrsh7th/nvim-cmp",
-    dependencies = {
-        "hrsh7th/cmp-nvim-lsp",
-        "hrsh7th/cmp-path",
+-- Autocomp
+local plugin_autocomp = {
+    "splitnines/autocomp.nvim",
+    lazy = false,
+    opts = {
+        fallback = {
+            confirm = function()
+                return vim.fn.keytrans(require("nvim-autopairs").autopairs_cr())
+            end,
+        },
     },
-    config = function()
-        local cmp = require("cmp")
-        local select_only = { behavior = cmp.SelectBehavior.Select }
-
-        cmp.setup({
-            mapping = cmp.mapping.preset.insert({
-                ["<Tab>"] = cmp.mapping.select_next_item(select_only),
-                ["<S-Tab>"] = cmp.mapping.select_prev_item(select_only),
-                ["<CR>"] = cmp.mapping.confirm({ select = true }),
-                ["<Esc>"] = cmp.mapping.abort(),
-                ["<C-Space>"] = cmp.mapping.complete(),
-            }),
-            sources = {
-                { name = "nvim_lsp" },
-                { name = "path" },
-            },
-            window = {
-                completion = { border = "rounded" },
-                documentation = { border = "rounded" },
-            },
-        })
-    end,
 }
 
--- telescope.lua
+-- Telescope
 local plugin_telescope = {
     "nvim-telescope/telescope.nvim",
     event = "VeryLazy",
@@ -453,7 +435,7 @@ local plugin_telescope = {
     end,
 }
 
--- treesitter.lua
+-- Treesitter
 local plugin_treesitter = {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
@@ -475,21 +457,16 @@ local plugin_treesitter = {
     end,
 }
 
--- lsp.lua
+-- Lsp
 local plugin_lsp = {
     "neovim/nvim-lspconfig",
     dependencies = {
         "williamboman/mason.nvim",
         "williamboman/mason-lspconfig.nvim",
         { "j-hui/fidget.nvim", opts = {} },
-        plugin_cmp,
     },
     config = function()
         local cfg = vim.lsp.config
-
-        cfg("*", {
-            capabilities = require("cmp_nvim_lsp").default_capabilities(),
-        })
 
         require("mason").setup({
             ui = { border = "rounded", },
@@ -499,8 +476,6 @@ local plugin_lsp = {
                 "lua_ls", "clangd", "bashls", "rust_analyzer", "ruff", "ty",
             },
         })
-
-        -- local cfg = vim.lsp.config
 
         vim.o.winborder = "single"
 
@@ -568,7 +543,7 @@ local plugin_lsp = {
     end,
 }
 
--- lint.lua
+-- Lint
 local plugin_lint = {
     "mfussenegger/nvim-lint",
     config = function()
@@ -590,7 +565,7 @@ local plugin_lint = {
     end,
 }
 
--- conform.lua
+-- Conform
 local clang_config = "--style={BasedOnStyle: LLVM, IndentWidth: 4, "
 clang_config = clang_config .. "UseTab: Never, BreakBeforeBraces: Allman}"
 
@@ -622,7 +597,7 @@ local plugin_conform = {
     },
 }
 
--- ui.lua
+-- Ui
 local plugin_ui = {
     -- Colorscheme + global UI control
     {
@@ -689,7 +664,7 @@ local plugin_ui = {
     },
 }
 
--- markdown.lua
+-- Markdown
 local plugin_markdown = {
     "MeanderingProgrammer/render-markdown.nvim",
     dependencies = { "nvim-treesitter/nvim-treesitter" },
@@ -700,7 +675,7 @@ local plugin_markdown = {
     },
 }
 
--- surround.lua
+-- Surround
 local plugin_surround = {
     {
         "kylechui/nvim-surround",
@@ -717,13 +692,13 @@ local plugin_surround = {
     },
 }
 
--- cisco.lua
+-- Cisco
 local plugin_cisco = { { "splitnines/cisco.nvim" } }
 
--- csv.nvim
+-- Csv
 local plugin_csv = { { "splitnines/csv.nvim" } }
 
--- lazy.nvim bootstrap and plugin registration
+-- Lazy.nvim bootstrap and plugin registration
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
     vim.fn.system({
@@ -742,20 +717,21 @@ require("lazy").setup({
         { "tpope/vim-sleuth" },
         { "folke/neodev.nvim", opts = {} },
 
-        plugin_gitsigns,
-        plugin_lualine,
-        plugin_whichkey,
+        plugin_autocomp,
         plugin_autopairs,
-        plugin_telescope,
-        plugin_treesitter,
-        plugin_lsp,
-        plugin_lint,
+        plugin_cisco,
         plugin_conform,
-        plugin_ui,
+        plugin_csv,
+        plugin_gitsigns,
+        plugin_lint,
+        plugin_lsp,
+        plugin_lualine,
         plugin_markdown,
         plugin_surround,
-        plugin_cisco,
-        plugin_csv,
+        plugin_telescope,
+        plugin_treesitter,
+        plugin_ui,
+        plugin_whichkey,
     },
     -- Keep runtime-generated state out of this one-file config directory.
     lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json",
