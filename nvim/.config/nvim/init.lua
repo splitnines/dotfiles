@@ -40,6 +40,7 @@ vim.cmd("cnoreabbrev wq1 wq!")
 vim.cmd("cnoreabbrev q1 q!")
 -- Insert mode navigation
 vim.keymap.set("i", "<C-a>", "<C-o>0")
+vim.keymap.set("i", "<C-e>", "<C-o>$")
 vim.keymap.set("i", "<C-h>", "<Left>")
 vim.keymap.set("i", "<C-j>", "<Down>")
 vim.keymap.set("i", "<C-k>", "<Up>")
@@ -235,119 +236,6 @@ vim.api.nvim_create_autocmd("CursorHold", {
 })
 
 -- ============================================================================
--- Completion
--- ============================================================================
-vim.opt.pumborder = "rounded"
-vim.opt.completeopt = {
-    "menuone",
-    "noselect",
-    "popup",
-    "fuzzy",
-}
-
-
-vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function(args)
-        local client = vim.lsp.get_client_by_id(args.data.client_id)
-
-        if not client or not client:supports_method("textDocument/completion", args.buf) then
-            return
-        end
-
-        local provider = client.server_capabilities.completionProvider
-        if not provider then
-            return
-        end
-
-        local triggers = provider.triggerCharacters or {}
-
-        for char in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):gmatch(".") do
-            if not vim.tbl_contains(triggers, char) then
-                table.insert(triggers, char)
-            end
-        end
-
-        provider.triggerCharacters = triggers
-
-        vim.lsp.completion.enable(true, client.id, args.buf, {
-            autotrigger = true,
-        })
-    end,
-})
-
--- Remove duplicate closing delimiters after header completion
-vim.api.nvim_create_autocmd("CompleteDone", {
-    callback = function()
-        if vim.v.event.reason ~= "accept" then
-            return
-        end
-
-        local cursor = vim.api.nvim_win_get_cursor(0)
-        local row, col = cursor[1], cursor[2]
-        local line = vim.api.nvim_get_current_line()
-        local before = line:sub(1, col)
-        local pair = line:sub(col, col + 1)
-
-        if (pair == ">>" and before:match("^%s*#%s*include%s*<[^>]+>$"))
-            or (pair == '""' and before:match('^%s*#%s*include%s*"[^"]+"$'))
-        then
-            vim.api.nvim_buf_set_text(0, row - 1, col, row - 1, col + 1, {})
-        end
-    end,
-})
-
--- Completion keymaps
-local function popup_key(lhs, visible, normal)
-    vim.keymap.set("i", lhs, function()
-        return vim.fn.pumvisible() == 1 and visible or normal
-    end, { expr = true })
-end
-
--- Dismiss completion
-popup_key("<Esc>", "<C-e>", "<Esc>")
-popup_key("<C-e>", "<C-e>", "<C-o>$")
-
--- Navigate completion menu and snippet placeholders
-local function completion_tab(key, move, direction)
-    vim.keymap.set("i", key, function()
-        if vim.fn.pumvisible() == 1 then
-            return move
-        end
-
-        if vim.snippet.active({ direction = direction }) then
-            return ("<Cmd>lua vim.snippet.jump(%d)<CR>"):format(direction)
-        end
-
-        return key
-    end, { expr = true })
-end
-
-completion_tab("<Tab>", "<Down>", 1)
-completion_tab("<S-Tab>", "<Up>", -1)
-
--- Accept completion or insert newline
-vim.keymap.set("i", "<CR>", function()
-    if vim.fn.pumvisible() == 0 then
-        return require("nvim-autopairs").autopairs_cr()
-    end
-
-    return vim.keycode(
-        vim.fn.complete_info({ "selected" }).selected == -1
-        and "<C-n><C-y>" or "<C-y>"
-    )
-end, { expr = true, replace_keycodes = false })
-
--- Trigger completion
-vim.keymap.set("i", "<C-Space>", function()
-    vim.lsp.completion.get()
-end, { desc = "Trigger completion" })
-
--- File path completion
-vim.keymap.set("i", "<C-f>", "<C-x><C-f>", {
-    desc = "Complete file path",
-})
-
--- ============================================================================
 -- Plugin specifications
 -- ============================================================================
 -- gitsigns.lua
@@ -445,9 +333,38 @@ local plugin_whichkey = {
 local plugin_autopairs = {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
-    opts = {
-        map_cr = false,
+    config = true,
+}
+
+-- cmp.lua
+local plugin_cmp = {
+    "hrsh7th/nvim-cmp",
+    dependencies = {
+        "hrsh7th/cmp-nvim-lsp",
+        "hrsh7th/cmp-path",
     },
+    config = function()
+        local cmp = require("cmp")
+        local select_only = { behavior = cmp.SelectBehavior.Select }
+
+        cmp.setup({
+            mapping = cmp.mapping.preset.insert({
+                ["<Tab>"] = cmp.mapping.select_next_item(select_only),
+                ["<S-Tab>"] = cmp.mapping.select_prev_item(select_only),
+                ["<CR>"] = cmp.mapping.confirm({ select = true }),
+                ["<Esc>"] = cmp.mapping.abort(),
+                ["<C-Space>"] = cmp.mapping.complete(),
+            }),
+            sources = {
+                { name = "nvim_lsp" },
+                { name = "path" },
+            },
+            window = {
+                completion = { border = "rounded" },
+                documentation = { border = "rounded" },
+            },
+        })
+    end,
 }
 
 -- telescope.lua
@@ -565,8 +482,15 @@ local plugin_lsp = {
         "williamboman/mason.nvim",
         "williamboman/mason-lspconfig.nvim",
         { "j-hui/fidget.nvim", opts = {} },
+        plugin_cmp,
     },
     config = function()
+        local cfg = vim.lsp.config
+
+        cfg("*", {
+            capabilities = require("cmp_nvim_lsp").default_capabilities(),
+        })
+
         require("mason").setup({
             ui = { border = "rounded", },
         })
