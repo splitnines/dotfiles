@@ -1,6 +1,9 @@
 old/autotiling/.config/autotiling/.venv/
 HYPRLAND-MIGRATION.md
 
+# ignore the worktree directory
+worktrees/
+
 # Python cache
 __pycache__/
 *.pyc
