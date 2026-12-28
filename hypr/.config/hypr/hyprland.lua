@@ -110,7 +110,7 @@ hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("brightnessctl --device='tpacpi::kbd
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty --class floating-term"))
 hl.bind(mainMod .. " + Escape",
     hl.dsp.exec_cmd(
-        [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 16%; }']]))
+        [[rofi -show power-menu -modi power-menu:rofi-power-menu -theme-str 'window { width: 12%; height: 18%; }']]))
 hl.bind(mainMod .. " + space", hl.dsp.window.cycle_next())
 hl.bind(mainMod .. " + SHIFT + minus",
     hl.dsp.window.move({ workspace = "special:scratchpad" }))
