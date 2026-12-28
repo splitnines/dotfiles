@@ -282,7 +282,7 @@ hl.window_rule({
     name = "bc-term",
     match = { class = "^bc-term$" },
     float = true,
-    size = "700 400",
+    size = "500 300",
     move = "(monitor_w-window_w)/2 (monitor_h-window_h)/2",
 })
 
