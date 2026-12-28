@@ -4,7 +4,6 @@
 vim.g.mapleader = " "
 
 -- Interface
-vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes"
@@ -37,7 +36,7 @@ vim.opt.timeoutlen = 300
 -- ============================================================================
 -- 02. Keymaps
 -- ============================================================================
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Turn off search highlight" })
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- F1 is Esc because I always typo it
@@ -64,10 +63,8 @@ vim.keymap.set("i", "<C-l>", "<Right>")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
 
--- Page down
 vim.keymap.set("n", "<C-Space>", "<C-f>", { desc = "Page down" })
 
--- Insert line above/below
 vim.keymap.set("n", "<leader>o", ":put _<CR>", { desc = "Insert line below" })
 vim.keymap.set("n", "<leader>O", ":put! _<CR>", { desc = "Insert line above" })
 
@@ -75,10 +72,8 @@ vim.keymap.set("n", "<leader>O", ":put! _<CR>", { desc = "Insert line above" })
 vim.keymap.set("n", "<Tab>", ":bnext<CR>")
 vim.keymap.set("n", "<S-Tab>", ":bprevious<CR>")
 
--- Jump to definition
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 
--- Paste without replacing register
 vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing register" })
 
 -- Center search results
