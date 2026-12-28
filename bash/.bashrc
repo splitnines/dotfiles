@@ -46,13 +46,6 @@ if [[ $__OS == "arch" ]]; then
         PATH="$PATH:$HOME/.local/share/npm/bin"
 fi
 
-# Ubuntu
-if [[ $__OS == "ubuntu" ]]; then
-    for p in /snap/bin $HOME/.local/share/pi-node/current/bin; do
-        [[ -d "$p" ]] && PATH="$p:$PATH"
-    done
-fi
-
 # WSL
 is_wsl=0
 if grep -qi "microsoft" /proc/version 2>/dev/null; then
@@ -78,7 +71,6 @@ HISTCONTROL=ignoreboth:erasedups
 bind 'set show-mode-in-prompt on'
 bind 'set vi-ins-mode-string \1\e[5 q\2'
 bind 'set vi-cmd-mode-string \1\e[2 q\2'
-# bind 'set completion-ignore-case on'
 bind 'set show-all-if-ambiguous on'
 bind 'set show-all-if-unmodified on'
 bind 'set menu-complete-display-prefix on'
@@ -107,7 +99,6 @@ if [[ -s "$HOME/.config/shell/onedark-colors.sh" ]]; then
 fi
 
 # Session agents
-
 # SSH agent
 SSH_ENV="$HOME/.ssh/agent_env"
 SSH_BOOTSTRAP="$HOME/.ssh/ssh_agent.sh"
@@ -306,7 +297,6 @@ export FZF_DEFAULT_OPTS='
 '
 
 # Functions
-
 # Push cd history to stack
 cd() {
     local oldpwd="$PWD"
@@ -393,15 +383,6 @@ y() {
         xclip -selection clipboard
 }
 
-# Screenkey
-sk() {
-    if pgrep -x screenkey >/dev/null; then
-        pkill -x screenkey
-    else
-        screenkey -g '1920x300+1900+20' -s large >/dev/null 2>&1 &
-    fi
-}
-
 # List tmux sessions
 tl() {
     command -v tmux >/dev/null 2>&1 &&
@@ -412,12 +393,6 @@ tl() {
 path() {
     [[ -n $PATH ]] &&
         echo "$PATH" | tr ":" "\n"
-}
-
-# Display i3 keybindings
-i3keys() {
-    grep -hE '^[[:space:]]*bindsym' \
-        ~/.config/i3/config 2>/dev/null
 }
 
 # Aliases

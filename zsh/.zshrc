@@ -49,12 +49,6 @@ if [[ $OS == arch && -d $HOME/.local/share/npm/bin ]]; then
     path+=( "$HOME/.local/share/npm/bin" )
 fi
 
-if [[ $OS == ubuntu ]]; then
-    for p in /snap/bin "$HOME/.local/share/pi-node/current/bin"; do
-        [[ -d $p ]] && path=( "$p" $path )
-    done
-fi
-
 is_wsl=0
 if grep -qi microsoft /proc/version 2>/dev/null; then
     is_wsl=1
@@ -111,7 +105,6 @@ zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "$HOME/.cache/zsh/zcompcache"
 setopt AUTO_MENU AUTO_LIST COMPLETE_IN_WORD ALWAYS_TO_END
-# unsetopt MENU_COMPLETE
 setopt AUTO_PARAM_SLASH LIST_PACKED
 
 # define g for git tab-complete
@@ -354,15 +347,6 @@ done
 #
 # functions
 #
-# fzf cd history
-cdh() {
-    local dir
-    command -v fzf >/dev/null 2>&1 || return 1
-    dir=$(dirs -v | fzf --prompt='jump to dir ❯ ' | awk '{print $2}') || return
-    [[ -n $dir ]] || return
-    cd "${dir/#\~/$HOME}"
-}
-
 # fzf history picker
 fh() {
     local cmd
@@ -370,29 +354,6 @@ fh() {
     cmd=$(fc -l 1 | fzf --tac --no-sort --prompt='history ❯ ' |
         sed 's/^[[:space:]]*[0-9*]*[[:space:]]*//') || return
     [[ -n $cmd ]] && eval "$cmd"
-}
-
-# fzf picker with with preview
-fv() {
-    local file
-    command -v fzf >/dev/null 2>&1 || return 1
-    file=$(find . -type f | fzf \
-        --preview 'bat --style=numbers --color=always {} 2>/dev/null || cat {}' \
-        --preview-window=up:50%:wrap --prompt='select file ❯ ' --exit-0) || return
-    [[ -n $file ]] && xdg-open "$file"
-}
-
-# fzf directory picker
-fcd() {
-    local search_path dir prompt
-    command -v find >/dev/null 2>&1 && \
-        command -v fzf >/dev/null 2>&1 && \
-        command -v xdg-open >/dev/null 2>&1 || return 1
-    search_path="${1-$HOME}"
-    prompt="cd ❯ "
-    dir=$(find "$search_path" -type d -print 2>/dev/null | \
-        fzf --prompt="$prompt") || return
-    [[ -d $dir ]] && cd "$dir"
 }
 
 # fzf process killer
@@ -411,15 +372,6 @@ y() {
     fi
 }
 
-# toggle screenkey
-sk() {
-    if pgrep -x screenkey >/dev/null; then
-        pkill -x screenkey
-    else
-        screenkey -g '1920x300+1900+20' -s large >/dev/null 2>&1 &
-    fi
-}
-
 # list tmux session
 tl() { command -v tmux >/dev/null 2>&1 && tmux list-sessions | column -t; }
 
@@ -435,7 +387,7 @@ ms () {
         xargs -r man
 }
 
-# open a PFD in zathura and detach
+# open a PDF in zathura and detach
 z () {
     if command -v zathura >/dev/null 2>&1; then
         nohup zathura "$1" >/dev/null 2>&1 &
