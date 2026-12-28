@@ -473,6 +473,7 @@ alias gf='git fetch'
 alias gm='git merge'
 alias grep='grep --color=auto'
 alias gs='git status'
+alias gw='git worktree'
 alias h='history 1'
 alias hl='rg --passthru'
 alias l='ls --color=auto'
@@ -484,8 +485,7 @@ alias md="mkdir -p"
 alias micc='arecord -f cd -vv -D default /dev/null'
 alias montage='feh --image-bg black --montage'
 alias nv='nvim'
-command -v xdg-open >/dev/null 2>&1 &&
-    alias open='xdg-open'
+alias open='xdg-open'
 alias p="ping"
 alias pull='git pull'
 alias push='git push'
