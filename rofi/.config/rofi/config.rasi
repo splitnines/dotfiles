@@ -61,7 +61,8 @@ configuration {
 }
 #element {
     border:  0;
-    padding: 1px ;
+    padding: 2px 8px;
+    border-radius: 8px;
 }
 #element.normal.normal {
     background-color: @background-color;
