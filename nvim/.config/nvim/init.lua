@@ -211,7 +211,7 @@ vim.keymap.set("n", "grr", next_lsp_reference, { desc = "Next LSP reference", })
 -- ============================================================================
 vim.diagnostic.config({
     severity_sort = true,
-    underline = false,
+    underline = true,
     float = {
         border = "rounded",
         source = true,
@@ -426,11 +426,8 @@ local plugin_telescope = {
         {
             "nvim-telescope/telescope-fzf-native.nvim",
             build = "make",
-            cond = function()
-                return vim.fn.executable("make") == 1
-            end,
         },
-        "nvim-tree/nvim-web-devicons",
+        -- "nvim-tree/nvim-web-devicons",
         "nvim-telescope/telescope-file-browser.nvim",
         "nvim-telescope/telescope-ui-select.nvim",
     },
@@ -448,8 +445,14 @@ local plugin_telescope = {
                         ["<C-j>"] = "move_selection_next",
                         ["<C-k>"] = "move_selection_previous",
                         ["<C-h>"] = "which_key",
+                        ["<Tab>"] = "move_selection_next",
+                        ["<S-Tab>"] = "move_selection_previous",
                     },
-                    n = { ["<C-h>"] = "which_key", },
+                    n = {
+                        ["<C-h>"] = "which_key",
+                        ["<Tab>"] = "move_selection_next",
+                        ["<S-Tab>"] = "move_selection_previous",
+                    },
                 },
             },
             extensions = {
