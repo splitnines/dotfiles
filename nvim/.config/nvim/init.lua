@@ -80,6 +80,10 @@ vim.keymap.set("v", "<leader>p", "\"_dP", { desc = "Paste without replacing regi
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
+-- Move visual selected block
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selected block up" })
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selected block down" })
+
 -- Add date
 vim.keymap.set("n", "<leader>ad", function()
     vim.api.nvim_put({ vim.fn.strftime("(%Y-%m-%d)") }, "c", true, true)
