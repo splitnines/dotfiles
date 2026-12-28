@@ -508,7 +508,9 @@ local plugin_treesitter = {
             "markdown",
         })
 
+
         vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("UserTreesitter", {}),
             pattern = { "sh", "bash" },
             callback = function()
                 vim.treesitter.start()
