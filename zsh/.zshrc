@@ -311,7 +311,8 @@ export LESS_TERMCAP_so=$'\e[48;2;40;44;52m\e[38;2;229;192;123m'
 
 # man page viewing 
 export GROFF_NO_SGR=1
-export MANPAGER=$PAGER
+# export MANPAGER=$PAGER
+export MANPAGER='nvim +Man!'
 
 # bat theme
 export BAT_THEME=OneHalfDark
