@@ -64,6 +64,9 @@ vim.keymap.set("i", "<C-l>", "<Right>")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
 
+-- Page down
+vim.keymap.set("n", "<C-Space>", "<C-f>", { desc = "Page down" })
+
 -- Insert line above/below
 vim.keymap.set("n", "<leader>o", ":put _<CR>", { desc = "Insert line below" })
 vim.keymap.set("n", "<leader>O", ":put! _<CR>", { desc = "Insert line above" })
