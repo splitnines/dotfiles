@@ -16,7 +16,7 @@ configuration {
 
 * {
     font: "JetBrains Mono 12";
-    foreground: #3a698f;
+    foreground: #61afef;
     background-color: #000000;
     active-background: #1a1a1a;
     urgent-background: #ff5555;
