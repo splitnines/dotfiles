@@ -3,4 +3,10 @@ IndentWidth: 4
 TabWidth: 4
 UseTab: Never
 ColumnLimit: 79
-BreakBeforeBraces: Allman
+MaxEmptyLinesToKeep: 2
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+    AfterFunction: true
+
+AllowShortFunctionsOnASingleLine: None

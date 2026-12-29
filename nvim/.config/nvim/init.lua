@@ -51,6 +51,9 @@ vim.keymap.set({ "n", "i", "v", "c" }, "<PageDown>", "<Nop>")
 vim.cmd("cnoreabbrev w1 w!")
 vim.cmd("cnoreabbrev wq1 wq!")
 vim.cmd("cnoreabbrev q1 q!")
+vim.cmd("cnoreabbrev Q q")
+vim.cmd("cnoreabbrev Q! q!")
+vim.cmd("cnoreabbrev Q1 q1")
 
 -- Insert mode navigation
 vim.keymap.set("i", "<C-a>", "<C-o>0")
