@@ -5,6 +5,7 @@ vim.g.mapleader = " "
 
 -- Interface
 vim.opt.relativenumber = true
+vim.opt.number = true
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes"
 vim.opt.showmode = false
