@@ -3,7 +3,8 @@
 @define-color onedark_bg #000000;
 @define-color onedark_bg_dark #1e222a;
 @define-color onedark_bg_light #3e4451;
-@define-color onedark_fg #abb2bf;
+/* @define-color onedark_fg #abb2bf; */
+@define-color onedark_fg #61afef;
 @define-color onedark_muted #5c6370;
 @define-color onedark_blue #61afef;
 @define-color onedark_green #98c379;
