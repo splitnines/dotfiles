@@ -86,6 +86,7 @@ create_git() {
         touch "$PROJECT_NAME/.gitignore"
         printf 'bin/\n' >>"$PROJECT_NAME/.gitignore"
         printf 'obj/\n' >>"$PROJECT_NAME/.gitignore"
+        printf 'worktrees/\n' >>"$PROJECT_NAME/.gitignore"
         git -C "$PROJECT_NAME" init
     fi
 }
