@@ -303,3 +303,24 @@ splitter,
   color: #61afef !important;
   font-weight: normal !important;
 }
+
+/* Preserve tag colors when selecting messages */
+#threadTree tr:is([aria-selected="true"], .selected, .current) {
+  --message-text-color: #abb2bf;
+  color: var(--tag-color, var(--message-text-color)) !important;
+}
+
+/* Untagged unread messages remain blue */
+#threadTree tr:is([aria-selected="true"], .selected, .current):is(
+  .unread,
+  [data-properties~="unread"]
+) {
+  --message-text-color: #61afef;
+}
+
+/* Apply the same color to individual fields and cards */
+#threadTree tr:is([aria-selected="true"], .selected, .current)
+  :is(td, .card-container, .card-container *, .subject, .sender,
+      .correspondent, .date) {
+  color: var(--tag-color, var(--message-text-color)) !important;
+}
