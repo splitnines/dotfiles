@@ -560,7 +560,7 @@ local plugin_lsp = {
         cfg("clangd", {
             cmd = { "clangd", "--background-index", "--clang-tidy" },
             init_options = {
-                fallbackFlags = { "-std=gnu23", "-D_POSIX_C_SOURCE=200809L" },
+                fallbackFlags = { "-std=c23", "-D_POSIX_C_SOURCE=200809L" },
             },
         })
 
