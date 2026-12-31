@@ -308,17 +308,6 @@ cd() {
     fi
 }
 
-# Search cd history
-cdh() {
-    local dir
-    if command -v fzf >/dev/null 2>&1; then
-        dir=$(dirs -v | fzf --prompt="Jump to dir ❯ " | awk '{print $2}')
-        [[ -z "$dir" ]] && return
-        [[ "$dir" == "~"* ]] && cd "${dir/#\~/$HOME}" ||
-            cd "$dir" || echo "No such directory: $dir"
-    fi
-}
-
 # Search command history
 fh() {
     local cmd
@@ -329,42 +318,6 @@ fh() {
         ) || return
         eval "$cmd"
     fi
-}
-
-# Search with preview
-fv() {
-    local file
-    if command -v fzf >/dev/null 2>&1; then
-        file=$(
-            find . -type f | fzf \
-                --preview 'batcat --style=numbers --color=always {} 2>/dev/null || cat {}' \
-                --preview-window=up:50%:wrap --prompt='Select file ❯ ' --exit-0
-        )
-        [[ -n "$file" ]] && nvim "$file"
-    fi
-}
-
-# search for and change to directory
-fcd() {
-    local search_path dir prompt
-
-    command -v find >/dev/null 2>&1 || {
-        echo "required command not found: find"
-        return 1
-    }
-    command -v fzf >/dev/null 2>&1 || {
-        echo "required command not found: fzf"
-        return 1
-    }
-
-    search_path="${1-$HOME}"
-    prompt="Search in $search_path ❯ "
-
-    dir=$(find "$search_path" -type d -print 2>/dev/null |
-        fzf --prompt="$prompt")
-
-    # shellcheck disable=SC2164
-    [[ -d "$dir" ]] && cd "$dir"
 }
 
 # Search and kill processes
