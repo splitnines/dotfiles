@@ -36,6 +36,7 @@ hl.config({
         cm_auto_hdr = 0,
     },
     general    = {
+        layout           = "scrolling",
         gaps_in          = 4,
         gaps_out         = 2,
         border_size      = 1,
@@ -60,9 +61,9 @@ hl.config({
             enabled = false,
         },
     },
-    dwindle    = {
-        preserve_split = true,
-    },
+    -- dwindle    = {
+    --     preserve_split = true,
+    -- },
     misc       = {
         force_default_wallpaper  = 0,
         disable_hyprland_logo    = true,
