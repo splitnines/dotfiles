@@ -4,5 +4,13 @@ TabWidth: 4
 UseTab: Never
 ColumnLimit: 79
 MaxEmptyLinesToKeep: 2
-BreakBeforeBraces: Allman
+# BreakBeforeBraces: Allman
+# BreakBeforeBraces: Attach
+BreakBeforeBraces: Linux
 AllowShortFunctionsOnASingleLine: None
+
+# Function calls and strings
+BreakStringLiterals: false
+BreakAdjacentStringLiterals: false
+AllowAllArgumentsOnNextLine: true
+ContinuationIndentWidth: 4
