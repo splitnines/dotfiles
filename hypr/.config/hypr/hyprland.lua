@@ -29,6 +29,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- CONFIG
 hl.config({
+    input      = {
+        follow_mouse = 2,
+    },
     render     = {
         cm_auto_hdr = 0,
     },
