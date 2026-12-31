@@ -47,3 +47,14 @@ window#waybar {
 #battery, #custom-volume, #custom-mic { padding: 0px 7px; }
 #custom-reboot, #custom-recording { color: #ff0000; }
 #custom-volume, #custom-mic { color: #3a698f; }
+
+tooltip {
+    background: #000000;
+    border: 1px solid #3a698f;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #61afef;
+    font-size: 12px;
+}
