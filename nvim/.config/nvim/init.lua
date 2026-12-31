@@ -734,3 +734,9 @@ require("lazy").setup({
         border = "rounded",
     },
 })
+
+-- NeoMX settings
+vim.api.nvim_set_hl(0, 'MailUnread', {
+    fg = '#89b4fa',
+    bold = true,
+})
