@@ -9,6 +9,6 @@ AllowShortFunctionsOnASingleLine: None
 
 # Function calls and strings
 BreakStringLiterals: false
-BreakAdjacentStringLiterals: false
+BreakAdjacentStringLiterals: true
 AllowAllArgumentsOnNextLine: true
 ContinuationIndentWidth: 4
