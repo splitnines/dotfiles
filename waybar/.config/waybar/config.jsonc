@@ -28,28 +28,28 @@
       "tooltip-format": "BTW"
     },
     "custom/date": {
-      "exec": "/home/user/.config/waybar/bar-status date",
+      "exec": "$HOME/.config/waybar/bar-status date",
       "interval": 1,
       "format": "{}",
       "on-click": "env GTK_THEME=Pinentry-OneDark gsimplecal",
       "tooltip": false
     },
     "custom/weather": {
-      "exec": "/home/user/.config/waybar/bar-status weather",
+      "exec": "$HOME/.config/waybar/bar-status weather",
       "interval": 30,
       "signal": 8,
       "format": "{}",
-      "on-click": "/home/user/.config/waybar/bar-status weather-select",
+      "on-click": "$HOME/.config/waybar/bar-status weather-select",
       "tooltip": false
     },
     "custom/reboot": {
-      "exec": "/home/user/.config/waybar/bar-status reboot",
+      "exec": "$HOME/.config/waybar/bar-status reboot",
       "interval": 5,
       "format": "{}",
       "tooltip": false
     },
     "custom/recording": {
-      "exec": "/home/user/.config/waybar/bar-status recording",
+      "exec": "$HOME/.config/waybar/bar-status recording",
       "interval": 1,
       "format": "{}",
       "tooltip": false
@@ -79,13 +79,13 @@
       "tooltip": false,
     },
     "custom/volume": {
-      "exec": "/home/user/.config/waybar/bar-status volume",
+      "exec": "$HOME/.config/waybar/bar-status volume",
       "interval": 1,
       "format": "{}",
       "tooltip": false
     },
     "custom/mic": {
-      "exec": "/home/user/.config/waybar/bar-status mic",
+      "exec": "$HOME/.config/waybar/bar-status mic",
       "interval": 1,
       "format": "{}",
       "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
@@ -123,28 +123,28 @@
       "tooltip-format": "BTW"
     },
     "custom/date": {
-      "exec": "/home/user/.config/waybar/bar-status date",
+      "exec": "$HOME/.config/waybar/bar-status date",
       "interval": 1,
       "format": "{}",
       "on-click": "env GTK_THEME=Pinentry-OneDark gsimplecal",
       "tooltip": false
     },
     "custom/weather": {
-      "exec": "/home/user/.config/waybar/bar-status weather",
+      "exec": "$HOME/.config/waybar/bar-status weather",
       "interval": 30,
       "signal": 8,
       "format": "{}",
-      "on-click": "/home/user/.config/waybar/bar-status weather-select",
+      "on-click": "$HOME/.config/waybar/bar-status weather-select",
       "tooltip": false
     },
     "custom/reboot": {
-      "exec": "/home/user/.config/waybar/bar-status reboot",
+      "exec": "$HOME/.config/waybar/bar-status reboot",
       "interval": 5,
       "format": "{}",
       "tooltip": false
     },
     "custom/recording": {
-      "exec": "/home/user/.config/waybar/bar-status recording",
+      "exec": "$HOME/.config/waybar/bar-status recording",
       "interval": 1,
       "format": "{}",
       "tooltip": false
@@ -166,13 +166,13 @@
       "tooltip": true,
     },
     "custom/volume": {
-      "exec": "/home/user/.config/waybar/bar-status volume",
+      "exec": "$HOME/.config/waybar/bar-status volume",
       "interval": 1,
       "format": "{}",
       "tooltip": false
     },
     "custom/mic": {
-      "exec": "/home/user/.config/waybar/bar-status mic",
+      "exec": "$HOME/.config/waybar/bar-status mic",
       "interval": 1,
       "format": "{}",
       "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",

@@ -105,7 +105,7 @@ SSH_BOOTSTRAP="$HOME/.ssh/ssh_agent.sh"
 
 if [[ -x "$SSH_BOOTSTRAP" ]]; then
     "$SSH_BOOTSTRAP"
-    # shellcheck source=/home/user/.ssh/agent_env
+    # shellcheck source=$HOME/.ssh/agent_env
     [[ -f "$SSH_ENV" ]] && source "$SSH_ENV" >/dev/null
 fi
 

@@ -3,4 +3,4 @@ Description=Run weather-collector script
 
 [Service]
 Type=oneshot
-ExecStart=/home/user/.local/bin/weather-collector
+ExecStart=%h/.local/bin/weather-collector

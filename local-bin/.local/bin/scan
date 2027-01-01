@@ -12,8 +12,8 @@ fi
 # Root cron has USER=root, HOME=/root, and no SUDO_USER. This scanner is
 # maintained from my dotfiles, so default to that home for user-cache/log
 # pruning unless SCAN_HOME is explicitly set.
-if [[ "$scan_user" == "root" && -d /home/user ]]; then
-    scan_home="/home/user"
+if [[ "$scan_user" == "root" && -d $HOME ]]; then
+    scan_home="$HOME"
 fi
 [[ -n "$scan_home" ]] || scan_home="$HOME"
 

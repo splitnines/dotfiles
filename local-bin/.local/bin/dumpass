@@ -2,7 +2,7 @@
 
 shopt -s globstar nullglob
 
-dir="/home/user/.password-store"
+dir="$HOME/.password-store"
 
 for file in "$dir"/**/*.gpg; do
     account=${file##*store/}

@@ -1,9 +1,75 @@
 old/autotiling/.config/autotiling/.venv/
 HYPRLAND-MIGRATION.md
-
-# ignore the worktree directory
 worktrees/
 
-# Python cache
+# ========================================
+# Dependencies and generated files
+# ========================================
+node_modules/
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*.bak
+*.backup
+*.bck
+*.swp
+*.swo
+*~
+
+# ========================================
+# Local and machine-specific configuration
+# ========================================
+*.local
+*.local.sh
+*.local.lua
+*.local.conf
+*.local.json
+
+.bash_aliases.local
+.bashrc.local
+.zshrc.local
+
+# ========================================
+# Credentials and secrets
+# ========================================
+.env
+.env.*
+!.env.example
+
+*.pem
+*.p12
+*.pfx
+*.key
+*.kdbx
+
+**/.ssh/id_*
+**/.ssh/known_hosts*
+**/.ssh/agent_env
+**/.ssh/config
+**/.gnupg/
+**/.password-store/
+**/.aws/credentials
+**/.netrc
+**/.npmrc
+**/.git-credentials
+
+# ========================================
+# Pi authentication and conversation data
+# ========================================
+**/.pi/agent/auth.json
+**/.pi/agent/sessions/
+**/.pi/agent/history*
+
+# ========================================
+# Private mail configurations
+# ========================================
+**/.config/neomutt/accounts/
+**/.config/neomutt/signature*
+**/.config/neomutt/account-bindings
+
+# ========================================
+# Local history and logs
+# ========================================
+.bash_history
+.zsh_history
+*.log
