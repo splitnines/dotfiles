@@ -4,8 +4,6 @@ TabWidth: 4
 UseTab: Never
 ColumnLimit: 79
 MaxEmptyLinesToKeep: 2
-# BreakBeforeBraces: Allman
-# BreakBeforeBraces: Attach
 BreakBeforeBraces: Linux
 AllowShortFunctionsOnASingleLine: None
 
