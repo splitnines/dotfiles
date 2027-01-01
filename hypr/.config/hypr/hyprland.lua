@@ -129,6 +129,7 @@ hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("rofi -config " .. home .. "/
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("kitty --class floating-term ranger"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("kitty --class floating-term zsh -ic 'exec ms'"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl set-paused toggle"))
 hl.bind(mainMod .. " + P",
     hl.dsp.exec_cmd(home .. "/.local/bin/passmenu-rofi -theme-str 'window { width: 20%; height: 26%; }'"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
