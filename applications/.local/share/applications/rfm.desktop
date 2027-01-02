@@ -2,7 +2,7 @@
 Type=Application
 Name=Ranger File Manager
 Comment=Launch Ranger in Alacritty
-Exec=%h/.local/bin/rfm %F
+Exec=rfm %F
 Icon=utilities-terminal
 Terminal=false
 MimeType=inode/directory;
