@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-target_mac="00:00:00:00:00:00"
+target_mac="$BT_EAR_BUDS"
 
 error() {
     local msg=$1
